@@ -184,16 +184,6 @@ aside{order:2;}
 .search input{flex:1 1 100%; border-radius:14px;}
 .search .btn{flex:1;}
 }
-.feed{display:grid; grid-template-columns:repeat(auto-fill,minmax(248px,1fr)); gap:18px; padding:4px 2px 6px;}
-.feed .card{scroll-snap-align:none;}
-.card{border-radius:18px; box-shadow:0 4px 18px rgba(31,68,120,.08);}
-.card:hover{transform:translateY(-4px); box-shadow:0 14px 30px rgba(31,68,120,.16);}
-@media (min-width:760px){ .feed .card.feature{grid-column:span 2;} .feed .card.feature .thumb{aspect-ratio:16/8;} .feed .card.feature .t{font-size:19px;} }
-.ttag{font-size:10.5px; font-weight:700; padding:2.5px 8px; border-radius:999px; background:color-mix(in srgb, var(--acc) 13%, #fff); color:#3c546e; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
-.ttag::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--acc);}
-.morewrap{display:flex; justify-content:center; padding:16px 0 6px;}
-.morebtn{background:var(--card); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:11px 26px; font-size:13.5px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(31,68,120,.10);}
-.morebtn:hover{border-color:var(--pink);}
 .trendrow{margin:2px 0 14px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
 main{min-width:0;}
 </style>
@@ -231,8 +221,18 @@ main{min-width:0;}
 <main>
 <div class="meta" id="fetchMeta">読み込み中…</div>
 <div class="themes" id="themeChips"></div>
-<div class="trendrow" id="trendRow"></div>
 <div id="content"></div>
+<section id="discoverySection">
+<div class="sec-head"><span class="orb-ic" style="--acc:#f59e0b"></span><div><h2>広げる・新しい発見</h2><div class="cnt">登録テーマの外側から、科学・旅行・グルメなど今の話題を</div></div>
+<div class="navs"><button class="navbtn" data-nav="discRow:-1">‹</button><button class="navbtn" data-nav="discRow:1">›</button></div></div>
+<div class="trendrow" id="trendRow"></div>
+<div class="rowS" id="discRow"></div>
+</section>
+<section id="latestSection">
+<div class="sec-head"><span class="orb-ic" style="--acc:#f59e0b"></span><div><h2>新着リアルタイム情報（全テーマ）</h2><div class="cnt">全テーマから新しい順に7件・スライドできます</div></div>
+<div class="navs"><button class="navbtn" data-nav="latestRow:-1">‹</button><button class="navbtn" data-nav="latestRow:1">›</button></div></div>
+<div class="rowS" id="latestRow"></div>
+</section>
 <section id="scheduleSection">
 <div class="sec-head"><span class="orb-ic" style="--acc:#ef4444"></span><div><h2>番組表（ライブガイド）</h2><div class="cnt">配信中と、これから始まるライブの予定（実取得）</div></div></div>
 <div id="scheduleBody"></div>
@@ -320,7 +320,9 @@ const THEME_ACC = {
 let SCHEDULE = {items: []};
 let EVENTS = {items: []};
 const VIA_LABEL = { youtube: 'YouTube', yahoo: 'Yahoo!ニュース', tiktok: 'TikTok', instagram: 'Instagram'};
-let DATA = null, GUIDES = [], activeTheme = 'すべて', favOnly = false, feedLimit = 24;
+let DATA = null, GUIDES = [], activeTheme = 'すべて', favOnly = false;
+let THEME_KEYWORDS = {};
+const KW_LABEL = {'水草 水槽':'水草・水槽','MUSE バンド 新曲':'MUSE','アーティスト 新曲':'アーティスト新曲','ライブ情報 音楽':'ライブ情報','ドラマ 新作':'ドラマ','引っ越し 準備':'引っ越し'};
 const FAV_KEY = 'doragonpage.favorites.v1';
 const getFavs = () => { try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));} catch(e){ return new Set();}};
 const setFavs = s => localStorage.setItem(FAV_KEY, JSON.stringify([...s]));
@@ -339,14 +341,13 @@ el.innerHTML =
 (badge? '<span class="badge"></span>': '') +
 (it.media === 'video'? '<span class="play">▶</span>': '') + '</div>' +
 '<div class="body"><a class="t" target="_blank" rel="noopener"></a>' +
-'<div class="m"><span class="ttag"></span><span class="src"></span><span class="dt"></span></div></div>';
+'<div class="m"><span class="src"></span><span class="dt"></span></div></div>';
 if (imgSrc){ const im = el.querySelector('.thumb img');
 im.onerror = () => { im.onerror = null; const fb = poolPick(theme, it.link + '#fb') || poolPick(it.theme, it.link + '#fb') || '';
 if (fb && im.src.indexOf(fb) === -1) im.src = fb; else im.remove();};
 im.src = imgSrc;}
 if (badge){ const b = el.querySelector('.badge'); b.textContent = badge; b.classList.add(it.via);}
 const a = el.querySelector('.t'); a.href = it.link; a.textContent = it.title;
-el.querySelector('.ttag').textContent = theme;
 el.querySelector('.src').textContent = it.source || theme;
 el.querySelector('.dt').textContent = fmtDate(it.date);
 const star = document.createElement('button'); star.className = 'star' + (isFav? ' fav': '');
@@ -360,8 +361,6 @@ function allItems(){
 const out = [], seen = new Set();
 THEME_ORDER.forEach(t => { (DATA.themes[t]?.items || []).forEach(it => {
 if (seen.has(it.link)) return; seen.add(it.link); out.push({...it, theme:t});});});
-(DATA.themes['新しい発見']?.items || []).forEach(it => {
-if (seen.has(it.link)) return; seen.add(it.link); out.push({...it, theme:'新しい発見'});});
 return out.sort((a,b) => (b.date || '').localeCompare(a.date || ''));
 }
 
@@ -374,27 +373,41 @@ const content = document.getElementById('content'); content.innerHTML = '';
 const favs = getFavs();
 const match = it => (!q || (it.title + it.source + (it.keyword||'')).includes(q)) && (!favOnly || favs.has(it.link));
 
-const feedAll = allItems().filter(it => (activeTheme === 'すべて' || it.theme === activeTheme) && match(it));
+let rowSeq = 0;
+THEME_ORDER.forEach(theme => {
+if (activeTheme !== 'すべて' && activeTheme !== theme) return;
+const kws = THEME_KEYWORDS[theme] || [];
+const groups = kws.length ? kws.map(kw => ({label: KW_LABEL[kw] || kw,
+items: (DATA.themes[theme]?.items || []).filter(it => it.keyword === kw && match(it))}))
+: [{label: theme, items: (DATA.themes[theme]?.items || []).filter(match)}];
+groups.forEach(g => {
+if (!g.items.length) return;
+const items = g.items.slice(0, 14);
 const sec = document.createElement('section');
+const rowId = 'row-' + (rowSeq++);
 const head = document.createElement('div'); head.className = 'sec-head';
-head.innerHTML = '<span class="orb-ic"></span><div><h2></h2><div class="cnt"></div></div>';
-head.querySelector('.orb-ic').style.setProperty('--acc', THEME_ACC[activeTheme] || '#f59e0b');
-head.querySelector('h2').textContent = favOnly ? 'お気に入り' : (activeTheme === 'すべて' ? '最新の話題' : activeTheme);
-head.querySelector('.cnt').textContent = 'テーマを混ぜて、新しい順に ' + feedAll.length + ' 件';
+head.innerHTML = '<span class="orb-ic"></span><div><h2></h2><div class="cnt"></div></div>' +
+'<div class="navs"><button class="navbtn">‹</button><button class="navbtn">›</button></div>';
+head.querySelector('.orb-ic').style.setProperty('--acc', THEME_ACC[theme] || '#c4b5fd');
+head.querySelector('h2').textContent = g.label + ' の新着';
+head.querySelector('.cnt').textContent = '新しい順に ' + items.length + ' 件・左右にスライドできます';
+const navBtns = head.querySelectorAll('.navbtn');
+navBtns[0].onclick = () => slide(rowId, -1);
+navBtns[1].onclick = () => slide(rowId, 1);
 sec.appendChild(head);
-if (!feedAll.length){ const e = document.createElement('div'); e.className='empty';
-e.textContent = '表示できる実データがありません（架空記事では補完しません）。'; sec.appendChild(e);}
-else { const grid = document.createElement('div'); grid.className = 'feed';
-feedAll.slice(0, feedLimit).forEach((it, i) => { const c = card(it, it.theme);
-if (i === 0 && activeTheme === 'すべて' && !q && !favOnly) c.classList.add('feature');
-grid.appendChild(c); });
-sec.appendChild(grid);
-if (feedAll.length > feedLimit){ const w = document.createElement('div'); w.className = 'morewrap';
-const b = document.createElement('button'); b.className = 'morebtn';
-b.textContent = 'もっと見る（あと ' + (feedAll.length - feedLimit) + ' 件）';
-b.onclick = () => { feedLimit += 24; render(); };
-w.appendChild(b); sec.appendChild(w); } }
+const row = document.createElement('div'); row.className = 'rowS'; row.id = rowId;
+items.forEach(it => row.appendChild(card(it, theme)));
+sec.appendChild(row);
 content.appendChild(sec);
+});
+});
+if (!content.children.length){ const e = document.createElement('div'); e.className='empty';
+e.textContent = '表示できる実データがありません（架空記事では補完しません）。'; content.appendChild(e); }
+
+const latest = allItems().filter(match).slice(0,7);
+const lr = document.getElementById('latestRow'); lr.innerHTML = '';
+latest.forEach(it => lr.appendChild(card(it, it.theme)));
+document.getElementById('latestSection').style.display = (favOnly || q)? 'none': '';
 
 const rank = allItems().slice(0,10);
 const rol = document.getElementById('ranking'); rol.innerHTML = '';
@@ -411,9 +424,9 @@ tInner.textContent = '';
 
 function renderChips(){
 const box = document.getElementById('themeChips'); box.innerHTML = '';
-['すべて',...THEME_ORDER,'新しい発見'].forEach(t => {
+['すべて',...THEME_ORDER].forEach(t => {
 const b = document.createElement('button'); b.className = 'chip' + (activeTheme===t? ' on': '');
-b.textContent = t; b.onclick = () => { activeTheme = t; feedLimit = 24; renderChips(); render();}; box.appendChild(b);
+b.textContent = t; b.onclick = () => { activeTheme = t; renderChips(); render();}; box.appendChild(b);
 });
 }
 
@@ -502,6 +515,12 @@ note.textContent = 'くわしくは下の「番組表（ライブガイド）」
 }
 
 function renderDiscovery(){
+const items = (DATA.themes['新しい発見']?.items || []).slice(0,14);
+const row = document.getElementById('discRow'); row.innerHTML = '';
+items.forEach(it => { const c = card(it, '新しい発見');
+const src = c.querySelector('.src'); if (src && it.keyword) src.textContent = it.keyword + ' / ' + (it.source || '');
+row.appendChild(c); });
+document.getElementById('discoverySection').style.display = items.length ? '' : 'none';
 const tr = document.getElementById('trendRow'); tr.innerHTML = '';
 const trends = DATA.trends || [];
 if (trends.length){
@@ -550,7 +569,8 @@ fetch('events.json').then(r => r.json()).catch(() => ({items: []}))
 ]).then(([tcfg, d, g, sch, ev]) => {
 SCHEDULE = sch || {items: []};
 EVENTS = ev || {items: []};
-if (tcfg && tcfg.themes && tcfg.themes.length) THEME_ORDER = tcfg.themes.map(t => t.name);
+if (tcfg && tcfg.themes && tcfg.themes.length){ THEME_ORDER = tcfg.themes.map(t => t.name);
+tcfg.themes.forEach(t => { THEME_KEYWORDS[t.name] = t.keywords || []; }); }
 DATA = d; GUIDES = g.guides || [];
 document.getElementById('fetchMeta').textContent =
 'ニュース取得日時: ' + new Date(d.generated_at).toLocaleString('ja-JP') + '（実取得データ）';
@@ -558,9 +578,9 @@ renderChips(); render(); renderGuides(); renderSchedule(); renderDiscovery(); re
 }).catch(() => {
 document.getElementById('fetchMeta').textContent = 'ニュースデータを読み込めませんでした。';
 });
-document.getElementById('searchBtn').onclick = () => { feedLimit = 24; render(); };
-document.getElementById('q').addEventListener('input', () => { feedLimit = 24; render(); });
-document.getElementById('favBtn').onclick = e => { favOnly =!favOnly; feedLimit = 24; e.target.classList.toggle('on', favOnly); render();};
+document.getElementById('searchBtn').onclick = render;
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('favBtn').onclick = e => { favOnly =!favOnly; e.target.classList.toggle('on', favOnly); render();};
 </script>
 </body>
 </html>

@@ -1,28 +1,6 @@
 {
- "generated_at": "2026-12-07T13:53:41.469103+00:00",
+ "generated_at": "2026-12-07T14:55:15.214724+00:00",
  "items": [
-  {
-   "video_id": "-5Zw-24dvBQ",
-   "title": "【 #ホロ年末CUP2026 】本番で走るコース見に行こう！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
-   "channel": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-   "url": "https://www.youtube.com/watch?v=-5Zw-24dvBQ",
-   "thumb": "https://i.ytimg.com/vi/-5Zw-24dvBQ/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "3U-k2GxnslU",
-   "title": "【2026/12/07】 Daily Planted Tank Live｜自宅水草水槽ライブカメラ",
-   "channel": "2u4oAquatics 水草水槽ライブ",
-   "url": "https://www.youtube.com/watch?v=3U-k2GxnslU",
-   "thumb": "https://i.ytimg.com/vi/3U-k2GxnslU/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "ブセファランドラ",
-   "status": "live",
-   "starts_at": null
-  },
   {
    "video_id": "t9kwjZBLI-A",
    "title": "【24H NEWS LIVE】 最新ニュース ライブ配信中 ──24H LATEST NEWS LIVE NOW from JAPAN, Tokyo, NIPPON TV（日テレNEWS LIVE）",
@@ -46,11 +24,33 @@
    "starts_at": null
   },
   {
-   "video_id": "4mi_O16qlAA",
-   "title": "【ライブ】12/7 夜ニュースまとめ 最新情報を厳選してお届け ANN/テレ朝【LIVE】",
-   "channel": "ANNnewsCH",
-   "url": "https://www.youtube.com/watch?v=4mi_O16qlAA",
-   "thumb": "https://i.ytimg.com/vi/4mi_O16qlAA/hqdefault.jpg",
+   "video_id": "xVu19jqoKz0",
+   "title": "【FXライブ】週明けドルは軟調",
+   "channel": "【FXをはじめるなら】yenzo market",
+   "url": "https://www.youtube.com/watch?v=xVu19jqoKz0",
+   "thumb": "https://i.ytimg.com/vi/xVu19jqoKz0/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
+   "status": "live",
+   "starts_at": null
+  },
+  {
+   "video_id": "B_SN5szDyUI",
+   "title": "【GTAⅥ】待望のついに始まるみこのバイスシティ生活DAY13！！！！！【ホロライブ/さくらみこ】",
+   "channel": "Miko Ch. さくらみこ",
+   "url": "https://www.youtube.com/watch?v=B_SN5szDyUI",
+   "thumb": "https://i.ytimg.com/vi/B_SN5szDyUI/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
+   "status": "live",
+   "starts_at": null
+  },
+  {
+   "video_id": "0RXMBPTndFY",
+   "title": "【ニュースライブ】最新ニュースまとめ（Japan News Digest）（12月7日）｜TBS NEWS DIG",
+   "channel": "TBS NEWS DIG Powered by JNN",
+   "url": "https://www.youtube.com/watch?v=0RXMBPTndFY",
+   "thumb": "https://i.ytimg.com/vi/0RXMBPTndFY/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
@@ -68,33 +68,11 @@
    "starts_at": null
   },
   {
-   "video_id": "YK1F-mruxUk",
-   "title": "【ライブ】最新天気ニュース・地震情報 2026年12月7日(月)20:00〜 ／あす西日本から関東で暖か　北海道は積雪増加に注意〈ウェザーニュースLiVEムーン・小林李衣奈／宇野沢達也〉",
-   "channel": "ウェザーニュース",
-   "url": "https://www.youtube.com/watch?v=YK1F-mruxUk",
-   "thumb": "https://i.ytimg.com/vi/YK1F-mruxUk/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
    "video_id": "k1Azdxdx3c0",
    "title": "【緊急株ライブ】まさかのテスラがスペースXとの合併破談により時間外ドカ下げ。そして半導体が大暴落中。明日の日経平均マンデー勘弁して下さい。23時間解禁の結果はいかに。アメリカ見届け生放送！",
    "channel": "天才おにや",
    "url": "https://www.youtube.com/watch?v=k1Azdxdx3c0",
    "thumb": "https://i.ytimg.com/vi/k1Azdxdx3c0/hqdefault.jpg",
-   "theme": "その他",
-   "keyword": "野球観戦",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "Vq3jz0c7oMs",
-   "title": "公式【ショップチャンネルLIVE】お買い得！",
-   "channel": "ショップチャンネル【公式】",
-   "url": "https://www.youtube.com/watch?v=Vq3jz0c7oMs",
-   "thumb": "https://i.ytimg.com/vi/Vq3jz0c7oMs/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
@@ -123,17 +101,6 @@
    "starts_at": null
   },
   {
-   "video_id": "xCH93CmaRpU",
-   "title": "🔴LEV/AG vs GEN/JDG - RADIANT INTERNATIONAL INVITATIONAL WATCH PARTY!🔴!SCHEDULE",
-   "channel": "Zikz",
-   "url": "https://www.youtube.com/watch?v=xCH93CmaRpU",
-   "thumb": "https://i.ytimg.com/vi/xCH93CmaRpU/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "VALORANT",
-   "status": "live",
-   "starts_at": null
-  },
-  {
    "video_id": "mQMSPmZldho",
    "title": "🔴LIVE 24/7 UNSTOPPABLE PREDATOR GRIND🔴 Season 31 Predator Ranked Grind In Apex Legends",
    "channel": "Extesyy2",
@@ -143,17 +110,6 @@
    "keyword": "Apex Legends",
    "status": "live",
    "starts_at": null
-  },
-  {
-   "video_id": "K1haixf-sGs",
-   "title": "2027 VCT Pacific Kickoff Japan Qualifier - Finals - Upper Final / Lower Final",
-   "channel": "",
-   "url": "https://www.youtube.com/watch?v=K1haixf-sGs",
-   "thumb": "https://i.ytimg.com/vi/K1haixf-sGs/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "VALORANT",
-   "status": "upcoming",
-   "starts_at": "2026-12-11T02:45:00+00:00"
   }
  ]
 }
