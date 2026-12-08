@@ -223,6 +223,29 @@ main{min-width:0;}
 #toTop{position:fixed; right:16px; bottom:16px; z-index:60; width:46px; height:46px; border-radius:50%; border:none; cursor:pointer; background:#0b2a4a; color:#ffd9a0; font-size:19px; font-weight:900; box-shadow:0 6px 18px rgba(2,32,54,.35); opacity:0; pointer-events:none; transition:opacity .25s;}
 #toTop.show{opacity:1; pointer-events:auto;}
 .spark{position:fixed; z-index:80; width:7px; height:7px; border-radius:50%; pointer-events:none;}
+/* ---- 楽しい工夫 2026-12-08 (preview only) ---- */
+.dragonbox{text-align:center}
+.dragonstage{cursor:pointer; display:block; margin:6px auto 2px; width:150px; height:112px}
+.dragonstage svg{width:100%; height:100%}
+@keyframes dragonhop{0%,100%{transform:translateY(0)}30%{transform:translateY(-12px) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}}
+.dragonhop{animation:dragonhop .6s ease}
+.dragonmsg{font-size:13px; font-weight:800; color:#0d2138; margin-top:4px}
+.dragonsub{font-size:12px; color:#78716c; margin-top:2px; line-height:1.6}
+.moodrow{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+.moodbtn{flex:1 1 44%; border:1px solid #fde68a; background:#fff; border-radius:999px; padding:8px 4px; font-size:13px; font-weight:800; color:#92400e; cursor:pointer}
+.moodbtn:active{transform:scale(.96)}
+.moodout{margin-top:8px; font-size:12px; line-height:1.6; color:#44403c; min-height:18px}
+.quizq{font-size:13px; font-weight:800; color:#0d2138; line-height:1.6; margin-top:8px}
+.quizopts{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.quizopt{border:1px solid #cfe3f5; background:#fff; border-radius:10px; padding:8px 10px; font-size:13px; text-align:left; cursor:pointer; line-height:1.5}
+.quizopt.ok{background:#dcfce7; border-color:#22c55e; font-weight:800}
+.quizopt.ng{background:#fee2e2; border-color:#ef4444}
+.quizopt:disabled{cursor:default}
+.quizans{margin-top:8px; font-size:12px; line-height:1.7; color:#44403c}
+.toast{position:fixed; left:50%; bottom:76px; transform:translateX(-50%) translateY(20px); z-index:90; background:#0b2a4a; color:#ffd9a0; font-size:14px; font-weight:800; border-radius:999px; padding:11px 18px; box-shadow:0 8px 24px rgba(2,32,54,.4); opacity:0; pointer-events:none; transition:all .3s; white-space:nowrap}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){.dragonhop{animation:none}.toast{transition:none}}
+
 </style>
 </head>
 <body>
@@ -294,6 +317,33 @@ main{min-width:0;}
 <div class="fout" id="fortuneOut"></div>
 <button class="funbtn" id="omakaseBtn" style="background:linear-gradient(90deg,#0ea5e9,#8b5cf6);">おまかせで1件ひらく</button>
 </div>
+<div class="funbox dragonbox">
+<div class="ft">ちびドラゴン</div>
+<div class="fm">来るたびに育つよ。タップするとよろこぶよ</div>
+<div class="dragonstage" id="dragonStage" title="タップしてね"></div>
+<div class="dragonmsg" id="dragonMsg"></div>
+<div class="dragonsub" id="dragonSub"></div>
+</div>
+<div class="funbox">
+<div class="ft">今日の気分で選ぶ</div>
+<div class="fm">気分を押すと、その気分の記事を1件ひらくよ</div>
+<div class="moodrow">
+<button class="moodbtn" data-mood="waku">ワクワク</button>
+<button class="moodbtn" data-mood="hotto">ほっとしたい</button>
+<button class="moodbtn" data-mood="warai">笑いたい</button>
+<button class="moodbtn" data-mood="manabi">学びたい</button>
+</div>
+<div class="moodout" id="moodOut"></div>
+</div>
+<div class="funbox">
+<div class="ft">今日の一問・ドラゴンクイズ</div>
+<div class="fm">ガイドの中から毎日1問（日替わり）</div>
+<div class="quizq" id="quizQ"></div>
+<div class="quizopts" id="quizOpts"></div>
+<div class="quizans" id="quizAns"></div>
+</div>
+<div class="toast" id="dragonToast"></div>
+
 <h3>広告</h3>
 <div class="promo">
 <a href="https://www.youtube.com/@dwm_aqua" target="_blank" rel="noopener">
@@ -695,6 +745,117 @@ const tt = document.getElementById('toTop');
 if (tt){ addEventListener('scroll', () => tt.classList.toggle('show', scrollY > 600), {passive:true}); tt.onclick = () => scrollTo({top:0, behavior:'smooth'}); }
 document.addEventListener('click', e => { const b = e.target.closest('.star, .pinb'); if (!b) return; const r = b.getBoundingClientRect(); const colors = ['#f59e0b','#ec4899','#0ea5e9','#10b981','#8b5cf6']; for (let i = 0; i < 7; i++){ const s = document.createElement('span'); s.className = 'spark'; s.style.background = colors[i % colors.length]; s.style.left = (r.left + r.width/2) + 'px'; s.style.top = (r.top + r.height/2) + 'px'; document.body.appendChild(s); const a = Math.random()*Math.PI*2, dd = 22 + Math.random()*20; s.animate([{transform:'translate(0,0) scale(1)', opacity:1},{transform:'translate(' + Math.cos(a)*dd + 'px,' + (Math.sin(a)*dd - 8) + 'px) scale(.3)', opacity:0}], {duration: 480, easing:'ease-out'}).onfinish = () => s.remove(); } });
 })();
+/* ---- 楽しい工夫 2026-12-08 (preview only) ---- */
+(function(){
+var DKEY='doragonpage.dragon.v1';
+function dayStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function loadDragon(){try{return JSON.parse(localStorage.getItem(DKEY)||'null')||{last:'',streak:0};}catch(e){return{last:'',streak:0};}}
+function saveDragon(s){try{localStorage.setItem(DKEY,JSON.stringify(s));}catch(e){}}
+var today=new Date(), tStr=dayStr(today);
+var yd=new Date(today); yd.setDate(yd.getDate()-1);
+var st=loadDragon();
+if(st.last!==tStr){ st.streak=(st.last===dayStr(yd))?st.streak+1:1; st.last=tStr; saveDragon(st); }
+var stage=st.streak>=5?3:st.streak>=3?2:st.streak>=2?1:0;
+var STAGE_NAMES=['たまご','あかちゃんドラゴン','こどもドラゴン','りゅう'];
+var STAGE_NEXT=['あと1日来ると かえるよ','あと1日来ると こどもになるよ','あと2日来ると りゅうになるよ','りゅうになったよ！毎日来てくれてありがとう'];
+var SVGS=[
+'<svg viewBox="0 0 150 110"><ellipse cx="75" cy="62" rx="34" ry="44" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><path d="M55 55 L65 66 L72 56 L82 68 L92 58" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><circle cx="63" cy="48" r="4" fill="#fff7ed"/></svg>',
+'<svg viewBox="0 0 150 110"><path d="M40 70 Q20 80 28 95 Q45 88 52 76" fill="#34d399"/><ellipse cx="75" cy="66" rx="34" ry="28" fill="#6ee7b7" stroke="#059669" stroke-width="3"/><ellipse cx="75" cy="76" rx="18" ry="14" fill="#d1fae5"/><path d="M52 48 L40 28 L60 42 Z" fill="#34d399" stroke="#059669" stroke-width="2"/><path d="M98 48 L110 28 L90 42 Z" fill="#34d399" stroke="#059669" stroke-width="2"/><circle cx="64" cy="58" r="4" fill="#0d2138"/><circle cx="86" cy="58" r="4" fill="#0d2138"/><path d="M68 70 Q75 76 82 70" fill="none" stroke="#0d2138" stroke-width="2.5" stroke-linecap="round"/><path d="M58 40 L54 30 M92 40 L96 30" stroke="#059669" stroke-width="3" stroke-linecap="round"/></svg>',
+'<svg viewBox="0 0 150 110"><path d="M38 74 Q16 84 26 100 Q46 92 54 78" fill="#22d3ee"/><ellipse cx="75" cy="64" rx="38" ry="30" fill="#67e8f9" stroke="#0284c7" stroke-width="3"/><ellipse cx="75" cy="76" rx="20" ry="15" fill="#ecfeff"/><path d="M48 44 L34 20 L62 38 Z" fill="#22d3ee" stroke="#0284c7" stroke-width="2"/><path d="M102 44 L116 20 L88 38 Z" fill="#22d3ee" stroke="#0284c7" stroke-width="2"/><path d="M60 36 L56 24 M90 36 L94 24" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="56" r="4.5" fill="#0d2138"/><circle cx="88" cy="56" r="4.5" fill="#0d2138"/><path d="M66 70 Q75 77 84 70" fill="none" stroke="#0d2138" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="58" cy="94" rx="9" ry="5" fill="#0284c7"/><ellipse cx="92" cy="94" rx="9" ry="5" fill="#0284c7"/></svg>',
+'<svg viewBox="0 0 150 110"><path d="M30 78 Q10 60 26 44 Q40 30 58 40" fill="none" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round"/><path d="M52 52 L30 18 L72 40 Z" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2"/><path d="M96 52 L118 18 L78 40 Z" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2"/><ellipse cx="75" cy="66" rx="36" ry="28" fill="#a78bfa" stroke="#7c3aed" stroke-width="3"/><ellipse cx="75" cy="76" rx="18" ry="14" fill="#ede9fe"/><path d="M58 34 L52 18 M70 30 L68 14 M82 30 L84 14 M94 34 L100 18" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/><circle cx="62" cy="58" r="5" fill="#0d2138"/><circle cx="88" cy="58" r="5" fill="#0d2138"/><circle cx="64" cy="56" r="1.8" fill="#fff"/><circle cx="90" cy="56" r="1.8" fill="#fff"/><path d="M64 70 Q75 78 86 70" fill="none" stroke="#0d2138" stroke-width="2.5" stroke-linecap="round"/><path d="M104 84 q14 -4 12 8 q-10 2 -12 -8" fill="#f59e0b"/></svg>'
+];
+var box=document.getElementById('dragonStage');
+function showStage(s, streakLabel){
+  if(!box) return;
+  box.innerHTML=SVGS[s];
+  var m=document.getElementById('dragonMsg');
+  if(m) m.textContent=STAGE_NAMES[s]+' ・ '+streakLabel;
+  var sub=document.getElementById('dragonSub');
+  if(sub) sub.textContent=STAGE_NEXT[s];
+}
+showStage(stage, st.streak+'日連続');
+if(box){
+  var LINES=['きゅっ！','うれしいなぁ','もっと見てって！','今日も来てくれてありがとう！','ぼく、育ってるよ！'];
+  box.onclick=function(){
+    if(box.animate){ box.animate([{transform:'translateY(0)'},{transform:'translateY(-12px) rotate(-3deg)',offset:.3},{transform:'translateY(0) rotate(2deg)',offset:.6},{transform:'translateY(0)'}],{duration:600,easing:'ease'}); }
+    var m=document.getElementById('dragonMsg');
+    if(m) m.textContent=LINES[Math.floor(Math.random()*LINES.length)];
+    setTimeout(function(){ showStage(stage, st.streak+'日連続'); },1600);
+  };
+}
+var MOODS={waku:['ゲーム','アニメ・漫画'],hotto:['アクアリウム'],warai:['テレビ・エンタメ']};
+document.querySelectorAll('.moodbtn').forEach(function(b){
+  b.onclick=function(){
+    var out=document.getElementById('moodOut');
+    var m=b.getAttribute('data-mood');
+    if(m==='manabi'){
+      if(!GUIDES.length){ if(out) out.textContent='ガイドを読み込み中だよ。もう一度押してみてね。'; return; }
+      var g=GUIDES[Math.floor(Math.random()*GUIDES.length)];
+      if(out) out.textContent='学びの1冊：『'+g.title+'』を開くよ。';
+      document.getElementById('guideTitle').textContent=g.title;
+      document.getElementById('guideTag').textContent='実践ガイド / '+g.theme;
+      var body=document.getElementById('guideBody'); body.innerHTML='';
+      g.body.forEach(function(t){ var p=document.createElement('p'); p.textContent=t; body.appendChild(p); });
+      document.getElementById('guideModal').classList.add('open');
+      return;
+    }
+    var themes=MOODS[m]||[];
+    var pool=[];
+    if(DATA){ themes.forEach(function(t){ (DATA.themes[t]?DATA.themes[t].items:[]).forEach(function(it){ pool.push(it); }); }); }
+    if(!pool.length){ if(out) out.textContent='いまは記事が見つからないよ。'; return; }
+    var pick=pool[Math.floor(Math.random()*pool.length)];
+    if(out) out.textContent='今日の気分は「'+b.textContent+'」。『'+pick.title+'』がおすすめ！';
+    var link=document.querySelector('.card a.t[href="'+pick.link+'"]');
+    var cardEl=link?link.closest('.card'):null;
+    if(cardEl){ cardEl.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ cardEl.classList.add('spotlight'); setTimeout(function(){ cardEl.classList.remove('spotlight'); },2200); },450); }
+  };
+});
+var QUIZ=[
+ {q:'メダカの水換えは、週に1回、全体のどれくらいが目安？',opts:['全部','3分の1くらい','10分の1くらい'],a:1,ex:'ガイド「メダカ飼育の基本」より：週1回、全体の3分の1程度。カルキを抜いた水で、水温を急に変えないのがコツ。'},
+ {q:'ブセファランドラの根茎（太い茎）を土に埋めるとどうなる？',opts:['腐る原因になる','花が咲く','早く大きくなる'],a:0,ex:'ガイド「ブセファランドラの育て方」より：根茎は土に埋めず、流木や石に固定して活着させるのが基本。'},
+ {q:'水質でまず見るべき3つは、水温・pHとあと1つは？',opts:['アンモニア','カルシウム','酸素の量'],a:0,ex:'ガイド「水質管理の基本」より：特に立ち上げ初期はアンモニアと亜硝酸が上がりやすいよ。'},
+ {q:'メダカの餌は、1日何回、どれくらいで食べきる量が目安？',opts:['1日1〜2回、2〜3分で食べきる量','1日5回、たっぷり','2日に1回、少しだけ'],a:0,ex:'ガイド「メダカ飼育の基本」より：与えすぎは水質悪化の最大の原因。食べ残しが多いと感じたら量を減らしてね。'}
+];
+function qSeed(){ var d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); }
+var qi=qSeed()%QUIZ.length, qq=QUIZ[qi];
+var qEl=document.getElementById('quizQ'), oEl=document.getElementById('quizOpts'), aEl=document.getElementById('quizAns');
+if(qEl) qEl.textContent='Q. '+qq.q;
+var QKEY='doragonpage.quiz.v1', qState=null;
+try{ qState=JSON.parse(localStorage.getItem(QKEY)||'null'); }catch(e){}
+function markQuiz(answeredIdx){
+  oEl.querySelectorAll('.quizopt').forEach(function(x,j){ x.disabled=true; if(j===qq.a) x.classList.add('ok'); else if(j===answeredIdx) x.classList.add('ng'); });
+}
+if(oEl){
+  qq.opts.forEach(function(t,i){
+    var b=document.createElement('button'); b.className='quizopt'; b.textContent=t;
+    b.onclick=function(){
+      var ok=i===qq.a;
+      markQuiz(i);
+      if(aEl) aEl.textContent=(ok?'正解！':'ざんねん、正解は「'+qq.opts[qq.a]+'」。')+qq.ex;
+      try{ localStorage.setItem(QKEY,JSON.stringify({date:tStr,answered:true,correct:ok,choice:i})); }catch(e){}
+    };
+    oEl.appendChild(b);
+  });
+  if(qState&&qState.date===tStr&&qState.answered){
+    markQuiz(qState.choice);
+    if(aEl) aEl.textContent='今日はもう答えたよ。'+(qState.correct?'正解だったね！':'正解は「'+qq.opts[qq.a]+'」。')+qq.ex;
+  }
+}
+function showToast(msg){
+  var t=document.getElementById('dragonToast'); if(!t) return;
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); },2600);
+}
+var heroImg=document.querySelector('.hero-in'), taps=0, lastTap=0;
+if(heroImg){
+  heroImg.style.cursor='pointer';
+  heroImg.addEventListener('click',function(){
+    var now=Date.now(); taps=(now-lastTap<2000)?taps+1:1; lastTap=now;
+    if(taps>=3){ taps=0; showToast('龍がよろこんでるよ！今日もいい日になりそう。'); }
+  });
+}
+})();
+
 </script>
 </body>
 </html>
