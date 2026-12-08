@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T14:27:46.215304+00:00",
+ "generated_at": "2026-12-08T14:58:41.200060+00:00",
  "items": [
   {
    "video_id": "_k-5U7IeK8g",
@@ -35,13 +35,13 @@
    "starts_at": null
   },
   {
-   "video_id": "ARLlLJOWGe0",
-   "title": "【LIVE】色々あったこの一週間 【日ハム・パリーグ】",
-   "channel": "コウ【日ハム応援チャンネル】",
-   "url": "https://www.youtube.com/watch?v=ARLlLJOWGe0",
-   "thumb": "https://i.ytimg.com/vi/ARLlLJOWGe0/hqdefault.jpg",
-   "theme": "その他",
-   "keyword": "野球観戦",
+   "video_id": "7PVbShzwd1E",
+   "title": "【FXライブ】FOMC前日！米貿易収支＆ベッセント財務長官記者会見に注目！ ドル円トレード配信",
+   "channel": "FXマシーンくにお",
+   "url": "https://www.youtube.com/watch?v=7PVbShzwd1E",
+   "thumb": "https://i.ytimg.com/vi/7PVbShzwd1E/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
    "status": "live",
    "starts_at": null
   },
@@ -51,17 +51,6 @@
    "channel": "ANNnewsCH",
    "url": "https://www.youtube.com/watch?v=coYw-eVU0Ks",
    "thumb": "https://i.ytimg.com/vi/coYw-eVU0Ks/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "ac4MrYkcGFM",
-   "title": "【ライブ配信】ガチ狼season6の3回目！【羊飼いK視点】",
-   "channel": "羊飼いK",
-   "url": "https://www.youtube.com/watch?v=ac4MrYkcGFM",
-   "thumb": "https://i.ytimg.com/vi/ac4MrYkcGFM/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
@@ -79,6 +68,17 @@
    "starts_at": null
   },
   {
+   "video_id": "9VgtSXwWT18",
+   "title": "【地震ライブ】緊急地震速報 24時間リアルタイム配信中 ウェザーニュース／Earthquake Alert Japan Live",
+   "channel": "ウェザーニュース",
+   "url": "https://www.youtube.com/watch?v=9VgtSXwWT18",
+   "thumb": "https://i.ytimg.com/vi/9VgtSXwWT18/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
+   "status": "live",
+   "starts_at": null
+  },
+  {
    "video_id": "0mULvOz3wFE",
    "title": "【夜ニュースライブ】最新ニュースと生活情報（12月8日） ──THE LATEST NEWS SUMMARY（日テレNEWS LIVE）",
    "channel": "日テレNEWS",
@@ -90,11 +90,11 @@
    "starts_at": null
   },
   {
-   "video_id": "Vq3jz0c7oMs",
-   "title": "公式【ショップチャンネルLIVE】お買い得！",
-   "channel": "ショップチャンネル【公式】",
-   "url": "https://www.youtube.com/watch?v=Vq3jz0c7oMs",
-   "thumb": "https://i.ytimg.com/vi/Vq3jz0c7oMs/hqdefault.jpg",
+   "video_id": "ZeZ049BUy8Q",
+   "title": "地震ライブ【広告なし】BSC24-第1 地震警戒放送24時　防災情報共有(地震・噴火・異常気象等)【読み上げあり】",
+   "channel": "自然災害情報共有放送局（ニコ生） BSC24",
+   "url": "https://www.youtube.com/watch?v=ZeZ049BUy8Q",
+   "thumb": "https://i.ytimg.com/vi/ZeZ049BUy8Q/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
