@@ -1,17 +1,6 @@
 {
- "generated_at": "2026-12-08T14:58:41.200060+00:00",
+ "generated_at": "2026-12-08T23:09:39.347109+00:00",
  "items": [
-  {
-   "video_id": "_k-5U7IeK8g",
-   "title": "Tokyo Live Camera 東京ライブカメラ Tokyo Bay 4K with Lofi and soft Jazz BGM in 4K UHD",
-   "channel": "Tokyo Views LIVE",
-   "url": "https://www.youtube.com/watch?v=_k-5U7IeK8g",
-   "thumb": "https://i.ytimg.com/vi/_k-5U7IeK8g/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
   {
    "video_id": "t9kwjZBLI-A",
    "title": "【24H NEWS LIVE】 最新ニュース ライブ配信中 ──24H LATEST NEWS LIVE NOW from JAPAN, Tokyo, NIPPON TV（日テレNEWS LIVE）",
@@ -35,11 +24,22 @@
    "starts_at": null
   },
   {
-   "video_id": "7PVbShzwd1E",
-   "title": "【FXライブ】FOMC前日！米貿易収支＆ベッセント財務長官記者会見に注目！ ドル円トレード配信",
-   "channel": "FXマシーンくにお",
-   "url": "https://www.youtube.com/watch?v=7PVbShzwd1E",
-   "thumb": "https://i.ytimg.com/vi/7PVbShzwd1E/hqdefault.jpg",
+   "video_id": "K-esmo-POew",
+   "title": "【ニュースライブ】朝のニュース（Japan News Digest Live）最新情報など（12月9日）｜TBS NEWS DIG",
+   "channel": "TBS NEWS DIG Powered by JNN",
+   "url": "https://www.youtube.com/watch?v=K-esmo-POew",
+   "thumb": "https://i.ytimg.com/vi/K-esmo-POew/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
+   "status": "live",
+   "starts_at": null
+  },
+  {
+   "video_id": "u4HXA428Ais",
+   "title": "【ライブ】12/9 朝ニュースまとめ 最新情報を厳選してお届け ANN/テレ朝【LIVE】",
+   "channel": "ANNnewsCH",
+   "url": "https://www.youtube.com/watch?v=u4HXA428Ais",
+   "thumb": "https://i.ytimg.com/vi/u4HXA428Ais/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
@@ -57,33 +57,22 @@
    "starts_at": null
   },
   {
-   "video_id": "6cSqfcag4tM",
-   "title": "【地震ライブ 公式】日本全国 緊急地震速報ライブ The Real-time Earthquake Alert Channel for Japan (Tokyo) since 2012",
-   "channel": "株式会社ティーファイブプロジェクト",
-   "url": "https://www.youtube.com/watch?v=6cSqfcag4tM",
-   "thumb": "https://i.ytimg.com/vi/6cSqfcag4tM/hqdefault.jpg",
+   "video_id": "rr7v65gI7Ug",
+   "title": "【時短ライブ】今日は、お金の質問にズバッと回答していくよぉぉ/【雑談】警察官のコソッとお金に関する話【12/9 8:00まで】",
+   "channel": "両学長 リベラルアーツ大学",
+   "url": "https://www.youtube.com/watch?v=rr7v65gI7Ug",
+   "thumb": "https://i.ytimg.com/vi/rr7v65gI7Ug/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
    "starts_at": null
   },
   {
-   "video_id": "9VgtSXwWT18",
-   "title": "【地震ライブ】緊急地震速報 24時間リアルタイム配信中 ウェザーニュース／Earthquake Alert Japan Live",
-   "channel": "ウェザーニュース",
-   "url": "https://www.youtube.com/watch?v=9VgtSXwWT18",
-   "thumb": "https://i.ytimg.com/vi/9VgtSXwWT18/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "0mULvOz3wFE",
-   "title": "【夜ニュースライブ】最新ニュースと生活情報（12月8日） ──THE LATEST NEWS SUMMARY（日テレNEWS LIVE）",
-   "channel": "日テレNEWS",
-   "url": "https://www.youtube.com/watch?v=0mULvOz3wFE",
-   "thumb": "https://i.ytimg.com/vi/0mULvOz3wFE/hqdefault.jpg",
+   "video_id": "Vq3jz0c7oMs",
+   "title": "公式【ショップチャンネルLIVE】お買い得！",
+   "channel": "ショップチャンネル【公式】",
+   "url": "https://www.youtube.com/watch?v=Vq3jz0c7oMs",
+   "thumb": "https://i.ytimg.com/vi/Vq3jz0c7oMs/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
