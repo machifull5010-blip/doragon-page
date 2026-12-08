@@ -62,9 +62,7 @@ border-radius:999px; padding:8px 14px; overflow:hidden;}
 background:linear-gradient(90deg,var(--gold),var(--peach));}
 .ticker-view{overflow:hidden; flex:1; mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);}
 .ticker-inner{display:inline-flex; gap:44px; white-space:nowrap; font-size:13px; color:#33475c;
-animation:tick 55s linear infinite; will-change:transform;}
-.ticker-in:hover.ticker-inner{animation-play-state:paused;}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+will-change:transform;}
 .wrap{max-width:1320px; margin:0 auto; padding:14px 16px 8px; display:grid; grid-template-columns:1fr 308px; gap:18px;}
 .meta{font-size:12px; color:var(--muted); margin-bottom:10px;}
 .themes{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; position:sticky; top:64px; z-index:15;
@@ -355,6 +353,26 @@ const PIN_KEY = 'doragonpage.pins.v1';
 const getPins = () => { try { return JSON.parse(localStorage.getItem(PIN_KEY) || '[]');} catch(e){ return [];}};
 const setPins = arr => localStorage.setItem(PIN_KEY, JSON.stringify(arr));
 const byDateDesc = (a,b) => (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0);
+let tickX = 0, tickHalf = 0, tickLast = 0, tickPaused = false, tickStarted = false, tickFrame = 0;
+function measureTick(){ const el = document.getElementById('tickerInner'); if (!el) return;
+const ch = el.children; if (!ch.length){ tickHalf = 0; return; }
+let w = 0; const half = ch.length / 2;
+for (let i = 0; i < half; i++) w += ch[i].offsetWidth + 44;
+tickHalf = w; }
+function startTicker(){ tickX = 0; tickLast = 0; measureTick();
+const el = document.getElementById('tickerInner'); if (!el) return;
+const view = el.parentElement;
+view.onpointerenter = () => tickPaused = true;
+view.onpointerleave = () => tickPaused = false;
+if (!tickStarted){ tickStarted = true; requestAnimationFrame(tickLoop); } }
+function tickLoop(ts){ if (!tickLast) tickLast = ts;
+const dt = Math.min(0.05, (ts - tickLast) / 1000); tickLast = ts;
+if (++tickFrame % 180 === 0) measureTick();
+if (!tickPaused && tickHalf > 0){ tickX -= 55 * dt;
+if (-tickX >= tickHalf) tickX += tickHalf;
+const el = document.getElementById('tickerInner');
+if (el) el.style.transform = 'translate3d(' + tickX.toFixed(1) + 'px,0,0)'; }
+requestAnimationFrame(tickLoop); }
 const sortForSection = items => { const pins = getPins();
 return items.slice().sort((a,b) => { const pa = pins.indexOf(a.link), pb = pins.indexOf(b.link);
 if (pa !== -1 || pb !== -1){ if (pa === -1) return 1; if (pb === -1) return -1; return pa - pb; }
@@ -465,6 +483,7 @@ const tick = allItems().slice(0,12).map(it => '' + it.title);
 const tInner = document.getElementById('tickerInner');
 tInner.textContent = '';
 [...tick,...tick].forEach(t => { const s = document.createElement('span'); s.textContent = t; tInner.appendChild(s);});
+startTicker();
 }
 
 function renderChips(){
