@@ -299,10 +299,6 @@ main{min-width:0;}
 <div class="navs"><button class="navbtn" data-nav="latestRow:-1">‹</button><button class="navbtn" data-nav="latestRow:1">›</button></div></div>
 <div class="rowS" id="latestRow"></div>
 </section>
-<section id="guideSection">
-<div class="sec-head"><span class="orb-ic" style="--acc:#8b5cf6"></span><div><h2>実践ガイド</h2><div class="cnt">読んで使えるガイド記事</div></div></div>
-<div class="grow" id="guideRow"></div>
-</section>
 </main>
 <aside>
 <div class="rail">
@@ -335,10 +331,6 @@ main{min-width:0;}
 <h3>ランキング（新着順）</h3>
 <ol id="ranking"></ol>
 </div>
-<div class="rail">
-<h3>番組表</h3>
-<div id="railGuide"><p class="note">読み込み中…</p></div>
-</div>
 <div class="rail railsec">
 <section id="scheduleSection">
 <div class="sec-head"><span class="orb-ic" style="--acc:#ef4444"></span><div><h2>番組表（ライブガイド）</h2><div class="cnt">配信中と、これから始まるライブの予定（実取得）</div></div></div>
@@ -352,14 +344,6 @@ main{min-width:0;}
 </aside>
 </div>
 
-<div class="modal" id="guideModal">
-<div class="box">
-<button class="btn ghost close" id="guideClose">閉じる</button>
-<h3 id="guideTitle"></h3>
-<div class="mtag" id="guideTag"></div>
-<div id="guideBody"></div>
-</div>
-</div>
 
 <footer>DORAGON PAGE — ローカル検証版。ニュースは実取得データ（取得日時を上部に表示）。デモ記事は含みません。</footer>
 
@@ -550,29 +534,6 @@ b.textContent = t; b.onclick = () => { activeTheme = t; renderChips(); render();
 });
 }
 
-function renderGuides(){
-const row = document.getElementById('guideRow'); row.innerHTML = '';
-GUIDES.forEach(g => {
-const el = document.createElement('div'); el.className = 'gcard';
-el.innerHTML = (poolPick(g.theme, g.title)? '<img alt="">': '') +
-'<div class="gb"><span class="tag"></span><div class="gt"></div><div class="gs"></div></div>';
-if (poolPick(g.theme, g.title)) el.querySelector('img').src = poolPick(g.theme, g.title);
-el.querySelector('.tag').textContent = g.theme;
-el.querySelector('.gt').textContent = g.title;
-el.querySelector('.gs').textContent = g.summary;
-el.onclick = () => {
-document.getElementById('guideTitle').textContent = g.title;
-document.getElementById('guideTag').textContent = '実践ガイド / ' + g.theme;
-const body = document.getElementById('guideBody'); body.innerHTML = '';
-g.body.forEach(t => { const p = document.createElement('p'); p.textContent = t; body.appendChild(p);});
-document.getElementById('guideModal').classList.add('open');
-};
-row.appendChild(el);
-});
-document.getElementById('guideSection').style.display = GUIDES.length? '': 'none';
-}
-document.getElementById('guideClose').onclick = () => document.getElementById('guideModal').classList.remove('open');
-document.getElementById('guideModal').addEventListener('click', e => { if (e.target.id === 'guideModal') e.target.classList.remove('open');});
 document.querySelectorAll('[data-nav]').forEach(b => {
 const [id, d] = b.dataset.nav.split(':');
 b.onclick = () => slide(id, parseInt(d, 10));
@@ -618,20 +579,6 @@ if (label !== lastDate){ lastDate = label;
 const h = document.createElement('div'); h.className = 'guide-date'; h.textContent = label; body.appendChild(h); }
 body.appendChild(guideRow(it));
 });
-const rail = document.getElementById('railGuide'); rail.innerHTML = '';
-const next = items.slice(0,3);
-if (!next.length){
-rail.innerHTML = '<p class="note">現在、取得できている予定はありません。</p>';
-} else {
-const ol = document.createElement('ol');
-next.forEach(it => { const li = document.createElement('li');
-li.innerHTML = '<span class="no"></span><a target="_blank" rel="noopener"></a>';
-li.querySelector('.no').textContent = it.status === 'live' ? '配信中' : hhmm(it.starts_at);
-const a = li.querySelector('a'); a.href = it.url; a.textContent = it.title; ol.appendChild(li); });
-rail.appendChild(ol);
-const note = document.createElement('p'); note.className = 'note';
-note.textContent = 'くわしくは下の「番組表（ライブガイド）」にあります。'; rail.appendChild(note);
-}
 }
 
 function renderDiscovery(){
@@ -694,7 +641,7 @@ tcfg.themes.forEach(t => { THEME_KEYWORDS[t.name] = t.keywords || []; }); }
 DATA = d; GUIDES = g.guides || [];
 document.getElementById('fetchMeta').textContent =
 'ニュース取得日時: ' + new Date(d.generated_at).toLocaleString('ja-JP') + '（実取得データ）';
-renderChips(); render(); renderGuides(); renderSchedule(); renderDiscovery(); renderEvents();
+renderChips(); render(); renderSchedule(); renderDiscovery(); renderEvents();
 }).catch(() => {
 document.getElementById('fetchMeta').textContent = 'ニュースデータを読み込めませんでした。';
 });
