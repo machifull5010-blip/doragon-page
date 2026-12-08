@@ -247,6 +247,10 @@ main{min-width:0;}
 .dragonstage img{width:100%; display:block;}
 .dragonmsg{color:#ffffff;}
 .dragonsub{color:#bcd7f0;}
+
+.railsec .sec-head h2{font-size:17px;}
+.railsec .sec-head .cnt{font-size:11px;}
+.railsec .orb-ic{width:30px; height:30px;}
 </style>
 </head>
 <body>
@@ -295,14 +299,6 @@ main{min-width:0;}
 <div class="navs"><button class="navbtn" data-nav="latestRow:-1">‹</button><button class="navbtn" data-nav="latestRow:1">›</button></div></div>
 <div class="rowS" id="latestRow"></div>
 </section>
-<section id="scheduleSection">
-<div class="sec-head"><span class="orb-ic" style="--acc:#ef4444"></span><div><h2>番組表（ライブガイド）</h2><div class="cnt">配信中と、これから始まるライブの予定（実取得）</div></div></div>
-<div id="scheduleBody"></div>
-</section>
-<section id="eventsSection">
-<div class="sec-head"><span class="orb-ic" style="--acc:#f97316"></span><div><h2>イベント日程表</h2><div class="cnt">音楽ライブ・お笑いライブ・その他のイベント予定（記事タイトルに日付がある発表だけを実取得）</div></div></div>
-<div id="eventsBody"></div>
-</section>
 <section id="guideSection">
 <div class="sec-head"><span class="orb-ic" style="--acc:#8b5cf6"></span><div><h2>実践ガイド</h2><div class="cnt">読んで使えるガイド記事</div></div></div>
 <div class="grow" id="guideRow"></div>
@@ -342,6 +338,16 @@ main{min-width:0;}
 <div class="rail">
 <h3>番組表</h3>
 <div id="railGuide"><p class="note">読み込み中…</p></div>
+</div>
+<div class="rail railsec">
+<section id="scheduleSection">
+<div class="sec-head"><span class="orb-ic" style="--acc:#ef4444"></span><div><h2>番組表（ライブガイド）</h2><div class="cnt">配信中と、これから始まるライブの予定（実取得）</div></div></div>
+<div id="scheduleBody"></div>
+</section>
+<section id="eventsSection">
+<div class="sec-head"><span class="orb-ic" style="--acc:#f97316"></span><div><h2>イベント日程表</h2><div class="cnt">音楽ライブ・お笑いライブ・その他のイベント予定（記事タイトルに日付がある発表だけを実取得）</div></div></div>
+<div id="eventsBody"></div>
+</section>
 </div>
 </aside>
 </div>
