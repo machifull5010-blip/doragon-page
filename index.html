@@ -544,6 +544,7 @@ return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padSt
 function dateLabel(iso){ const d = new Date(iso);
 const same = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
 const base = d.toLocaleDateString('ja-JP', {month:'numeric', day:'numeric', weekday:'short'});
+if (d.getFullYear() !== new Date().getFullYear()) return d.getFullYear() + '/' + base;
 return (same(d, new Date()) ? '今日 ' : same(d, new Date(Date.now()+86400000)) ? '明日 ' : '') + base; }
 
 function guideRow(it){
