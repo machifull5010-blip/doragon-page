@@ -1,6 +1,17 @@
 {
- "generated_at": "2026-12-07T22:15:49.610935+00:00",
+ "generated_at": "2026-12-08T01:15:41.602661+00:00",
  "items": [
+  {
+   "video_id": "bY_6-tYuntE",
+   "title": "Relaxing Music LIVE | 火曜コーヒージャズ ☕ Winter Jazz Ambience | Coffee on a Snowy Street",
+   "channel": "BGM channel",
+   "url": "https://www.youtube.com/watch?v=bY_6-tYuntE",
+   "thumb": "https://i.ytimg.com/vi/bY_6-tYuntE/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
+   "status": "live",
+   "starts_at": null
+  },
   {
    "video_id": "t9kwjZBLI-A",
    "title": "【24H NEWS LIVE】 最新ニュース ライブ配信中 ──24H LATEST NEWS LIVE NOW from JAPAN, Tokyo, NIPPON TV（日テレNEWS LIVE）",
@@ -46,17 +57,6 @@
    "starts_at": null
   },
   {
-   "video_id": "6NbJpcDMfrY",
-   "title": "【ライブ】最新天気ニュース・地震情報 2026年12月8日(火) ／西日本から関東で暖か　北海道は積雪増加に注意〈ウェザーニュースLiVEモーニング・福吉貴文／飯島栄一〉",
-   "channel": "ウェザーニュース",
-   "url": "https://www.youtube.com/watch?v=6NbJpcDMfrY",
-   "thumb": "https://i.ytimg.com/vi/6NbJpcDMfrY/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
    "video_id": "j2HNU6AOAAA",
    "title": "【朝ニュースライブ】最新ニュースと生活情報（12月8日） ──THE LATEST NEWS SUMMARY（日テレNEWS LIVE）",
    "channel": "日テレNEWS",
@@ -68,22 +68,11 @@
    "starts_at": null
   },
   {
-   "video_id": "Vq3jz0c7oMs",
-   "title": "公式【ショップチャンネルLIVE】お買い得！",
-   "channel": "ショップチャンネル【公式】",
-   "url": "https://www.youtube.com/watch?v=Vq3jz0c7oMs",
-   "thumb": "https://i.ytimg.com/vi/Vq3jz0c7oMs/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "ZeZ049BUy8Q",
-   "title": "地震ライブ【広告なし】BSC24-第1 地震警戒放送24時　防災情報共有(地震・噴火・異常気象等)【読み上げあり】",
-   "channel": "自然災害情報共有放送局（ニコ生） BSC24",
-   "url": "https://www.youtube.com/watch?v=ZeZ049BUy8Q",
-   "thumb": "https://i.ytimg.com/vi/ZeZ049BUy8Q/hqdefault.jpg",
+   "video_id": "Z7J0LBi2hWU",
+   "title": "半導体メモリーまたも暴落ウィークへ。結局マンデーはやってくる。NVIDIAの悪材料も再び発生中。ドえらい日経平均で日和ってるやついる！？いねぇよなぁ！東証のマイキーによる魂の朝の寄り付き株ライブ生放送",
+   "channel": "天才おにや",
+   "url": "https://www.youtube.com/watch?v=Z7J0LBi2hWU",
+   "thumb": "https://i.ytimg.com/vi/Z7J0LBi2hWU/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
