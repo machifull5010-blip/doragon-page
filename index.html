@@ -246,6 +246,13 @@ main{min-width:0;}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion: reduce){.dragonhop{animation:none}.toast{transition:none}}
 
+
+#progressBar{position:fixed; top:0; left:0; height:3px; width:0; z-index:120; background:linear-gradient(90deg,#0ea5e9,#8b5cf6,#ec4899,#f59e0b); box-shadow:0 0 10px rgba(245,158,11,.55);}
+.card .sheen{position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:inherit; background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.22), transparent 45%); opacity:0; transition:opacity .25s;}
+.card.tilting .sheen{opacity:1;}
+.sec.rv{opacity:0; transform:translateY(16px);}
+.sec.rvon{opacity:1; transform:none; transition:opacity .7s ease, transform .7s ease;}
+.sec-head h2 .uline{display:block; height:3px; width:0; margin-top:5px; border-radius:2px; background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);}
 </style>
 </head>
 <body>
@@ -382,6 +389,7 @@ main{min-width:0;}
 
 <footer>DORAGON PAGE — ローカル検証版。ニュースは実取得データ（取得日時を上部に表示）。デモ記事は含みません。</footer>
 
+<div id="progressBar"></div>
 <button id="toTop" title="トップへ戻る">↑</button>
 <script>
 let THEME_ORDER = ['アクアリウム','ゲーム','アニメ・漫画','音楽','テレビ・エンタメ','その他'];
@@ -726,7 +734,7 @@ const gmsg = hh < 5 ? 'おつかれさま。夜更かしはほどほどにね。
 const ge = document.getElementById('greet'); if (ge) ge.textContent = gmsg;
 const FORTUNES = [['大吉','今日はなんでもうまくいく日。気になる記事から読んでみて！'],['中吉','いい出会いがありそう。新しい発見のコーナーがおすすめ。'],['小吉','小さなラッキーが隠れてる日。お気に入り登録が吉だよ。'],['吉','のんびり楽しむのが正解。深呼吸してから読もう。'],['末吉','後半に運気アップ。夜の更新もチェックしてみて。']];
 function daySeed(){ const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
-function keywords(){ const out = []; document.querySelectorAll('.sec h2').forEach(x => { const t = x.textContent.replace('NEW','').trim(); if (t && !out.includes(t)) out.push(t); }); return out; }
+function keywords(){ const out = []; document.querySelectorAll('section h2').forEach(x => { const t = x.textContent.replace('NEW','').trim(); if (t && !out.includes(t)) out.push(t); }); return out; }
 const fb = document.getElementById('fortuneBtn'), fo = document.getElementById('fortuneOut');
 if (fb && fo){ fb.onclick = () => {
 const kws = keywords(); const seed = daySeed();
@@ -736,7 +744,7 @@ let n = 0; fb.disabled = true;
 const iv = setInterval(() => { fo.innerHTML = '<span class="fk">' + FORTUNES[n % FORTUNES.length][0] + '</span>'; n++; }, 70);
 setTimeout(() => { clearInterval(iv); fb.disabled = false;
 fo.innerHTML = '<span class="fk">' + f[0] + '</span><br>' + f[1] + '<br><span class="lk">ラッキー：' + kw + '</span>';
-const lk = fo.querySelector('.lk'); if (lk) lk.onclick = () => { const secs = document.querySelectorAll('.sec'); for (const s of secs){ const h2 = s.querySelector('h2'); if (h2 && h2.textContent.includes(kw)){ s.scrollIntoView({behavior:'smooth', block:'start'}); break; } } };
+const lk = fo.querySelector('.lk'); if (lk) lk.onclick = () => { const secs = document.querySelectorAll('section'); for (const s of secs){ const h2 = s.querySelector('h2'); if (h2 && h2.textContent.includes(kw)){ s.scrollIntoView({behavior:'smooth', block:'start'}); break; } } };
 }, 650);
 }; }
 const ob = document.getElementById('omakaseBtn');
@@ -855,7 +863,61 @@ if(heroImg){
   });
 }
 })();
-
+// かっこいいギミック（進捗バー・パララックス・3Dチルト・セクション登場）
+(function(){
+const bar = document.getElementById('progressBar');
+const heroImg = document.querySelector('.hero-in > img');
+let ticking = false;
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const sc = scrollY;
+  if (bar) bar.style.width = (max > 0 ? (sc / max) * 100 : 0) + '%';
+  if (heroImg && sc < 500) heroImg.style.transform = 'translateY(' + (sc * 0.18) + 'px) scale(1.15)';
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+onScroll();
+const big = document.querySelector('.hero-txt .big');
+if (big && big.animate) big.animate([{opacity:0, transform:'translateY(16px)'},{opacity:1, transform:'translateY(0)'}], {duration:800, easing:'ease-out', fill:'backwards'});
+const sub = document.querySelector('.hero-txt .sub');
+if (sub && sub.animate) sub.animate([{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'translateY(0)'}], {duration:800, delay:150, easing:'ease-out', fill:'backwards'});
+const gr = document.getElementById('greet');
+if (gr && gr.animate) gr.animate([{opacity:0},{opacity:1}], {duration:900, delay:350, fill:'backwards'});
+if (matchMedia('(pointer: fine)').matches){
+  let cur = null;
+  document.addEventListener('pointermove', e => {
+    const c = e.target && e.target.closest ? e.target.closest('.card') : null;
+    if (c !== cur){
+      if (cur){ cur.classList.remove('tilting'); cur.style.transform = ''; }
+      cur = c;
+      if (cur){
+        if (!cur.querySelector('.sheen')){ const s = document.createElement('span'); s.className = 'sheen'; cur.appendChild(s); }
+        cur.classList.add('tilting');
+      }
+    }
+    if (!cur) return;
+    const r = cur.getBoundingClientRect();
+    if (!r.width) return;
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    cur.style.setProperty('--mx', (px * 100) + '%');
+    cur.style.setProperty('--my', (py * 100) + '%');
+    cur.style.transform = 'perspective(700px) rotateX(' + ((0.5 - py) * 5).toFixed(2) + 'deg) rotateY(' + ((px - 0.5) * 6).toFixed(2) + 'deg) translateY(-2px)';
+  });
+}
+const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('rvon'); const u = en.target.querySelector('.uline'); if (u && u.animate) u.animate([{width:'0'},{width:'72px'}], {duration:850, easing:'ease-out', fill:'forwards'}); io.unobserve(en.target); } }); }, {threshold:.1});
+const armed = new WeakSet();
+function armSection(s){
+  if (armed.has(s)) return; armed.add(s);
+  s.classList.add('rv');
+  const h2 = s.querySelector('.sec-head h2');
+  if (h2 && !h2.querySelector('.uline')){ const u = document.createElement('span'); u.className = 'uline'; h2.appendChild(u); }
+  io.observe(s);
+}
+document.querySelectorAll('section').forEach(armSection);
+const mainEl = document.querySelector('main');
+if (mainEl){ new MutationObserver(ms => { ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1){ if (n.tagName === 'SECTION') armSection(n); if (n.querySelectorAll) n.querySelectorAll('section').forEach(armSection); } })); }).observe(mainEl, {childList:true, subtree:true}); }
+setTimeout(() => document.querySelectorAll('section').forEach(s => s.classList.add('rvon')), 2500);
+})();
 </script>
 </body>
 </html>
