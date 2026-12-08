@@ -1,39 +1,6 @@
 {
- "generated_at": "2026-12-08T10:33:41.763764+00:00",
+ "generated_at": "2026-12-08T13:17:17.825823+00:00",
  "items": [
-  {
-   "video_id": "pfe_uCG1ZtE",
-   "title": "2027 VCT Pacific Kickoff SEA Qualifier - Playoffs - Day 2",
-   "channel": "VALORANT Champions Tour Pacific",
-   "url": "https://www.youtube.com/watch?v=pfe_uCG1ZtE",
-   "thumb": "https://i.ytimg.com/vi/pfe_uCG1ZtE/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "VALORANT",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "fJHMNZnrcBQ",
-   "title": "LATE NIGHT GRIND! | Apex Legends Season 31 Ranked PREDATOR Grind 🔴 LIVE",
-   "channel": "NocturnOwl",
-   "url": "https://www.youtube.com/watch?v=fJHMNZnrcBQ",
-   "thumb": "https://i.ytimg.com/vi/fJHMNZnrcBQ/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "Apex Legends",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "lt0ckg_hBPA",
-   "title": "TE/VIT vs JDG/GEN - Day 3 - 2026 VALORANT Radiant International Invitational",
-   "channel": "VALORANT Champions Tour CN",
-   "url": "https://www.youtube.com/watch?v=lt0ckg_hBPA",
-   "thumb": "https://i.ytimg.com/vi/lt0ckg_hBPA/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "VALORANT",
-   "status": "live",
-   "starts_at": null
-  },
   {
    "video_id": "t9kwjZBLI-A",
    "title": "【24H NEWS LIVE】 最新ニュース ライブ配信中 ──24H LATEST NEWS LIVE NOW from JAPAN, Tokyo, NIPPON TV（日テレNEWS LIVE）",
@@ -57,17 +24,6 @@
    "starts_at": null
   },
   {
-   "video_id": "5QkpLjiCPTw",
-   "title": "【ライブ】12/8 夜ニュースまとめ 最新情報を厳選してお届け ANN/テレ朝【LIVE】",
-   "channel": "ANNnewsCH",
-   "url": "https://www.youtube.com/watch?v=5QkpLjiCPTw",
-   "thumb": "https://i.ytimg.com/vi/5QkpLjiCPTw/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
    "video_id": "coYw-eVU0Ks",
    "title": "【ライブ】日本の最新ニュースを24時間ライブ配信｜テレ朝NEWS24（Japan News LIVE）",
    "channel": "ANNnewsCH",
@@ -79,13 +35,13 @@
    "starts_at": null
   },
   {
-   "video_id": "t3MiOOJq1WU",
-   "title": "【令和8年度第9回開催】船橋競馬公式LIVE　「船橋ハートビートライブ」",
-   "channel": "船橋競馬場",
-   "url": "https://www.youtube.com/watch?v=t3MiOOJq1WU",
-   "thumb": "https://i.ytimg.com/vi/t3MiOOJq1WU/hqdefault.jpg",
-   "theme": "アニメ・漫画",
-   "keyword": "弱虫ペダル",
+   "video_id": "X1qIZB4xiGo",
+   "title": "【ライブ】最新天気ニュース・地震情報 2026年12月8日(火)20:00〜 ／夕方以降西日本日本海側から再び雨　明日もスッキリしない天気〈ウェザーニュースLiVEムーン・小林李衣奈／宇野沢達也〉",
+   "channel": "ウェザーニュース",
+   "url": "https://www.youtube.com/watch?v=X1qIZB4xiGo",
+   "thumb": "https://i.ytimg.com/vi/X1qIZB4xiGo/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
    "status": "live",
    "starts_at": null
   },
@@ -112,11 +68,22 @@
    "starts_at": null
   },
   {
-   "video_id": "d42YvCsLAHw",
-   "title": "パチンコ新台【花の慶次～雲のかなたに】今年-147万漢が慶次で年の瀬に大傾奇!! ︎#パチンコ #パチスロ #shorts",
-   "channel": "きっしー助六ちゃんねる",
-   "url": "https://www.youtube.com/watch?v=d42YvCsLAHw",
-   "thumb": "https://i.ytimg.com/vi/d42YvCsLAHw/hqdefault.jpg",
+   "video_id": "t2oSUGe2TpU",
+   "title": "【心霊スポット】恐怖のライブ配信！ホラー生放送で感じてください…",
+   "channel": "樹海放送",
+   "url": "https://www.youtube.com/watch?v=t2oSUGe2TpU",
+   "thumb": "https://i.ytimg.com/vi/t2oSUGe2TpU/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
+   "status": "live",
+   "starts_at": null
+  },
+  {
+   "video_id": "ZeZ049BUy8Q",
+   "title": "地震ライブ【広告なし】BSC24-第1 地震警戒放送24時　防災情報共有(地震・噴火・異常気象等)【読み上げあり】",
+   "channel": "自然災害情報共有放送局（ニコ生） BSC24",
+   "url": "https://www.youtube.com/watch?v=ZeZ049BUy8Q",
+   "thumb": "https://i.ytimg.com/vi/ZeZ049BUy8Q/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
@@ -134,15 +101,15 @@
    "starts_at": null
   },
   {
-   "video_id": "HbzPxrj1WV0",
-   "title": "🔴LIVE Season 31 Predator Ranked Grind! Going For TOP 50 🔴Apex Legends",
-   "channel": "Extesyy",
-   "url": "https://www.youtube.com/watch?v=HbzPxrj1WV0",
-   "thumb": "https://i.ytimg.com/vi/HbzPxrj1WV0/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "Apex Legends",
-   "status": "live",
-   "starts_at": null
+   "video_id": "YII598twjF8",
+   "title": "【 珍プレー好プレー 🔴 LIVE 】 プロ野球 珍プレー好プレー 大賞 2026 実況・同時観戦｜初心者・他球団ファン歓迎",
+   "channel": "ちろる",
+   "url": "https://www.youtube.com/watch?v=YII598twjF8",
+   "thumb": "https://i.ytimg.com/vi/YII598twjF8/hqdefault.jpg",
+   "theme": "その他",
+   "keyword": "野球観戦",
+   "status": "upcoming",
+   "starts_at": "2026-12-10T11:45:39+00:00"
   }
  ]
 }
