@@ -202,7 +202,7 @@ header{background:linear-gradient(90deg,#0a1424,#10263f 55%,#0a1424); border-bot
 .card .t{font-weight:800; color:#10233a;}
 .navbtn:hover{background:#10263f; color:#fff; border-color:#10263f;}
 .hero-in{border-radius:18px; box-shadow:0 22px 50px rgba(6,20,40,.35);}
-.newb{display:inline-block; vertical-align:4px; margin-left:9px; font-size:10px; font-weight:900; font-style:italic; letter-spacing:.24em; color:#ffd9a0; background:linear-gradient(135deg,#0a1424,#1d3f61); border:1px solid rgba(255,196,110,.6); border-radius:999px; padding:4px 11px 3px 13px; transform:skewX(-10deg); box-shadow:0 4px 12px rgba(10,20,36,.35); text-shadow:0 0 8px rgba(255,180,84,.45);}
+.newb{display:inline-block; vertical-align:4px; margin-left:9px; font-size:10px; font-weight:900; font-style:italic; letter-spacing:.06em; color:#ffd9a0; background:linear-gradient(135deg,#0a1424,#1d3f61); border:1px solid rgba(255,196,110,.6); border-radius:999px; padding:4px 11px 3px 13px; transform:skewX(-10deg); box-shadow:0 4px 12px rgba(10,20,36,.35); text-shadow:0 0 8px rgba(255,180,84,.45);}
 .pinb{background:none; border:none; cursor:pointer; color:#9db4c8; padding:2px 3px; line-height:0; border-radius:6px;}
 .pinb:hover{color:var(--peach);}
 .pinb.on{color:var(--peach);}
@@ -271,14 +271,14 @@ main{min-width:0;}
 <div class="hero-txt">
 <div class="big">好きが集まる、<br>ぼくだけのポータル。</div>
 <div id="greet"></div>
-<div class="sub">興味のあるテーマのNEWに、話題の発見も添えて。ニュース・YouTube・SNSから毎日お届け。</div>
+<div class="sub">興味のあるテーマのWhat's new?に、話題の発見も添えて。ニュース・YouTube・SNSから毎日お届け。</div>
 </div>
 </div>
 </div>
 
 <div class="ticker">
 <div class="ticker-in">
-<span class="tag">NEW速報</span>
+<span class="tag">What's new?</span>
 <div class="ticker-view"><div class="ticker-inner" id="tickerInner">読み込み中…</div></div>
 </div>
 </div>
@@ -295,7 +295,7 @@ main{min-width:0;}
 <div class="rowS" id="discRow"></div>
 </section>
 <section id="latestSection">
-<div class="sec-head"><span class="orb-ic" style="--acc:#f59e0b"></span><div><h2>リアルタイム情報（全テーマ） <span class="newb">NEW</span></h2><div class="cnt">全テーマから新しい順に7件・スライドできます</div></div>
+<div class="sec-head"><span class="orb-ic" style="--acc:#f59e0b"></span><div><h2>リアルタイム情報（全テーマ） <span class="newb">What's new?</span></h2><div class="cnt">全テーマから新しい順に7件・スライドできます</div></div>
 <div class="navs"><button class="navbtn" data-nav="latestRow:-1">‹</button><button class="navbtn" data-nav="latestRow:1">›</button></div></div>
 <div class="rowS" id="latestRow"></div>
 </section>
@@ -492,7 +492,7 @@ head.innerHTML = '<span class="orb-ic"></span><div><h2></h2><div class="cnt"></d
 head.querySelector('.orb-ic').style.setProperty('--acc', THEME_ACC[theme] || '#c4b5fd');
 const h2 = head.querySelector('h2'); h2.dataset.label = g.label;
 h2.textContent = g.label + ' ';
-const nb = document.createElement('span'); nb.className = 'newb'; nb.textContent = 'NEW'; h2.appendChild(nb);
+const nb = document.createElement('span'); nb.className = 'newb'; nb.textContent = "What's new?"; h2.appendChild(nb);
 head.querySelector('.cnt').textContent = '新しい順に ' + items.length + ' 件・固定した記事は先頭にきます';
 const navBtns = head.querySelectorAll('.navbtn');
 navBtns[0].onclick = () => slide(rowId, -1);
@@ -652,7 +652,7 @@ document.getElementById('favBtn').onclick = e => { favOnly =!favOnly; e.target.c
 // お楽しみ機能（挨拶・キラキラ・トップへ戻る）
 (function(){
 const hh = new Date().getHours();
-const gmsg = hh < 5 ? 'おつかれさま。夜更かしはほどほどにね。' : hh < 11 ? 'おはよう！今日も新しいNEWが届いてるよ。' : hh < 17 ? 'こんにちは！ちょっとのぞいてみてね。' : hh < 23 ? 'こんばんは！今日のNEW、見てみる？' : 'おつかれさま。今日も1日がんばったね。';
+const gmsg = hh < 5 ? 'おつかれさま。夜更かしはほどほどにね。' : hh < 11 ? 'おはよう！今日も新しいWhat\'s new?が届いてるよ。' : hh < 17 ? 'こんにちは！ちょっとのぞいてみてね。' : hh < 23 ? 'こんばんは！今日のWhat\'s new?、見てみる？' : 'おつかれさま。今日も1日がんばったね。';
 const ge = document.getElementById('greet'); if (ge) ge.textContent = gmsg;
 const tt = document.getElementById('toTop');
 if (tt){ addEventListener('scroll', () => tt.classList.toggle('show', scrollY > 600), {passive:true}); tt.onclick = () => scrollTo({top:0, behavior:'smooth'}); }
@@ -700,6 +700,9 @@ var heroImg=document.querySelector('.hero-in'), taps=0, lastTap=0;
 if(heroImg){
   heroImg.style.cursor='pointer';
   heroImg.addEventListener('click',function(){
+    var im = heroImg.querySelector('img');
+    if (im && im.animate){ var ty = Math.min(scrollY, 500) * 0.18;
+      im.animate([{transform:'translateY(' + ty + 'px) scale(1.15)'},{transform:'translateY(' + (ty - 7) + 'px) scale(1.2) rotate(.5deg)',offset:.35},{transform:'translateY(' + (ty + 2) + 'px) scale(1.16) rotate(-.4deg)',offset:.7},{transform:'translateY(' + ty + 'px) scale(1.15)'}],{duration:1400,easing:'ease-in-out'}); }
     var now=Date.now(); taps=(now-lastTap<2000)?taps+1:1; lastTap=now;
     if(taps>=3){ taps=0; showToast('龍がよろこんでるよ！今日もいい日になりそう。'); }
   });
