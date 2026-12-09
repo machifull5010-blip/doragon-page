@@ -209,6 +209,9 @@ header{background:linear-gradient(90deg,#0a1424,#10263f 55%,#0a1424); border-bot
 .pinb:hover{color:var(--peach);}
 .pinb.on{color:var(--peach);}
 .card.pinned{border-color:var(--peach); box-shadow:0 6px 18px rgba(249,115,22,.25);}
+.secpin{border:1px solid var(--line); background:var(--card); color:#5b7a94; border-radius:999px; padding:0 13px; height:38px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;}
+.secpin:hover{border-color:#f97316; color:#ea580c;}
+.secpin.on{background:linear-gradient(90deg,#f97316,#ef4444); border-color:transparent; color:#fff;}
 .pinbadge{position:absolute; top:8px; right:8px; z-index:3; font-size:10px; font-weight:900; letter-spacing:.08em; color:#fff; background:linear-gradient(90deg,#f97316,#ef4444); border-radius:999px; padding:3px 9px;}
 main{min-width:0;}
 
@@ -396,6 +399,9 @@ const setFavs = s => localStorage.setItem(FAV_KEY, JSON.stringify([...s]));
 const PIN_KEY = 'doragonpage.pins.v1';
 const getPins = () => { try { return JSON.parse(localStorage.getItem(PIN_KEY) || '[]');} catch(e){ return [];}};
 const setPins = arr => localStorage.setItem(PIN_KEY, JSON.stringify(arr));
+const SPIN_KEY = 'doragonpage.sectionpins.v1';
+const getSecPins = () => { try { return JSON.parse(localStorage.getItem(SPIN_KEY) || '[]');} catch(e){ return [];}};
+const setSecPins = arr => localStorage.setItem(SPIN_KEY, JSON.stringify(arr));
 const byDateDesc = (a,b) => (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0);
 let tickX = 0, tickHalf = 0, tickLast = 0, tickPaused = false, tickStarted = false, tickFrame = 0;
 function measureTick(){ const el = document.getElementById('tickerInner'); if (!el) return;
@@ -479,25 +485,45 @@ const favs = getFavs();
 const match = it => (!q || (it.title + it.source + (it.keyword||'')).includes(q)) && (!favOnly || favs.has(it.link));
 
 let rowSeq = 0;
-THEME_ORDER.forEach(theme => {
+const secPins = getSecPins();
+const secList = [];
+THEME_ORDER.forEach((theme, ti) => {
 if (activeTheme !== 'すべて' && activeTheme !== theme) return;
 const kws = THEME_KEYWORDS[theme] || [];
 const groups = kws.length ? kws.map(kw => ({label: KW_LABEL[kw] || kw,
 items: (DATA.themes[theme]?.items || []).filter(it => it.keyword === kw && match(it))}))
 : [{label: theme, items: (DATA.themes[theme]?.items || []).filter(match)}];
-groups.forEach(g => {
+groups.forEach((g, gi) => {
 if (!g.items.length) return;
 const items = sortForSection(g.items).slice(0, 14);
+const newest = items.reduce((m, it) => ((it.date || '') > m ? (it.date || '') : m), '');
+secList.push({theme, label: g.label, items, newest, ord: ti * 100 + gi, key: theme + '|' + g.label});
+});
+});
+secList.sort((a, b) => {
+const pa = secPins.indexOf(a.key), pb = secPins.indexOf(b.key);
+if (pa !== -1 || pb !== -1){ if (pa === -1) return 1; if (pb === -1) return -1; return pa - pb; }
+return (b.newest || '').localeCompare(a.newest || '') || (a.ord - b.ord);
+});
+secList.forEach(sd => {
+const theme = sd.theme, items = sd.items;
 const sec = document.createElement('section');
 const rowId = 'row-' + (rowSeq++);
 const head = document.createElement('div'); head.className = 'sec-head';
 head.innerHTML = '<span class="orb-ic"></span><div><h2></h2><div class="cnt"></div></div>' +
-'<div class="navs"><button class="navbtn">‹</button><button class="navbtn">›</button></div>';
+'<div class="navs"><button class="secpin"></button><button class="navbtn">‹</button><button class="navbtn">›</button></div>';
 head.querySelector('.orb-ic').style.setProperty('--acc', THEME_ACC[theme] || '#c4b5fd');
-const h2 = head.querySelector('h2'); h2.dataset.label = g.label;
-h2.textContent = g.label + ' ';
+const h2 = head.querySelector('h2'); h2.dataset.label = sd.label;
+h2.textContent = sd.label + ' ';
 const nb = document.createElement('span'); nb.className = 'newb'; nb.textContent = "What's new?"; h2.appendChild(nb);
 head.querySelector('.cnt').textContent = '新しい順に ' + items.length + ' 件・固定した記事は先頭にきます';
+const sp = head.querySelector('.secpin');
+const isSP = secPins.includes(sd.key);
+sp.className = 'secpin' + (isSP? ' on': '');
+sp.textContent = isSP? '固定中': '固定する';
+sp.title = 'このテーマを一番上に固定します';
+sp.onclick = () => { let pp = getSecPins().filter(x => x !== sd.key);
+if (!isSP) pp.unshift(sd.key); setSecPins(pp); render(); };
 const navBtns = head.querySelectorAll('.navbtn');
 navBtns[0].onclick = () => slide(rowId, -1);
 navBtns[1].onclick = () => slide(rowId, 1);
@@ -506,7 +532,6 @@ const row = document.createElement('div'); row.className = 'rowS'; row.id = rowI
 items.forEach(it => row.appendChild(card(it, theme)));
 sec.appendChild(row);
 content.appendChild(sec);
-});
 });
 if (!content.children.length){ const e = document.createElement('div'); e.className='empty';
 e.textContent = '表示できる実データがありません（架空記事では補完しません）。'; content.appendChild(e); }
