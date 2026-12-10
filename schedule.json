@@ -1,23 +1,12 @@
 {
- "generated_at": "2026-12-10T14:24:20.849099+00:00",
+ "generated_at": "2026-12-10T14:53:25.573598+00:00",
  "items": [
   {
-   "video_id": "zPib6KyF5Nk",
-   "title": "RAB LIVE! のライブ配信",
-   "channel": "RAB LIVE!",
-   "url": "https://www.youtube.com/watch?v=zPib6KyF5Nk",
-   "thumb": "https://i.ytimg.com/vi/zPib6KyF5Nk/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "gFRtAAmiFbE",
-   "title": "【 LIVE 】 東京 新宿 歌舞伎町 ライブ ２ / 『 Kabukicho Live Channel II 』",
-   "channel": "歌舞伎町 ライブ ちゃんねる 2『 Kabukicho Live Channel II 』",
-   "url": "https://www.youtube.com/watch?v=gFRtAAmiFbE",
-   "thumb": "https://i.ytimg.com/vi/gFRtAAmiFbE/hqdefault.jpg",
+   "video_id": "_k-5U7IeK8g",
+   "title": "Tokyo Live Camera 東京ライブカメラ Tokyo Bay 4K with Lofi and soft Jazz BGM in 4K UHD",
+   "channel": "Tokyo Views LIVE",
+   "url": "https://www.youtube.com/watch?v=_k-5U7IeK8g",
+   "thumb": "https://i.ytimg.com/vi/_k-5U7IeK8g/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
    "status": "live",
@@ -57,6 +46,17 @@
    "starts_at": null
   },
   {
+   "video_id": "yhZae5w16L0",
+   "title": "【FXライブ】大注目の米CPI（消費者物価指数）！ドル円さらなる上昇か！？為替介入はまだか？ ドル円トレード配信",
+   "channel": "FXマシーンくにお",
+   "url": "https://www.youtube.com/watch?v=yhZae5w16L0",
+   "thumb": "https://i.ytimg.com/vi/yhZae5w16L0/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
+   "status": "live",
+   "starts_at": null
+  },
+  {
    "video_id": "WVTFrYRN8nI",
    "title": "【ドラゴンズ】仲地抜け佐藤加入でどうなる！？投球回がどれだけ不足してるのか計算回！成功ルートと失敗ルートの予測も！【ライブ】",
    "channel": "プロ野球おっさんの疑問",
@@ -68,6 +68,17 @@
    "starts_at": null
   },
   {
+   "video_id": "BF5nkki1MwI",
+   "title": "【ニュースライブ】最新ニュースまとめ（Japan News Digest）（12月10日）｜TBS NEWS DIG",
+   "channel": "TBS NEWS DIG Powered by JNN",
+   "url": "https://www.youtube.com/watch?v=BF5nkki1MwI",
+   "thumb": "https://i.ytimg.com/vi/BF5nkki1MwI/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "生放送",
+   "status": "live",
+   "starts_at": null
+  },
+  {
    "video_id": "coYw-eVU0Ks",
    "title": "【ライブ】日本の最新ニュースを24時間ライブ配信｜テレ朝NEWS24（Japan News LIVE）",
    "channel": "ANNnewsCH",
@@ -75,17 +86,6 @@
    "thumb": "https://i.ytimg.com/vi/coYw-eVU0Ks/hqdefault.jpg",
    "theme": "テレビ・エンタメ",
    "keyword": "生放送",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "9SNdNYi2kNo",
-   "title": "ベタとアクアの何でも相談室　2026年12月10日",
-   "channel": "久武けいしの徒然草",
-   "url": "https://www.youtube.com/watch?v=9SNdNYi2kNo",
-   "thumb": "https://i.ytimg.com/vi/9SNdNYi2kNo/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "ブセファランドラ",
    "status": "live",
    "starts_at": null
   },
