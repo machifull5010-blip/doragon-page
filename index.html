@@ -166,6 +166,20 @@ border-radius:12px; overflow:hidden; margin-bottom:8px; box-shadow:0 2px 8px rgb
 justify-content:center; border-right:1px solid var(--line); padding:10px 4px;}
 .gtime.live{background:#fee2e2; color:#dc2626; font-size:12px;}
 .gmain{padding:9px 12px;}
+.gmain.hasthumb{display:flex; gap:10px; align-items:flex-start;}
+.gthumb{position:relative; flex:none; width:96px; cursor:pointer;}
+.gthumb img{width:96px; height:54px; object-fit:cover; border-radius:8px; display:block; background:#0b2440;}
+.gthumb .playmini{position:absolute; right:4px; bottom:4px; background:rgba(11,36,64,.85); color:#ffd9a0;
+font-size:10px; font-weight:700; border-radius:999px; padding:2px 8px;}
+.gmain .gtxt{min-width:0; flex:1;}
+#miniPlayer{position:fixed; right:14px; bottom:14px; width:min(340px,92vw); z-index:60;
+background:#0b2440; border-radius:14px; overflow:hidden; box-shadow:0 12px 34px rgba(2,20,44,.45);}
+#miniPlayer .mp-head{display:flex; align-items:center; gap:8px; padding:7px 8px 7px 12px;}
+#miniPlayer .mp-head span{flex:1; min-width:0; color:#eaf4ff; font-size:12px; font-weight:700;
+white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#miniPlayer .mp-head button{flex:none; width:28px; height:28px; border-radius:50%; border:1px solid rgba(255,255,255,.35);
+background:transparent; color:#fff; font-size:15px; cursor:pointer; line-height:1;}
+#miniPlayer iframe{width:100%; aspect-ratio:16/9; border:0; display:block; background:#000;}
 .gmain .gt2{font-size:14px; font-weight:700; line-height:1.5;}
 .gmain .gm2{font-size:12px; color:var(--muted); margin-top:2px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
 .tchip{font-size:10px; border:1px solid var(--line); border-radius:999px; padding:1px 7px; color:#0369a1; background:#f0f9ff;}
@@ -388,6 +402,10 @@ main{min-width:0;}
 <footer>DORAGON PAGE — 好きが集まる、ぼくだけのポータル。ニュースは実取得データです（取得日時は上部に表示）。</footer>
 
 <div id="progressBar"></div>
+<div id="miniPlayer" hidden>
+<div class="mp-head"><span id="mpTitle"></span><button id="mpClose" title="閉じる" onclick="closeMiniPlayer()">×</button></div>
+<iframe id="mpFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer" title="ライブ配信の小窓プレーヤー"></iframe>
+</div>
 <button id="toTop" title="トップへ戻る">↑</button>
 <script>
 let THEME_ORDER = ['アクアリウム','ゲーム','アニメ・漫画','音楽','テレビ・エンタメ','その他'];
@@ -626,13 +644,33 @@ const row = document.createElement('div'); row.className = 'grow2';
 const time = document.createElement('div'); time.className = 'gtime' + (it.status === 'live' ? ' live' : '');
 time.textContent = it.status === 'live' ? '配信中' : hhmm(it.starts_at);
 const main = document.createElement('div'); main.className = 'gmain';
-main.innerHTML = '<a class="gt2" target="_blank" rel="noopener"></a><div class="gm2"></div>';
+main.innerHTML = '<div class="gtxt"><a class="gt2" target="_blank" rel="noopener"></a><div class="gm2"></div></div>';
 const a = main.querySelector('.gt2'); a.href = it.url; a.textContent = it.title;
 const gm = main.querySelector('.gm2');
 if (it.channel){ const c = document.createElement('span'); c.textContent = it.channel; gm.appendChild(c); }
 const chip = document.createElement('span'); chip.className = 'tchip'; chip.textContent = it.theme; gm.appendChild(chip);
+if (it.thumb){
+main.classList.add('hasthumb');
+const th = document.createElement('div'); th.className = 'gthumb';
+th.innerHTML = '<img loading="lazy" referrerpolicy="no-referrer"><span class="playmini">▶ 小窓で観る</span>';
+const im = th.querySelector('img'); im.src = it.thumb; im.alt = it.title || '';
+if (it.video_id){ th.title = '小窓で観る'; th.onclick = () => openMiniPlayer(it.video_id, it.title); }
+main.insertBefore(th, main.firstChild);
+}
 row.appendChild(time); row.appendChild(main);
 return row;
+}
+
+function openMiniPlayer(vid, title){
+const mp = document.getElementById('miniPlayer');
+document.getElementById('mpTitle').textContent = title || '';
+document.getElementById('mpFrame').src = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0';
+mp.hidden = false;
+}
+function closeMiniPlayer(){
+const mp = document.getElementById('miniPlayer');
+document.getElementById('mpFrame').src = 'about:blank';
+mp.hidden = true;
 }
 
 function renderSchedule(){
