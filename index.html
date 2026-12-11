@@ -487,7 +487,7 @@ function card(it, theme){
 const favs = getFavs(), isFav = favs.has(it.link);
 const el = document.createElement('div'); el.className = 'card';
 el.style.setProperty('--acc', THEME_ACC[theme] || THEME_ACC[it.theme] || '#f9a8d4');
-const imgSrc = it.thumb || poolPick(theme, it.link) || poolPick(it.theme, it.link) || '';
+const imgSrc = (it.thumb ? it.thumb.replace(/&amp;/g, '&') : '') || poolPick(theme, it.link) || poolPick(it.theme, it.link) || '';
 const badge = VIA_LABEL[it.via] || '';
 el.innerHTML =
 '<div class="thumb">' + (imgSrc? '<img loading="lazy" alt="" referrerpolicy="no-referrer">': '') +
@@ -653,7 +653,7 @@ if (it.thumb){
 main.classList.add('hasthumb');
 const th = document.createElement('div'); th.className = 'gthumb';
 th.innerHTML = '<img loading="lazy" referrerpolicy="no-referrer"><span class="playmini">▶ 小窓で観る</span>';
-const im = th.querySelector('img'); im.src = it.thumb; im.alt = it.title || '';
+const im = th.querySelector('img'); im.src = it.thumb.replace(/&amp;/g, '&'); im.alt = it.title || '';
 if (it.video_id){ th.title = '小窓で観る'; th.onclick = () => openMiniPlayer(it.video_id, it.title); }
 main.insertBefore(th, main.firstChild);
 }
