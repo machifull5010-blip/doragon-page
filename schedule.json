@@ -1,6 +1,28 @@
 {
- "generated_at": "2026-12-11T07:16:18.685438+00:00",
+ "generated_at": "2026-12-11T10:16:11.444703+00:00",
  "items": [
+  {
+   "video_id": "KBumqKT7Ct8",
+   "title": "2027 VCT Pacific Kickoff SEA Qualifier - Playoffs - Day 5",
+   "channel": "VALORANT Champions Tour Pacific",
+   "url": "https://www.youtube.com/watch?v=KBumqKT7Ct8",
+   "thumb": "https://i.ytimg.com/vi/KBumqKT7Ct8/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "VALORANT",
+   "status": "live",
+   "starts_at": null
+  },
+  {
+   "video_id": "BQ2o8pBdASk",
+   "title": "2027 VCT Pacific Kickoff SEA Qualifier - Playoffs - วันที่ 5",
+   "channel": "VALORANT Esports Thailand",
+   "url": "https://www.youtube.com/watch?v=BQ2o8pBdASk",
+   "thumb": "https://i.ytimg.com/vi/BQ2o8pBdASk/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "VALORANT",
+   "status": "live",
+   "starts_at": null
+  },
   {
    "video_id": "1d0QY74lz0o",
    "title": "LATE NIGHT GRIND! | Apex Legends Season 31 Ranked PREDATOR Grind 🔴 LIVE",
@@ -13,57 +35,13 @@
    "starts_at": null
   },
   {
-   "video_id": "d2L7fRa3Z3M",
-   "title": "garage東京　前日ライブ",
-   "channel": "浅岡園芸のポトス革命チャンネル",
-   "url": "https://www.youtube.com/watch?v=d2L7fRa3Z3M",
-   "thumb": "https://i.ytimg.com/vi/d2L7fRa3Z3M/hqdefault.jpg",
-   "theme": "植物",
-   "keyword": "アガベ",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "DHjKTOYqNs4",
-   "title": "【FXライブ】株安でもクロス円安でもドル円激強！どうなる？！まずは生き残れ！",
-   "channel": "AkiのFXライブトレード【原野生活】",
-   "url": "https://www.youtube.com/watch?v=DHjKTOYqNs4",
-   "thumb": "https://i.ytimg.com/vi/DHjKTOYqNs4/hqdefault.jpg",
-   "theme": "植物",
-   "keyword": "アガベ",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "5cNBRGk5T9E",
-   "title": "【やっちゃん乱入!?】2026/12/11土谷ますみ先生の寄せ植えをライブにてお届け！グリーンギャラリーガーデンズ八王子本店より。",
-   "channel": "グリーンギャラリーガーデンズ",
-   "url": "https://www.youtube.com/watch?v=5cNBRGk5T9E",
-   "thumb": "https://i.ytimg.com/vi/5cNBRGk5T9E/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "ブセファランドラ",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "0L8T50n20Ro",
-   "title": "【秘密基地通信】だらだら作業ライブ‼️",
-   "channel": "久武けいしの徒然草",
-   "url": "https://www.youtube.com/watch?v=0L8T50n20Ro",
-   "thumb": "https://i.ytimg.com/vi/0L8T50n20Ro/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "ブセファランドラ",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "MHvDIgPU8zo",
-   "title": "🔴 APEX LEGENDS LIVE 🔥 RANKED GRIND, NO HIGH KILL GAMES & NO CLUTCHES! PRED! | ROAD TO BRONZE",
-   "channel": "jt5609",
-   "url": "https://www.youtube.com/watch?v=MHvDIgPU8zo",
-   "thumb": "https://i.ytimg.com/vi/MHvDIgPU8zo/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "Apex Legends",
+   "video_id": "78aKIooVy0Q",
+   "title": "超！急遽生配信！阪神JF2026",
+   "channel": "ヤスアジTV",
+   "url": "https://www.youtube.com/watch?v=78aKIooVy0Q",
+   "thumb": "https://i.ytimg.com/vi/78aKIooVy0Q/hqdefault.jpg",
+   "theme": "アニメ・漫画",
+   "keyword": "弱虫ペダル",
    "status": "live",
    "starts_at": null
   },
@@ -88,6 +66,17 @@
    "keyword": "Apex Legends",
    "status": "live",
    "starts_at": null
+  },
+  {
+   "video_id": "klLTkpO52Bw",
+   "title": "2027 VCT Pacific Kickoff Japan Qualifier - Finals - Grand Final",
+   "channel": "",
+   "url": "https://www.youtube.com/watch?v=klLTkpO52Bw",
+   "thumb": "https://i.ytimg.com/vi/klLTkpO52Bw/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "VALORANT",
+   "status": "upcoming",
+   "starts_at": "2026-12-12T02:45:00+00:00"
   }
  ]
 }
