@@ -296,6 +296,7 @@ main{min-width:0;}
 <input id="q" type="search" placeholder="キーワード・テーマ・記事を検索">
 <button class="btn" id="searchBtn">検索</button>
 <button class="btn ghost" id="favBtn">★ お気に入り</button>
+<button class="btn ghost" id="updBtn">↻ 更新</button>
 </div>
 </div>
 </header>
@@ -747,27 +748,48 @@ body.appendChild(row);
 });
 }
 
-Promise.all([
-fetch('themes.json').then(r => r.json()).catch(() => null),
-fetch('news.json').then(r => r.json()),
-fetch('guides.json').then(r => r.json()).catch(() => ({guides: []})),
-fetch('schedule.json').then(r => r.json()).catch(() => ({items: []})),
-fetch('events.json').then(r => r.json()).catch(() => ({items: []}))
+var lastGen = '';
+function loadData(bust){
+var q = bust ? ('?t=' + Date.now()) : '';
+var opt = bust ? {cache: 'no-store'} : {};
+return Promise.all([
+fetch('themes.json' + q, opt).then(r => r.json()).catch(() => null),
+fetch('news.json' + q, opt).then(r => r.json()),
+fetch('guides.json' + q, opt).then(r => r.json()).catch(() => ({guides: []})),
+fetch('schedule.json' + q, opt).then(r => r.json()).catch(() => ({items: []})),
+fetch('events.json' + q, opt).then(r => r.json()).catch(() => ({items: []}))
 ]).then(([tcfg, d, g, sch, ev]) => {
 SCHEDULE = sch || {items: []};
 EVENTS = ev || {items: []};
 if (tcfg && tcfg.themes && tcfg.themes.length){ THEME_ORDER = tcfg.themes.map(t => t.name);
 tcfg.themes.forEach(t => { THEME_KEYWORDS[t.name] = t.keywords || []; }); }
 DATA = d; GUIDES = g.guides || [];
+lastGen = d.generated_at || '';
 document.getElementById('fetchMeta').textContent =
 'ニュース取得日時: ' + new Date(d.generated_at).toLocaleString('ja-JP') + '（実取得データ）';
 renderChips(); render(); renderSchedule(); renderDiscovery(); renderEvents();
-}).catch(() => {
+return lastGen;
+});
+}
+loadData(false).catch(() => {
 document.getElementById('fetchMeta').textContent = 'ニュースデータを読み込めませんでした。';
 });
 document.getElementById('searchBtn').onclick = render;
 document.getElementById('q').addEventListener('input', render);
 document.getElementById('favBtn').onclick = e => { favOnly =!favOnly; e.target.classList.toggle('on', favOnly); render();};
+document.getElementById('updBtn').onclick = () => {
+var b = document.getElementById('updBtn');
+if (b.disabled) return;
+var prev = lastGen;
+b.disabled = true; b.textContent = '更新中…';
+loadData(true).then(g => {
+b.textContent = (g && g !== prev) ? '更新したよ' : '最新だよ';
+setTimeout(() => { b.textContent = '↻ 更新'; b.disabled = false; }, 2000);
+}).catch(() => {
+b.textContent = '更新できなかった';
+setTimeout(() => { b.textContent = '↻ 更新'; b.disabled = false; }, 2000);
+});
+};
 // お楽しみ機能（挨拶・キラキラ・トップへ戻る）
 (function(){
 const hh = new Date().getHours();
