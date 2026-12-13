@@ -786,20 +786,22 @@ var b = document.getElementById('updBtn');
 var ico = document.getElementById('updIco');
 if (b.disabled) return;
 b.disabled = true;
-var spinning = true;
+var loadDone = false;
+var stopTarget = 0;
 var t0 = performance.now();
 function spinStep(t){
-if (!spinning) { ico.style.transform = ''; return; }
-ico.style.transform = 'rotate(' + (((t - t0) % 800) / 800 * 360) + 'deg)';
+var e = t - t0;
+if (loadDone && e >= stopTarget) { ico.style.transform = ''; b.disabled = false; return; }
+ico.style.transform = 'rotate(' + ((e % 800) / 800 * 360) + 'deg)';
 requestAnimationFrame(spinStep);
 }
 requestAnimationFrame(spinStep);
-var minSpin = new Promise(r => setTimeout(r, 900));
-Promise.all([loadData(true), minSpin]).then(() => {
-spinning = false; b.disabled = false;
-}).catch(() => {
-spinning = false; b.disabled = false;
-});
+function finishSpin(){
+var e = performance.now() - t0;
+stopTarget = Math.max(1600, Math.ceil((e + 800) / 800) * 800);
+loadDone = true;
+}
+loadData(true).then(finishSpin).catch(finishSpin);
 };
 document.querySelectorAll('#updIco .flm').forEach(function(el, i){
 el.animate([{transform: 'translateY(0) scaleY(1)', opacity: 0.55}, {transform: 'translateY(-1.6px) scaleY(1.13)', opacity: 0.95}, {transform: 'translateY(0.6px) scaleY(0.94)', opacity: 0.7}], {duration: 1250 + i * 380, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out'});
