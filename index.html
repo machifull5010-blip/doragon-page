@@ -122,6 +122,7 @@ background:rgba(255,93,93,.95); color:#fff; font-size:11px; display:flex; align-
 .card .t{font-size:13px; line-height:1.55; font-weight:600; display:-webkit-box; -webkit-line-clamp:3;
 -webkit-box-orient:vertical; overflow:hidden;}
 .card .m{margin-top:auto; font-size:11px; color:var(--muted); display:flex; justify-content:space-between; align-items:center; gap:6px;}
+.card .m .src{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .star{background:none; border:none; color:var(--muted); font-size:17px; cursor:pointer; padding:0; line-height:1;}
 .star.fav{color:var(--gold);}
 aside{display:flex; flex-direction:column; gap:16px;}
@@ -240,7 +241,7 @@ header{background:linear-gradient(90deg,#0a1424,#10263f 55%,#0a1424); border-bot
 .navbtn:hover{background:#10263f; color:#fff; border-color:#10263f;}
 .hero-in{border-radius:18px; box-shadow:0 22px 50px rgba(6,20,40,.35);}
 .newb{display:inline-block; vertical-align:4px; margin-left:9px; font-size:10px; font-weight:900; font-style:italic; letter-spacing:.06em; color:#ffd9a0; background:linear-gradient(135deg,#0a1424,#1d3f61); border:1px solid rgba(255,196,110,.6); border-radius:999px; padding:4px 11px 3px 13px; transform:skewX(-10deg); box-shadow:0 4px 12px rgba(10,20,36,.35); text-shadow:0 0 8px rgba(255,180,84,.45);}
-.pinb{background:none; border:none; cursor:pointer; color:#9db4c8; padding:2px 3px; line-height:0; border-radius:6px;}
+.pinb{background:none; border:none; cursor:pointer; color:#9db4c8; padding:7px 8px; line-height:0; border-radius:6px;}
 .pinb:hover{color:var(--peach);}
 .pinb.on{color:var(--peach);}
 .card.pinned{border-color:var(--peach); box-shadow:0 6px 18px rgba(249,115,22,.25);}
@@ -504,7 +505,7 @@ el.style.setProperty('--acc', THEME_ACC[theme] || THEME_ACC[it.theme] || '#f9a8d
 const imgSrc = (it.thumb ? it.thumb.replace(/&amp;/g, '&') : '') || poolPick(theme, it.link) || poolPick(it.theme, it.link) || '';
 const badge = VIA_LABEL[it.via] || '';
 el.innerHTML =
-'<div class="thumb">' + (imgSrc? '<img loading="lazy" alt="" referrerpolicy="no-referrer">': '') +
+'<div class="thumb">' + (imgSrc? '<img loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer">': '') +
 (badge? '<span class="badge"></span>': '') +
 (it.media === 'video'? '<span class="play">▶</span>': '') + '</div>' +
 '<div class="body"><a class="t" target="_blank" rel="noopener"></a>' +
@@ -597,7 +598,7 @@ sec.appendChild(row);
 content.appendChild(sec);
 });
 if (!content.children.length){ const e = document.createElement('div'); e.className='empty';
-e.textContent = '表示できる実データがありません（架空記事では補完しません）。'; content.appendChild(e); }
+e.textContent = q ? ('「' + q + '」は見つからなかったよ。別の言葉で試してみて。') : '表示できる実データがありません（架空記事では補完しません）。'; content.appendChild(e); }
 
 const latest = allItems().filter(match).slice(0,7);
 const lr = document.getElementById('latestRow'); lr.innerHTML = '';
@@ -663,7 +664,7 @@ const chip = document.createElement('span'); chip.className = 'tchip'; chip.text
 if (it.thumb){
 main.classList.add('hasthumb');
 const th = document.createElement('div'); th.className = 'gthumb';
-th.innerHTML = '<a target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer"></a>';
+th.innerHTML = '<a target="_blank" rel="noopener"><img loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>';
 const lk = th.querySelector('a'); lk.href = it.url || ('https://www.youtube.com/watch?v=' + it.video_id);
 const im = th.querySelector('img'); im.src = it.thumb.replace(/&amp;/g, '&'); im.alt = it.title || '';
 main.insertBefore(th, main.firstChild);
@@ -742,7 +743,7 @@ const main = document.createElement('div'); main.className = 'gmain hasthumb';
 const CAT_THEME = {'音楽ライブ': '音楽', 'お笑いライブ': 'テレビ・エンタメ', 'ゲームライブ': 'ゲーム', 'スポーツライブ': 'その他', 'アニメ': 'アニメ・漫画'};
 const th = document.createElement('div'); th.className = 'gthumb';
 const ta = document.createElement('a'); ta.href = it.url; ta.target = '_blank'; ta.rel = 'noopener';
-const im = document.createElement('img'); im.loading = 'lazy'; im.alt = '';
+const im = document.createElement('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = '';
 im.src = poolPick(CAT_THEME[it.category] || 'その他', it.url) || '';
 ta.appendChild(im); th.appendChild(ta); main.appendChild(th);
 const txt = document.createElement('div'); txt.className = 'gtxt';
