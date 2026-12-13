@@ -1,56 +1,23 @@
 {
- "generated_at": "2026-12-13T04:16:43.434827+00:00",
+ "generated_at": "2026-12-13T07:16:33.636601+00:00",
  "items": [
-  {
-   "video_id": "01Cppf7p-Lk",
-   "title": "RED BULL HOME GROUND WATCH PARTY",
-   "channel": "Ludwig",
-   "url": "https://www.youtube.com/watch?v=01Cppf7p-Lk",
-   "thumb": "https://i.ytimg.com/vi/01Cppf7p-Lk/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "VALORANT",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "1V06I4kXo18",
-   "title": "【J1 第19節】横浜F･マリノスvsV・ファーレン長崎｜Jリーグ｜サッカー同時視聴",
-   "channel": "家サカch【サッカー同時視聴】",
-   "url": "https://www.youtube.com/watch?v=1V06I4kXo18",
-   "thumb": "https://i.ytimg.com/vi/1V06I4kXo18/hqdefault.jpg",
-   "theme": "その他",
-   "keyword": "野球観戦",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "kLmjSw1ekgQ",
-   "title": "【LIVE 癒しBGM】グッピー水槽をただ眺める 🐟｜眠れない夜・何もしたくない日に｜作業用・勉強・睡眠・リラックス｜Guppy Aquarium Live",
-   "channel": "うっちーPとエンタメの世界【大人の秘密基地】",
-   "url": "https://www.youtube.com/watch?v=kLmjSw1ekgQ",
-   "thumb": "https://i.ytimg.com/vi/kLmjSw1ekgQ/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "ブセファランドラ",
-   "status": "live",
-   "starts_at": null
-  },
-  {
-   "video_id": "_ZoeE8wtlpk",
-   "title": "🌿【LIVE】癒やしのアクアリウム｜60cm水槽の熱帯魚と水草｜水景日誌",
-   "channel": "水景日誌",
-   "url": "https://www.youtube.com/watch?v=_ZoeE8wtlpk",
-   "thumb": "https://i.ytimg.com/vi/_ZoeE8wtlpk/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "ブセファランドラ",
-   "status": "live",
-   "starts_at": null
-  },
   {
    "video_id": "wTyPjfp43c8",
    "title": "🔴 Season 31 Apex Predator GRIND LIVE 🔴 Apex Legends Ranked",
    "channel": "The Man Vita",
    "url": "https://www.youtube.com/watch?v=wTyPjfp43c8",
    "thumb": "https://i.ytimg.com/vi/wTyPjfp43c8/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "Apex Legends",
+   "status": "live",
+   "starts_at": null
+  },
+  {
+   "video_id": "9CnmK8d_GQQ",
+   "title": "🔴LIVE Season 31 Predator Ranked Grind! Going For TOP 50 🔴Apex Legends",
+   "channel": "Extesyy",
+   "url": "https://www.youtube.com/watch?v=9CnmK8d_GQQ",
+   "thumb": "https://i.ytimg.com/vi/9CnmK8d_GQQ/hqdefault.jpg",
    "theme": "ゲーム",
    "keyword": "Apex Legends",
    "status": "live",
