@@ -737,16 +737,22 @@ items.forEach(it => {
 const label = dateLabel(it.date + 'T00:00:00');
 if (label !== lastDate){ lastDate = label;
 const h = document.createElement('div'); h.className = 'guide-date'; h.textContent = label; body.appendChild(h); }
-const row = document.createElement('div'); row.className = 'grow2';
-const cat = document.createElement('div'); cat.className = 'gtime'; cat.style.fontSize = '12px';
-cat.textContent = it.category.replace('ライブ', '');
-const main = document.createElement('div'); main.className = 'gmain';
-main.innerHTML = '<a class="gt2" target="_blank" rel="noopener"></a><div class="gm2"></div>';
-const a = main.querySelector('.gt2'); a.href = it.url; a.textContent = it.title;
-const gm = main.querySelector('.gm2');
+const row = document.createElement('div'); row.className = 'grow2 sched';
+const main = document.createElement('div'); main.className = 'gmain hasthumb';
+const CAT_THEME = {'音楽ライブ': '音楽', 'お笑いライブ': 'テレビ・エンタメ', 'ゲームライブ': 'ゲーム', 'スポーツライブ': 'その他', 'アニメ': 'アニメ・漫画'};
+const th = document.createElement('div'); th.className = 'gthumb';
+const ta = document.createElement('a'); ta.href = it.url; ta.target = '_blank'; ta.rel = 'noopener';
+const im = document.createElement('img'); im.loading = 'lazy'; im.alt = '';
+im.src = poolPick(CAT_THEME[it.category] || 'その他', it.url) || '';
+ta.appendChild(im); th.appendChild(ta); main.appendChild(th);
+const txt = document.createElement('div'); txt.className = 'gtxt';
+txt.innerHTML = '<a class="gt2" target="_blank" rel="noopener"></a><div class="gm2"></div>';
+const a = txt.querySelector('.gt2'); a.href = it.url; a.textContent = it.title;
+const gm = txt.querySelector('.gm2');
 if (it.source){ const c = document.createElement('span'); c.textContent = it.source; gm.appendChild(c); }
 const chip = document.createElement('span'); chip.className = 'tchip'; chip.textContent = it.category; gm.appendChild(chip);
-row.appendChild(cat); row.appendChild(main);
+main.appendChild(txt);
+row.appendChild(main);
 body.appendChild(row);
 });
 }
