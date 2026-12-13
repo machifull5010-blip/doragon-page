@@ -786,11 +786,19 @@ var b = document.getElementById('updBtn');
 var ico = document.getElementById('updIco');
 if (b.disabled) return;
 b.disabled = true;
-var spin = ico.animate([{transform: 'rotate(0deg)'}, {transform: 'rotate(360deg)'}], {duration: 800, iterations: Infinity});
-loadData(true).then(() => {
-spin.cancel(); b.disabled = false;
+var spinning = true;
+var t0 = performance.now();
+function spinStep(t){
+if (!spinning) { ico.style.transform = ''; return; }
+ico.style.transform = 'rotate(' + (((t - t0) % 800) / 800 * 360) + 'deg)';
+requestAnimationFrame(spinStep);
+}
+requestAnimationFrame(spinStep);
+var minSpin = new Promise(r => setTimeout(r, 900));
+Promise.all([loadData(true), minSpin]).then(() => {
+spinning = false; b.disabled = false;
 }).catch(() => {
-spin.cancel(); b.disabled = false;
+spinning = false; b.disabled = false;
 });
 };
 document.querySelectorAll('#updIco .flm').forEach(function(el, i){
