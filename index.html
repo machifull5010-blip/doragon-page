@@ -45,6 +45,7 @@ border:none; border-radius:999px; padding:11px 18px; cursor:pointer; font-size:1
 #updBtn{flex:0 0 auto; padding:2px 4px; background:transparent; border:none; box-shadow:none;}
 #updIco{display:inline-flex; font-size:19px; line-height:1; font-weight:800; color:#f6d67c;}
 #updIco svg{display:block;}
+#updIco .flm{transform-box: fill-box; transform-origin: 50% 100%;}
 .hero{max-width:1320px; margin:14px auto 0; padding:0 16px;}
 .hero-in{position:relative; border-radius:22px; overflow:hidden; border:1px solid var(--line); height:216px;
 box-shadow:0 18px 44px rgba(31,68,120,.25);}
@@ -299,7 +300,7 @@ main{min-width:0;}
 <input id="q" type="search" placeholder="キーワード・テーマ・記事を検索">
 <button class="btn" id="searchBtn">検索</button>
 <button class="btn ghost" id="favBtn">★ お気に入り</button>
-<button class="btn ghost" id="updBtn" title="情報を更新" aria-label="情報を更新"><span id="updIco"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><defs><radialGradient id="hishi" cx="38%" cy="28%" r="88%"><stop offset="0%" stop-color="#d8f3ff"/><stop offset="30%" stop-color="#6fd2ff"/><stop offset="58%" stop-color="#1e9be0"/><stop offset="82%" stop-color="#1663b8"/><stop offset="100%" stop-color="#0d3f7e"/></radialGradient><linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbe38a"/><stop offset="55%" stop-color="#e9bc45"/><stop offset="100%" stop-color="#c98f1b"/></linearGradient><filter id="soft1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.9"/></filter><filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><circle cx="12" cy="12" r="10.3" fill="url(#hishi)"/><ellipse cx="12" cy="17.5" rx="7.6" ry="4.4" fill="#0a2c5c" opacity="0.45" filter="url(#soft2)"/><ellipse cx="12" cy="6.4" rx="6.8" ry="3.6" fill="#9fdcff" opacity="0.5" filter="url(#soft2)"/><g stroke="url(#goldg)" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M11.1 13.2 C8.7 12.3 6.9 10 6.7 6.9"/><path d="M8.7 10.6 C8.3 9.2 8.6 7.8 9.7 6.7"/><path d="M12.9 13.2 C15.3 12.3 17.1 10 17.3 6.9"/><path d="M15.3 10.6 C15.7 9.2 15.4 7.8 14.3 6.7"/><path d="M12 12.4 V14.4"/><path d="M8.2 18.4 A5.6 5.6 0 0 0 15.8 18.4"/></g><ellipse cx="12" cy="10.2" rx="1.5" ry="2.2" fill="url(#goldg)"/><path d="M10.2 15 H13.8 L13.2 16.8 H10.8 Z" fill="url(#goldg)"/><ellipse cx="8.4" cy="6.9" rx="3.1" ry="1.9" fill="#ffffff" opacity="0.65" filter="url(#soft1)" transform="rotate(-18 8.4 6.9)"/><circle cx="12" cy="12" r="10.3" fill="none" stroke="#a8d8ff" stroke-width="0.5" opacity="0.55"/></svg></span></button>
+<button class="btn ghost" id="updBtn" title="情報を更新" aria-label="情報を更新"><span id="updIco"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><defs><radialGradient id="hishi" cx="38%" cy="28%" r="88%"><stop offset="0%" stop-color="#d8f3ff"/><stop offset="30%" stop-color="#6fd2ff"/><stop offset="58%" stop-color="#1e9be0"/><stop offset="82%" stop-color="#1663b8"/><stop offset="100%" stop-color="#0d3f7e"/></radialGradient><linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbe38a"/><stop offset="55%" stop-color="#e9bc45"/><stop offset="100%" stop-color="#c98f1b"/></linearGradient><filter id="soft1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.9"/></filter><filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter><clipPath id="stoneclip"><circle cx="12" cy="12" r="10.3"/></clipPath></defs><circle cx="12" cy="12" r="10.3" fill="url(#hishi)"/><g clip-path="url(#stoneclip)"><ellipse cx="12" cy="17.5" rx="7.6" ry="4.4" fill="#0a2c5c" opacity="0.45" filter="url(#soft2)"/><ellipse class="flm" cx="12" cy="16.2" rx="6.6" ry="5.2" fill="#7dd3fc" opacity="0.5" filter="url(#soft2)"/><path class="flm" d="M8.8 20.2 C7.8 17.8 8 15.7 9 13.8 C10 15.7 10 18 8.8 20.2 Z" fill="#7dd3fc" opacity="0.7" filter="url(#soft1)"/><path class="flm" d="M15.2 20.2 C16.2 17.8 16 15.7 15 13.8 C14 15.7 14 18 15.2 20.2 Z" fill="#7dd3fc" opacity="0.7" filter="url(#soft1)"/><path class="flm" d="M12 20.4 C10.5 17.4 10.7 14.4 12 11.4 C13.3 14.4 13.5 17.4 12 20.4 Z" fill="#bae6fd" opacity="0.85" filter="url(#soft1)"/><ellipse class="flm" cx="12" cy="18" rx="2.7" ry="2.1" fill="#ffffff" opacity="0.55" filter="url(#soft1)"/><ellipse cx="12" cy="6.4" rx="6.8" ry="3.6" fill="#9fdcff" opacity="0.5" filter="url(#soft2)"/></g><g stroke="url(#goldg)" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M11.1 13.2 C8.7 12.3 6.9 10 6.7 6.9"/><path d="M8.7 10.6 C8.3 9.2 8.6 7.8 9.7 6.7"/><path d="M12.9 13.2 C15.3 12.3 17.1 10 17.3 6.9"/><path d="M15.3 10.6 C15.7 9.2 15.4 7.8 14.3 6.7"/><path d="M12 12.4 V14.4"/><path d="M8.2 18.4 A5.6 5.6 0 0 0 15.8 18.4"/></g><ellipse cx="12" cy="10.2" rx="1.5" ry="2.2" fill="url(#goldg)"/><path d="M10.2 15 H13.8 L13.2 16.8 H10.8 Z" fill="url(#goldg)"/><ellipse cx="8.4" cy="6.9" rx="3.1" ry="1.9" fill="#ffffff" opacity="0.65" filter="url(#soft1)" transform="rotate(-18 8.4 6.9)"/><circle cx="12" cy="12" r="10.3" fill="none" stroke="#a8d8ff" stroke-width="0.5" opacity="0.55"/></svg></span></button>
 </div>
 </div>
 </header>
@@ -785,16 +786,16 @@ var b = document.getElementById('updBtn');
 var ico = document.getElementById('updIco');
 if (b.disabled) return;
 b.disabled = true;
-var mark = ico.innerHTML;
 var spin = ico.animate([{transform: 'rotate(0deg)'}, {transform: 'rotate(360deg)'}], {duration: 800, iterations: Infinity});
 loadData(true).then(() => {
-spin.cancel(); ico.textContent = '✓';
-setTimeout(() => { ico.innerHTML = mark; b.disabled = false; }, 1600);
+spin.cancel(); b.disabled = false;
 }).catch(() => {
-spin.cancel(); ico.textContent = '✕';
-setTimeout(() => { ico.innerHTML = mark; b.disabled = false; }, 1600);
+spin.cancel(); b.disabled = false;
 });
 };
+document.querySelectorAll('#updIco .flm').forEach(function(el, i){
+el.animate([{transform: 'translateY(0) scaleY(1)', opacity: 0.55}, {transform: 'translateY(-1.6px) scaleY(1.13)', opacity: 0.95}, {transform: 'translateY(0.6px) scaleY(0.94)', opacity: 0.7}], {duration: 1250 + i * 380, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out'});
+});
 // お楽しみ機能（挨拶・キラキラ・トップへ戻る）
 (function(){
 const hh = new Date().getHours();
