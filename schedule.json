@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T13:31:29.820029+00:00",
+ "generated_at": "2026-12-16T13:37:42.625785+00:00",
  "items": [
   {
    "video_id": "nJ1GoRDPUmY",
@@ -145,6 +145,28 @@
    "starts_at": null
   },
   {
+   "video_id": "LHZGCjiL54E",
+   "title": "【ライブ】東方カフェアレンジで日本一周ドライブ☕ 作業用・勉強用BGM｜Touhou Cafe Lofi Drive",
+   "channel": "Ateam【音楽cover】",
+   "url": "https://www.youtube.com/watch?v=LHZGCjiL54E",
+   "thumb": "https://i.ytimg.com/vi/LHZGCjiL54E/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "status": "live",
+   "starts_at": null
+  },
+  {
+   "video_id": "5B4LmH4JbnY",
+   "title": "【ライブ】渋谷スクランブル交差点 / Shibuya Scramble Crossing Live Camera【LIVE】ANN/テレ朝",
+   "channel": "ANNnewsCH",
+   "url": "https://www.youtube.com/watch?v=5B4LmH4JbnY",
+   "thumb": "https://i.ytimg.com/vi/5B4LmH4JbnY/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "status": "live",
+   "starts_at": null
+  },
+  {
    "video_id": "Tx8xkBRojcw",
    "title": "【作業用BGM】ことばの水槽 LIVE｜あなたのコメントが魚の餌になる",
    "channel": "ITAMAE Sound",
@@ -222,17 +244,6 @@
    "starts_at": null
   },
   {
-   "video_id": "KNBSNv_txIY",
-   "title": "日本の音楽の海外での苦戦とか、日本から世界を目指す新グループへの期待とか　（#エンタメのミライ）",
-   "channel": "徳力の「エンタメのミライ」",
-   "url": "https://www.youtube.com/watch?v=KNBSNv_txIY",
-   "thumb": "https://i.ytimg.com/vi/KNBSNv_txIY/hqdefault.jpg",
-   "theme": "音楽",
-   "keyword": "ライブ情報 音楽",
-   "status": "live",
-   "starts_at": null
-  },
-  {
    "video_id": "FMMZTLNpNL0",
    "title": "湘南茅ヶ崎　Beach and Waves　（　江ノ島　）2026　ライブ",
    "channel": "湘南茅ヶ崎 Beach and Waves",
@@ -240,6 +251,17 @@
    "thumb": "https://i.ytimg.com/vi/FMMZTLNpNL0/hqdefault.jpg",
    "theme": "音楽",
    "keyword": "ライブ情報 音楽",
+   "status": "live",
+   "starts_at": null
+  },
+  {
+   "video_id": "WOhQnyLXLKQ",
+   "title": "猫向けテレビ 🐟 水槽ライブ配信：猫が見る魚の映像（4Kアクアリウム・音楽なし）",
+   "channel": "Cat TV Fish Tank 4K | Real Aquarium Ambience",
+   "url": "https://www.youtube.com/watch?v=WOhQnyLXLKQ",
+   "thumb": "https://i.ytimg.com/vi/WOhQnyLXLKQ/hqdefault.jpg",
+   "theme": "アクアリウム",
+   "keyword": "水草 水槽",
    "status": "live",
    "starts_at": null
   },
@@ -255,13 +277,13 @@
    "starts_at": null
   },
   {
-   "video_id": "SR-8Veh2WO4",
-   "title": "Apex Legends | New Split Ranks | Sri Lanka",
-   "channel": "L4NZ",
-   "url": "https://www.youtube.com/watch?v=SR-8Veh2WO4",
-   "thumb": "https://i.ytimg.com/vi/SR-8Veh2WO4/hqdefault.jpg",
+   "video_id": "3tkJ4b43tSs",
+   "title": "6 MOIS pour réussir à MONTER RADIANT sur Valorant... Va t'il y arriver ?!",
+   "channel": "SachaSLM",
+   "url": "https://www.youtube.com/watch?v=3tkJ4b43tSs",
+   "thumb": "https://i.ytimg.com/vi/3tkJ4b43tSs/hqdefault.jpg",
    "theme": "ゲーム",
-   "keyword": "Apex Legends",
+   "keyword": "VALORANT",
    "status": "live",
    "starts_at": null
   },
