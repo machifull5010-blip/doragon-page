@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T04:29:14.062860+00:00",
+ "generated_at": "2026-12-16T04:35:01.124581+00:00",
  "items": [
   {
    "video_id": "I3Ni96irslQ",
@@ -123,17 +123,6 @@
    "starts_at": null
   },
   {
-   "video_id": "maTtxT82ZdY",
-   "title": "【JULIA】12/16 音楽で〝島おこし〟津堅島ライブ配信",
-   "channel": "音楽で島おこし@津堅島",
-   "url": "https://www.youtube.com/watch?v=maTtxT82ZdY",
-   "thumb": "https://i.ytimg.com/vi/maTtxT82ZdY/hqdefault.jpg",
-   "theme": "音楽",
-   "keyword": "ライブ情報 音楽",
-   "status": "live",
-   "starts_at": null
-  },
-  {
    "video_id": "PLKWWWo6flU",
    "title": "【チル】エビ水槽【コメント飼育】",
    "channel": "エビフライ🍤",
@@ -156,17 +145,6 @@
    "starts_at": null
   },
   {
-   "video_id": "LHZGCjiL54E",
-   "title": "【ライブ】東方カフェアレンジで日本一周ドライブ☕ 作業用・勉強用BGM｜Touhou Cafe Lofi Drive",
-   "channel": "Ateam【音楽cover】",
-   "url": "https://www.youtube.com/watch?v=LHZGCjiL54E",
-   "thumb": "https://i.ytimg.com/vi/LHZGCjiL54E/hqdefault.jpg",
-   "theme": "音楽",
-   "keyword": "ライブ情報 音楽",
-   "status": "live",
-   "starts_at": null
-  },
-  {
    "video_id": "Tx8xkBRojcw",
    "title": "【作業用BGM】ことばの水槽 LIVE｜あなたのコメントが魚の餌になる",
    "channel": "ITAMAE Sound",
@@ -178,11 +156,11 @@
    "starts_at": null
   },
   {
-   "video_id": "f4_KyZea_Mo",
-   "title": "【歌枠】I’ve Sound１時間ノンストップ歌枠！🎤 #ウタノライブ 【KARAOKE/VTuber】",
-   "channel": "UTANO ch. 白玖ウタノ",
-   "url": "https://www.youtube.com/watch?v=f4_KyZea_Mo",
-   "thumb": "https://i.ytimg.com/vi/f4_KyZea_Mo/hqdefault.jpg",
+   "video_id": "rX7c2h5-JiY",
+   "title": "【自律神経にやさしい音楽】ヒーリング音楽と自然音で交感神経を減衰、副交感神経を促進させリラックス 不眠や疲労感を解消【めまい・耳鳴り・不安感・恐怖・イライラ・食欲不振・不眠】",
+   "channel": "Relax Music BGM CHANNEL",
+   "url": "https://www.youtube.com/watch?v=rX7c2h5-JiY",
+   "thumb": "https://i.ytimg.com/vi/rX7c2h5-JiY/hqdefault.jpg",
    "theme": "音楽",
    "keyword": "ライブ情報 音楽",
    "status": "live",
@@ -266,13 +244,13 @@
    "starts_at": null
   },
   {
-   "video_id": "MWy-Y8EOyCY",
-   "title": "500 Subs ASAP?|D3 to P2|SaveMe|Comp Grind|Live!! #live #valorantlive #valorantindia #valorant #india",
-   "channel": "ihAcKfTw^ ",
-   "url": "https://www.youtube.com/watch?v=MWy-Y8EOyCY",
-   "thumb": "https://i.ytimg.com/vi/MWy-Y8EOyCY/hqdefault.jpg",
+   "video_id": "8rjfd-9_bSs",
+   "title": "APEX LEGENDS MOBILE - yes, actually.",
+   "channel": "IntenseReality",
+   "url": "https://www.youtube.com/watch?v=8rjfd-9_bSs",
+   "thumb": "https://i.ytimg.com/vi/8rjfd-9_bSs/hqdefault.jpg",
    "theme": "ゲーム",
-   "keyword": "VALORANT",
+   "keyword": "Apex Legends",
    "status": "live",
    "starts_at": null
   },
@@ -286,6 +264,17 @@
    "keyword": "VIVANT",
    "status": "live",
    "starts_at": null
+  },
+  {
+   "video_id": "kpVY0E5GSQY",
+   "title": "【DBD】居住13日 / ルカの樹レベル34～( DeadbyDaylight)",
+   "channel": "さくさくよんた",
+   "url": "https://www.youtube.com/watch?v=kpVY0E5GSQY",
+   "thumb": "https://i.ytimg.com/vi/kpVY0E5GSQY/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "Dead by Daylight",
+   "status": "upcoming",
+   "starts_at": "2026-12-16T04:30:00+00:00"
   },
   {
    "video_id": "d61qvmbASsQ",
