@@ -496,7 +496,7 @@ if (pa !== -1 || pb !== -1){ if (pa === -1) return 1; if (pb === -1) return -1; 
 return byDateDesc(a,b); }); };
 
 function fmtDate(iso){ if(!iso) return ''; const d = new Date(iso);
-return (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');}
+return d.toLocaleString('ja-JP', {timeZone:'Asia/Tokyo', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false});}
 
 function card(it, theme){
 const favs = getFavs(), isFav = favs.has(it.link);
@@ -643,12 +643,13 @@ b.onclick = () => slide(id, parseInt(d, 10));
 });
 
 function hhmm(iso){ const d = new Date(iso);
-return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+return d.toLocaleTimeString('ja-JP', {timeZone:'Asia/Tokyo', hour:'2-digit', minute:'2-digit', hour12:false}); }
 function dateLabel(iso){ const d = new Date(iso);
-const same = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
-const base = d.toLocaleDateString('ja-JP', {month:'numeric', day:'numeric', weekday:'short'});
-if (d.getFullYear() !== new Date().getFullYear()) return d.getFullYear() + '/' + base;
-return (same(d, new Date()) ? '今日 ' : same(d, new Date(Date.now()+86400000)) ? '明日 ' : '') + base; }
+const jstDay = (x) => x.toLocaleDateString('en-CA', {timeZone:'Asia/Tokyo'});
+const base = d.toLocaleDateString('ja-JP', {timeZone:'Asia/Tokyo', month:'numeric', day:'numeric', weekday:'short'});
+const jstYear = (x) => Number(x.toLocaleDateString('en-CA', {timeZone:'Asia/Tokyo', year:'numeric'}));
+if (jstYear(d) !== jstYear(new Date())) return jstYear(d) + '/' + base;
+return (jstDay(d) === jstDay(new Date()) ? '今日 ' : jstDay(d) === jstDay(new Date(Date.now()+86400000)) ? '明日 ' : '') + base; }
 
 function guideRow(it){
 const row = document.createElement('div'); row.className = 'grow2 sched';
@@ -778,7 +779,7 @@ tcfg.themes.forEach(t => { THEME_KEYWORDS[t.name] = t.keywords || []; }); }
 DATA = d; GUIDES = g.guides || [];
 lastGen = d.generated_at || '';
 document.getElementById('fetchMeta').textContent =
-'ニュース取得日時: ' + new Date(d.generated_at).toLocaleString('ja-JP') + '（実取得データ）';
+'ニュース取得日時: ' + new Date(d.generated_at).toLocaleString('ja-JP', {timeZone:'Asia/Tokyo'}) + '（日本時間・実取得データ）';
 renderChips(); render(); renderSchedule(); renderDiscovery(); renderEvents();
 return lastGen;
 });
