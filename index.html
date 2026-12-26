@@ -200,6 +200,8 @@ justify-content:center; border-right:1px solid var(--line); padding:10px 4px;}
 .gmain .gm2 span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;}
 .gmain .gm2{font-size:12px; color:var(--muted); margin-top:2px; display:flex; gap:8px; align-items:center; flex-wrap:nowrap; min-width:0;}
 .tchip{font-size:11px; border:1px solid var(--line); border-radius:999px; padding:1px 7px; color:#0369a1; background:#f0f9ff;}
+.pfchip{background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe; flex:none;}
+.gmain .gm2{flex-wrap:wrap; row-gap:4px;}
 footer{max-width:1320px; margin:0 auto; padding:8px 16px 30px; font-size:12px; color:var(--muted);}
 @media (max-width:1180px){.rowS{grid-auto-columns:calc((100% - 22px)/3);}}
 @media (max-width:900px){
@@ -312,8 +314,8 @@ main{min-width:0;}
 /* ---- 見た目・サイズ整え 2026-12-26（本人指示）: 比率・余白・文字階層の統一 ---- */
 button{font-family:inherit;}
 /* カード画像は全カード同じ比率に固定（実測で高さ93〜216pxとばらついていた）。
-   2026-12-26 本人指示「縦の長さをもう少し広めにして」で4:3→10:9に縦長化 */
-.card .thumb{aspect-ratio:10/9; overflow:hidden;}
+   2026-12-26 本人指示で4:3→10:9→1/1に縦長化（モバイル5:4→10:9） */
+.card .thumb{aspect-ratio:1/1; overflow:hidden;}
 .card .body{padding:12px 12px 13px; gap:8px;}
 .card .thumb img{position:absolute; inset:0; z-index:0;}
 .card .badge,.card .play{z-index:2;}
@@ -355,7 +357,7 @@ section{margin-bottom:24px;}
 .chip{font-size:14px;}
 .secpin{height:42px;}
 .card .t{font-size:15px; min-height:calc(1.5em * 3);}
-.card .thumb{aspect-ratio:5/4;}
+.card .thumb{aspect-ratio:10/9;}
 .rowS{gap:10px; grid-auto-columns:76%;}
 }
 </style>
@@ -471,7 +473,7 @@ section{margin-bottom:24px;}
 </div>
 <div class="rail railsec">
 <section id="scheduleSection">
-<div class="sec-head"><span class="orb-ic" style="--acc:#ef4444"></span><div><h2>番組表（ライブガイド）</h2><div class="cnt">配信中と、これから始まるライブの予定（実取得）</div></div></div>
+<div class="sec-head"><span class="orb-ic" style="--acc:#ef4444"></span><div><h2>番組表（ライブガイド）</h2><div class="cnt">YouTube・ニコニコ生放送・OPENREC・ツイキャスの配信中と予定（実取得）</div></div></div>
 <div id="scheduleBody"></div>
 </section>
 <section id="eventsSection">
@@ -852,6 +854,7 @@ if (it.status === 'live'){ st.className = 'livedot'; st.textContent = '配信中
 gm.appendChild(st);
 if (it.channel){ const c = document.createElement('span'); c.textContent = it.channel; gm.appendChild(c); }
 const chip = document.createElement('span'); chip.className = 'tchip'; chip.textContent = it.theme; gm.appendChild(chip);
+if (it.platform){ const pf = document.createElement('span'); pf.className = 'tchip pfchip'; pf.textContent = it.platform; gm.appendChild(pf); }
 if (it.thumb){
 main.classList.add('hasthumb');
 const th = document.createElement('div'); th.className = 'gthumb';
