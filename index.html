@@ -311,8 +311,10 @@ main{min-width:0;}
 .railsec .orb-ic{width:30px; height:30px;}
 /* ---- 見た目・サイズ整え 2026-12-26（本人指示）: 比率・余白・文字階層の統一 ---- */
 button{font-family:inherit;}
-/* カード画像は全カード同じ比率に固定（実測で高さ93〜216pxとばらついていた） */
-.card .thumb{aspect-ratio:4/3; overflow:hidden;}
+/* カード画像は全カード同じ比率に固定（実測で高さ93〜216pxとばらついていた）。
+   2026-12-26 本人指示「縦の長さをもう少し広めにして」で4:3→10:9に縦長化 */
+.card .thumb{aspect-ratio:10/9; overflow:hidden;}
+.card .body{padding:12px 12px 13px; gap:8px;}
 .card .thumb img{position:absolute; inset:0; z-index:0;}
 .card .badge,.card .play{z-index:2;}
 /* タイトル3行分の高さを確保してカード高さをそろえる */
@@ -353,6 +355,7 @@ section{margin-bottom:24px;}
 .chip{font-size:14px;}
 .secpin{height:42px;}
 .card .t{font-size:15px; min-height:calc(1.5em * 3);}
+.card .thumb{aspect-ratio:5/4;}
 .rowS{gap:10px; grid-auto-columns:76%;}
 }
 </style>
@@ -581,12 +584,21 @@ const KW_POOL = {
 'テクノロジー': ['assets/pool-discovery-1.webp'],
 '健康': ['assets/pool-discovery-2.webp']
 };
+/* 代替画像は欄ごとに交互に選ぶ（2026-12-26）: リンクのハッシュ任せだと
+   同じ欄で同じ絵が続くことがあったため、描画順のカウンタで回す。
+   render() の先頭でリセットするので再描画でも割り当ては安定する。 */
+let _poolSeq = {};
 function poolPickKw(it, theme, seed){
 const pool = KW_POOL[it && it.keyword];
 if (pool && pool.length){
-let x = 0; const s = String(seed || '');
-for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0;
-return pool[x % pool.length];
+const s = String(seed || '');
+if (s.endsWith('#fb')){ /* 実画像が読めなかった時の代替は次の絵にする */
+let x = 0; for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0;
+return pool[(x + 1) % pool.length];
+}
+const kw = it.keyword;
+const n = _poolSeq[kw] || 0; _poolSeq[kw] = n + 1;
+return pool[n % pool.length];
 }
 return poolPick(theme, seed) || poolPick(it && it.theme, seed);
 }
@@ -710,6 +722,7 @@ if (el) el.scrollBy({left: dir * el.clientWidth * 0.9, behavior: 'smooth'});}
 function normSearch(t){ return String(t || '').normalize('NFKC').toLowerCase()
 .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); }
 function render(){
+_poolSeq = {};
 const q = normSearch(document.getElementById('q').value.trim());
 const content = document.getElementById('content'); content.innerHTML = '';
 const favs = getFavs();
