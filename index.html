@@ -264,7 +264,7 @@ main{min-width:0;}
 .funbox .fm{font-size:12px; color:#78716c; margin-top:2px;}
 .funbtn{margin-top:9px; width:100%; border:none; cursor:pointer; border-radius:999px; padding:9px 10px; font-size:13px; font-weight:800; color:#fff; background:linear-gradient(90deg,#f59e0b,#ec4899);}
 .funbtn:active{transform:scale(.97);}
-#greet{font-size:13px; font-weight:700; color:#ffffff; margin-top:10px; text-shadow:0 1px 8px rgba(2,32,54,.45);}
+#greet{font-size:13px; font-weight:800; color:#0b3a5c; margin-top:10px; text-shadow:0 1px 6px rgba(255,255,255,.85), 0 0 2px rgba(255,255,255,.9);}
 .spotlight{outline:3px solid #ec4899 !important; outline-offset:2px;}
 #toTop{position:fixed; right:16px; bottom:16px; z-index:60; width:46px; height:46px; border-radius:50%; border:none; cursor:pointer; background:#0b2a4a; color:#ffd9a0; font-size:19px; font-weight:900; box-shadow:0 6px 18px rgba(2,32,54,.35); opacity:0; pointer-events:none; transition:opacity .25s;}
 #toTop.show{opacity:1; pointer-events:auto;}
@@ -627,6 +627,25 @@ el.querySelector('.m').appendChild(pinb);
 return el;
 }
 
+// ティッカー文面の整形（2026-12-26）: SNS投稿の絵文字・ハッシュタグ・挨拶・
+// 長文がそのまま流れると文脈不明の断片になるため、表示用にだけ整える。
+// カード側のタイトルは変えない。
+function cleanTicker(t){
+let s = String(t || '')
+.replace(/https?:\/\/\S+/g, ' ')
+.replace(/\b[\w-]+\.(?:com|co\.jp|jp|net|org|tv|be|io)\/\S*/g, ' ')
+.replace(/[#＃][^\s#＃]+/g, ' ')
+.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{13000}-\u{1342F}\u{FE0F}\u{200D}\u{20E3}]/gu, ' ')
+.replace(/^(おはようございます|おはよう|こんにちは|こんばんは|こんみおん[〜～!！]*|久しぶりの生放送[！!]*|生放送[！!]*)\s*/u, '')
+.replace(/\s+/g, ' ').trim();
+if (s.length > 48){
+const cut = s.slice(0, 48);
+const m = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('！'), cut.lastIndexOf('？'), cut.lastIndexOf(' '), cut.lastIndexOf('、'));
+s = (m >= 24 ? cut.slice(0, m + (cut[m] === ' ' ? 0 : 1)) : cut).trim() + '…';
+}
+return s;
+}
+
 function allItems(){
 const out = [], seen = new Set();
 THEME_ORDER.forEach(t => { (DATA.themes[t]?.items || []).forEach(it => {
@@ -709,7 +728,7 @@ li.innerHTML = '<span class="no"></span><a target="_blank" rel="noopener"></a>';
 li.querySelector('.no').textContent = i+1;
 const a = li.querySelector('a'); a.href = it.link; a.textContent = it.title; rol.appendChild(li);});
 
-const tick = allItems().slice(0,12).map(it => '' + it.title);
+const tick = allItems().slice(0,12).map(it => cleanTicker(it.title)).filter(Boolean);
 const tInner = document.getElementById('tickerInner');
 tInner.textContent = '';
 [...tick,...tick].forEach(t => { const s = document.createElement('span'); s.textContent = t; tInner.appendChild(s);});
