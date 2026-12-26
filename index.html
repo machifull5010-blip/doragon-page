@@ -249,8 +249,11 @@ header{background:linear-gradient(90deg,#0a1424,#10263f 55%,#0a1424); border-bot
 .navbtn:hover{background:#10263f; color:#fff; border-color:#10263f;}
 .hero-in{border-radius:18px; box-shadow:0 22px 50px rgba(6,20,40,.35);}
 .newb{display:inline-block; vertical-align:4px; margin-left:9px; font-size:11px; font-weight:900; font-style:italic; letter-spacing:.06em; color:#ffd9a0; background:linear-gradient(135deg,#0a1424,#1d3f61); border:1px solid rgba(255,196,110,.6); border-radius:999px; padding:4px 11px 3px 13px; transform:skewX(-10deg); box-shadow:0 4px 12px rgba(10,20,36,.35); text-shadow:0 0 8px rgba(255,180,84,.45);}
-.themelab{display:inline-block; vertical-align:4px; margin-left:9px; font-size:11.5px; font-weight:900; letter-spacing:.04em; color:#0d2138; background:#fff; border:2px solid var(--acc,#c4b5fd); border-radius:999px; padding:2px 10px 1px; white-space:nowrap;}
-.themelab::before{content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--acc,#c4b5fd); margin-right:6px; vertical-align:0;}
+/* テーマは文字でなく色で見分ける（2026-12-26 本人指示）: 欄の左バー＋淡い背景＋見出し下線 */
+.kwsec{border-left:7px solid var(--acc,#c4b5fd); border-radius:14px; padding:14px 14px 4px 16px;
+background:linear-gradient(90deg, color-mix(in srgb, var(--acc,#c4b5fd) 13%, #fff), color-mix(in srgb, var(--acc,#c4b5fd) 4%, #fff) 60%, rgba(255,255,255,0));}
+.kwsec .sec-head{border-bottom:3px solid var(--acc,#c4b5fd);}
+.chipdot{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:7px; vertical-align:-1px; box-shadow:0 0 0 2px rgba(255,255,255,.7);}
 .promo img.kobox{height:190px;}
 .pinb{background:none; border:none; cursor:pointer; color:#9db4c8; padding:7px 8px; line-height:0; border-radius:6px;}
 .pinb:hover{color:var(--peach);}
@@ -544,8 +547,8 @@ return pool[x % pool.length];
 return poolPick(theme, seed) || poolPick(it && it.theme, seed);
 }
 const THEME_ACC = {
-'アクアリウム': '#10b981', '植物': '#65a30d', 'ゲーム': '#8b5cf6', 'アニメ・漫画': '#ec4899',
-'音楽': '#f97316', 'テレビ・エンタメ': '#0ea5e9', 'その他': '#f59e0b',
+'アクアリウム': '#0891b2', '植物': '#16a34a', 'ゲーム': '#7c3aed', 'アニメ・漫画': '#db2777',
+'音楽': '#dc2626', 'テレビ・エンタメ': '#ca8a04', 'その他': '#64748b',
 '新しい発見': '#f59e0b'
 };
 let SCHEDULE = {items: []};
@@ -688,7 +691,8 @@ return (b.newest || '').localeCompare(a.newest || '') || (a.ord - b.ord);
 });
 secList.forEach(sd => {
 const theme = sd.theme, items = sd.items;
-const sec = document.createElement('section');
+const sec = document.createElement('section'); sec.className = 'kwsec';
+sec.style.setProperty('--acc', THEME_ACC[theme] || '#c4b5fd');
 const rowId = 'row-' + (rowSeq++);
 const head = document.createElement('div'); head.className = 'sec-head';
 head.innerHTML = '<span class="orb-ic"></span><div><h2></h2><div class="cnt"></div></div>' +
@@ -696,8 +700,6 @@ head.innerHTML = '<span class="orb-ic"></span><div><h2></h2><div class="cnt"></d
 head.querySelector('.orb-ic').style.setProperty('--acc', THEME_ACC[theme] || '#c4b5fd');
 const h2 = head.querySelector('h2'); h2.dataset.label = sd.label;
 h2.textContent = sd.label + ' ';
-const tl = document.createElement('span'); tl.className = 'themelab'; tl.textContent = theme;
-tl.style.setProperty('--acc', THEME_ACC[theme] || '#c4b5fd'); h2.appendChild(tl);
 const nb = document.createElement('span'); nb.className = 'newb'; nb.textContent = "What's new?"; h2.appendChild(nb);
 head.querySelector('.cnt').textContent = '新しい順に ' + items.length + ' 件・固定した記事は先頭にきます';
 const sp = head.querySelector('.secpin');
@@ -756,7 +758,9 @@ function renderChips(){
 const box = document.getElementById('themeChips'); box.innerHTML = '';
 ['すべて',...THEME_ORDER].forEach(t => {
 const b = document.createElement('button'); b.className = 'chip' + (activeTheme===t? ' on': '');
-b.textContent = t; b.onclick = () => { activeTheme = t; const qEl = document.getElementById('q'); if (qEl) qEl.value = ''; renderChips(); render();}; box.appendChild(b);
+if (THEME_ACC[t]){ const d = document.createElement('span'); d.className = 'chipdot';
+d.style.background = THEME_ACC[t]; b.appendChild(d); }
+b.appendChild(document.createTextNode(t)); b.onclick = () => { activeTheme = t; const qEl = document.getElementById('q'); if (qEl) qEl.value = ''; renderChips(); render();}; box.appendChild(b);
 });
 }
 
