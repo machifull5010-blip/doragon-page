@@ -309,6 +309,52 @@ main{min-width:0;}
 .railsec .sec-head h2{font-size:17px;}
 .railsec .sec-head .cnt{font-size:11px;}
 .railsec .orb-ic{width:30px; height:30px;}
+/* ---- 見た目・サイズ整え 2026-12-26（本人指示）: 比率・余白・文字階層の統一 ---- */
+button{font-family:inherit;}
+/* カード画像は全カード同じ比率に固定（実測で高さ93〜216pxとばらついていた） */
+.card .thumb{aspect-ratio:4/3; overflow:hidden;}
+.card .thumb img{position:absolute; inset:0; z-index:0;}
+.card .badge,.card .play{z-index:2;}
+/* タイトル3行分の高さを確保してカード高さをそろえる */
+.card .t{font-size:14px; min-height:calc(1.55em * 3);}
+.card .m{font-size:12px;}
+.card{border-radius:16px;}
+/* 文字サイズの階層をそろえる（11.5/13.5等の半端な値を寄せる） */
+.sec-head .cnt,.railsec .sec-head .cnt{font-size:12px;}
+.ticker-inner{font-size:12px;}
+.secpin{font-size:12px;}
+.gmain .gt2{font-size:14px;}
+#greet{font-size:14px;}
+/* ヘッダーの操作部品は高さ38pxに統一、チップとそろえる */
+.search input{height:38px; font-size:14px; padding:0 14px;}
+#searchBtn{height:38px; padding:0 18px;}
+.visitor img{height:44px;}
+#updIco svg{width:40px; height:40px;}
+.pinb{font-size:12px;}
+.themes{top:73px;}
+/* 余白・角丸の統一 */
+section{margin-bottom:24px;}
+.kwsec{border-radius:16px; padding:16px 16px 8px;}
+.rail{padding:16px;}
+.rowS{gap:12px; grid-auto-columns:calc((100% - 48px)/5); padding:4px 2px 12px;}
+.hero-in{border-radius:20px;}
+/* 右レールの画像高さをそろえる（104pxと190pxが混在していた） */
+.promo img,.promo img.kobox,.promo.aff img{height:170px;}
+@media (max-width:1180px){.rowS{grid-auto-columns:calc((100% - 24px)/3);}}
+@media (max-width:900px){
+/* モバイルのヘッダーを圧縮（212px→約102px）: ロゴとアイコンを1行、検索は入力＋ボタン1行 */
+.head-in{flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 12px;}
+.logo{font-size:20px;}
+.headtools{margin-left:auto; order:2;}
+.search{flex:1 1 100%; flex-wrap:nowrap; margin-left:0; order:3;}
+.search input{flex:1; border-radius:999px;}
+.search .btn{flex:none;}
+.themes{top:115px;}
+.chip{font-size:14px;}
+.secpin{height:42px;}
+.card .t{font-size:15px; min-height:calc(1.5em * 3);}
+.rowS{gap:10px; grid-auto-columns:76%;}
+}
 </style>
 </head>
 <body>
