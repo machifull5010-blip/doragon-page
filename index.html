@@ -435,7 +435,7 @@ main{min-width:0;}
 <h3 id="guideModalTitle"></h3><div class="mtag" id="guideModalTag"></div><div id="guideModalBody"></div>
 </div></div>
 
-<footer>DORAGON PAGE — 好きが集まる、ぼくだけのポータル。ニュースは実取得データです（取得日時は上部に表示）。<br>ブセファランドラ写真: Manuel Werner / <a href="https://commons.wikimedia.org/wiki/File:Bluish_sheen_on_Bucephalandra_2_Foto_MWerner.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY 4.0)</footer>
+<footer>DORAGON PAGE — 好きが集まる、ぼくだけのポータル。ニュースは実取得データです（取得日時は上部に表示）。<br>代替写真（Wikimedia Commons）: ブセファランドラ <a href="https://commons.wikimedia.org/wiki/File:Bluish_sheen_on_Bucephalandra_2_Foto_MWerner.jpg" target="_blank" rel="noopener">Manuel Werner</a> (CC BY 4.0) / <a href="https://commons.wikimedia.org/wiki/File:Bucephalandra_Shine_Blue_and_Bucephalandra_pygmaea_ex_situ.jpg" target="_blank" rel="noopener">Manuel Werner</a> (CC BY-SA 4.0)、メダカ <a href="https://commons.wikimedia.org/wiki/File:Nihon_Medaka_in_Medaka_World_of_Higashiyama_Zoo_-_1.jpg" target="_blank" rel="noopener">KKPCW</a> (CC BY-SA 4.0) / <a href="https://commons.wikimedia.org/wiki/File:Oryzias_latipes(Hamamatsu,Shizuoka,Japan,2007)-1.jpg" target="_blank" rel="noopener">Seotaro</a> (CC BY-SA 3.0)、レッドビーシュリンプ <a href="https://commons.wikimedia.org/wiki/File:Caridina-cf-cantonensis-crystal-red.jpg" target="_blank" rel="noopener">DirkBlankenhaus</a> (CC BY-SA 3.0) / <a href="https://commons.wikimedia.org/wiki/File:Crystal_Red_Shrimp_(Caridina_cf._cantonensis_sp._%22Crystal_Red%22).jpg" target="_blank" rel="noopener">Sean Murray</a> (CC BY-SA 2.0)、水草水槽 <a href="https://commons.wikimedia.org/wiki/File:Nature_Aquarium_Aquascape.jpg" target="_blank" rel="noopener">Dileepkumardr</a> (CC0) / <a href="https://commons.wikimedia.org/wiki/File:Live_planted_aquarium_with_neocaridina_shrimp.jpg" target="_blank" rel="noopener">Snehayan</a> (CC BY 4.0)。いずれも正方形に切り抜いて使用。</footer>
 
 <div id="progressBar"></div>
 <button id="toTop" title="トップへ戻る" aria-label="トップへ戻る">↑</button>
@@ -498,6 +498,48 @@ let x = 0; const s = String(seed || '');
 for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0;
 return pool[x % pool.length];
 }
+/* キーワード別代替プール（2026-12-26）: 実サムネイルが無いカードに
+   テーマ単位の絵（ブセ欄にエビ等）が当たらないよう、欄らしい絵を選ぶ。
+   アクア4欄は実物の写真（Wikimedia Commons、クレジットはフッター）。
+   他欄は既存プール画像から欄に合うものを割り当て。代替画像は
+   実サムネイルとして数えない（数え方はデータ側の thumb 有無のまま）。 */
+const KW_POOL = {
+'ブセファランドラ': ['assets/pool-aquarium-1.webp','assets/kw-buce-2.webp'],
+'メダカ': ['assets/kw-medaka-1.webp','assets/kw-medaka-2.webp'],
+'レッドビーシュリンプ': ['assets/kw-shrimp-1.webp','assets/kw-shrimp-2.webp'],
+'水草 水槽': ['assets/kw-aquascape-1.webp','assets/kw-aquascape-2.webp'],
+'Apex Legends': ['assets/pool-game-1.webp','assets/pool-game-2.webp'],
+'VALORANT': ['assets/pool-game-1.webp','assets/pool-game-2.webp'],
+'Dead by Daylight': ['assets/pool-game-4.webp','assets/pool-game-2.webp'],
+'信長の野望 真戦': ['assets/pool-game-2.webp','assets/pool-game-3.webp'],
+'弱虫ペダル': ['assets/pool-anime-1.webp','assets/pool-anime-2.webp'],
+'薬屋のひとりごと': ['assets/pool-anime-2.webp','assets/pool-anime-4.webp'],
+'とらドラ！': ['assets/pool-anime-3.webp','assets/pool-anime-2.webp'],
+'MUSE バンド 新曲': ['assets/pool-music-1.webp','assets/theme-music.webp'],
+'アーティスト 新曲': ['assets/pool-music-2.webp','assets/pool-music-3.webp'],
+'ライブ情報 音楽': ['assets/pool-music-1.webp','assets/pool-music-4.webp'],
+'VIVANT': ['assets/pool-tv-3.webp','assets/pool-tv-1.webp'],
+'オールナイトニッポン': ['assets/pool-tv-1.webp','assets/pool-tv-3.webp'],
+'ドラマ 新作': ['assets/pool-tv-4.webp','assets/pool-tv-1.webp'],
+'お笑い': ['assets/pool-tv-2.webp','assets/theme-tv.webp'],
+'野球観戦': ['assets/pool-other-5.webp'],
+'引っ越し 準備': ['assets/pool-other-2.webp','assets/pool-other-4.webp'],
+'グルメ': ['assets/pool-discovery-3.webp'],
+'旅行': ['assets/pool-discovery-2.webp'],
+'映画': ['assets/pool-discovery-4.webp'],
+'科学': ['assets/pool-discovery-1.webp'],
+'テクノロジー': ['assets/pool-discovery-1.webp'],
+'健康': ['assets/pool-discovery-2.webp']
+};
+function poolPickKw(it, theme, seed){
+const pool = KW_POOL[it && it.keyword];
+if (pool && pool.length){
+let x = 0; const s = String(seed || '');
+for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0;
+return pool[x % pool.length];
+}
+return poolPick(theme, seed) || poolPick(it && it.theme, seed);
+}
 const THEME_ACC = {
 'アクアリウム': '#10b981', '植物': '#65a30d', 'ゲーム': '#8b5cf6', 'アニメ・漫画': '#ec4899',
 '音楽': '#f97316', 'テレビ・エンタメ': '#0ea5e9', 'その他': '#f59e0b',
@@ -551,7 +593,7 @@ function card(it, theme){
 const favs = getFavs(), isFav = favs.has(it.link);
 const el = document.createElement('div'); el.className = 'card';
 el.style.setProperty('--acc', THEME_ACC[theme] || THEME_ACC[it.theme] || '#f9a8d4');
-const imgSrc = (it.thumb ? it.thumb.replace(/&amp;/g, '&') : '') || poolPick(theme, it.link) || poolPick(it.theme, it.link) || '';
+const imgSrc = (it.thumb ? it.thumb.replace(/&amp;/g, '&') : '') || poolPickKw(it, theme, it.link) || '';
 const badge = VIA_LABEL[it.via] || '';
 el.innerHTML =
 '<div class="thumb">' + (imgSrc? '<img loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer">': '') +
@@ -562,7 +604,7 @@ el.innerHTML =
 if (imgSrc){ const im = el.querySelector('.thumb img');
 im.alt = it.title || '';
 let triedFb = false;
-im.onerror = () => { const fb = poolPick(theme, it.link + '#fb') || poolPick(it.theme, it.link + '#fb') || '';
+im.onerror = () => { const fb = poolPickKw(it, theme, it.link + '#fb') || '';
 if (!triedFb && fb && fb !== imgSrc){ triedFb = true; im.onerror = () => { im.onerror = null; im.remove(); };
 setAssetImg(im, fb, true); }
 else { im.onerror = null; im.remove(); } };
