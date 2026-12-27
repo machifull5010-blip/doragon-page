@@ -1,0 +1,17 @@
+{
+ "name": "DORAGON PAGE",
+ "short_name": "DORAGON",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#eaf6ff",
+ "theme_color": "#0b2440",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "assets/og-dragon.svg",
+   "sizes": "1200x630",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
