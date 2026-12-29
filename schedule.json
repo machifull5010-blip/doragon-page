@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-29T07:16:13.959290+00:00",
+ "generated_at": "2026-12-29T10:15:44.824662+00:00",
  "items": [
   {
-   "video_id": "mG51AYrgMuE",
-   "title": "(ランクマ参加型)APEX生配信！！もはやマギー縛りなランクマ(プラチナⅡ)＠概要欄必見",
-   "channel": "スケルトンヨサクCH",
-   "url": "https://www.youtube.com/watch?v=mG51AYrgMuE",
-   "thumb": "https://i.ytimg.com/vi/mG51AYrgMuE/hqdefault.jpg",
+   "video_id": "0A-CDBUkOlw",
+   "title": "#805 [Dead by Daylight]極寒クエストパート3 しかも3倍 年忘れライブ配信",
+   "channel": "やぐるま工房",
+   "url": "https://www.youtube.com/watch?v=0A-CDBUkOlw",
+   "thumb": "https://i.ytimg.com/vi/0A-CDBUkOlw/hqdefault.jpg",
    "theme": "ゲーム",
-   "keyword": "Apex Legends",
+   "keyword": "Dead by Daylight",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-29T07:16:13.956564+00:00"
+   "first_seen": "2026-12-29T10:15:44.822845+00:00"
   },
   {
    "video_id": "openrec:7e9a1t0hh0m",
@@ -28,14 +28,53 @@
    "first_seen": "2026-12-29T07:16:13.956564+00:00"
   },
   {
-   "video_id": "nico:lv352113647",
-   "title": "【顔出し】紅白歌枠合戦2026ありがとうございました！年末に追われて振り返りは後ほど！〜12月は怒涛の月間！【初見大歓迎】",
-   "channel": "D.Y(男爵山下)",
-   "url": "https://live.nicovideo.jp/watch/lv352113647",
-   "thumb": "https://asset2.dlive.nicovideo.jp/7cbb/6b32bf421e76bc930e206668/screenshot/123/thumbnail-352x198/screenshot.jpg",
-   "theme": "音楽",
-   "keyword": "ライブ情報 音楽",
+   "video_id": "twitcast:844644864",
+   "title": "ヴァロランク追い込み配信",
+   "channel": "ぱんち",
+   "url": "https://twitcasting.tv/qyaosi/movie/844644864",
+   "thumb": "https://imagegw03.twitcasting.tv/image3/image.twitcasting.tv/image159_1/00/42/32584200-1-s.jpg",
+   "theme": "ゲーム",
+   "keyword": "VALORANT",
+   "platform": "ツイキャス",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-29T10:15:44.822845+00:00"
+  },
+  {
+   "video_id": "nico:lv352115072",
+   "title": "エーペックス",
+   "channel": "あずあいり",
+   "url": "https://live.nicovideo.jp/watch/lv352115072",
+   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352115072/thumbnail_1747316205357.png&w=352&h=198&v=1798513985531",
+   "theme": "ゲーム",
+   "keyword": "Apex Legends",
    "platform": "ニコニコ生放送",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-29T07:16:13.956564+00:00"
+  },
+  {
+   "video_id": "IHs8ugG5ss4",
+   "title": "#valorant   #新人vtuber　メンたる来たのでサボりヴァロ‼‼♥初見さん大歓迎♥よちよちヴァロ",
+   "channel": "妃るちぃ",
+   "url": "https://www.youtube.com/watch?v=IHs8ugG5ss4",
+   "thumb": "https://i.ytimg.com/vi/IHs8ugG5ss4/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "VALORANT",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-29T10:15:44.822845+00:00"
+  },
+  {
+   "video_id": "openrec:nvg6y2iahmb",
+   "title": "Auribus oculi fideliores sunt.",
+   "channel": "ダークネス碧",
+   "url": "https://www.openrec.tv/live/nvg6y2iahmb",
+   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMzMDcwL25fMzMwNjkzOF8yMDI2MTIwMzIyMjI0My5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6InBuZyJ9",
+   "theme": "ゲーム",
+   "keyword": "Dead by Daylight",
+   "platform": "OPENREC",
    "status": "live",
    "starts_at": null,
    "first_seen": "2026-12-28T22:23:16.689921+00:00"
@@ -54,56 +93,17 @@
    "first_seen": "2026-12-29T04:17:03.375640+00:00"
   },
   {
-   "video_id": "openrec:6oz3xv5e4z3",
-   "title": "Apex",
-   "channel": "武子直輝とゲームしようぜ！",
-   "url": "https://www.openrec.tv/live/6oz3xv5e4z3",
-   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMyOTc2L25fMzI5NzUzOV8yMDI2MDUyNDIxNTI1My5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6InBuZyJ9",
+   "video_id": "_QTARvChCd8",
+   "title": "K/D1.3　solo イモータル 【VALORANT】",
+   "channel": "くーたく",
+   "url": "https://www.youtube.com/watch?v=_QTARvChCd8",
+   "thumb": "https://i.ytimg.com/vi/_QTARvChCd8/hqdefault.jpg",
    "theme": "ゲーム",
-   "keyword": "Apex Legends",
-   "platform": "OPENREC",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-29T04:17:03.375640+00:00"
-  },
-  {
-   "video_id": "nico:lv352115072",
-   "title": "エーペックス",
-   "channel": "あずあいり",
-   "url": "https://live.nicovideo.jp/watch/lv352115072",
-   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352115072/thumbnail_1747316205357.png&w=352&h=198&v=1798513985531",
-   "theme": "ゲーム",
-   "keyword": "Apex Legends",
-   "platform": "ニコニコ生放送",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-29T07:16:13.956564+00:00"
-  },
-  {
-   "video_id": "1GOCSNn5N24",
-   "title": "Dead by Daylight 配信#660「稲妻cowboyの無慈悲な絶叫計画番外編」キラールーレットNo. 42「エクセキューショナー」",
-   "channel": "稲妻cowboy",
-   "url": "https://www.youtube.com/watch?v=1GOCSNn5N24",
-   "thumb": "https://i.ytimg.com/vi/1GOCSNn5N24/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
+   "keyword": "VALORANT",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-29T07:16:13.956564+00:00"
-  },
-  {
-   "video_id": "openrec:nvg6y2iahmb",
-   "title": "Auribus oculi fideliores sunt.",
-   "channel": "ダークネス碧",
-   "url": "https://www.openrec.tv/live/nvg6y2iahmb",
-   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMzMDcwL25fMzMwNjkzOF8yMDI2MTIwMzIyMjI0My5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6InBuZyJ9",
-   "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
-   "platform": "OPENREC",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-28T22:23:16.689921+00:00"
+   "first_seen": "2026-12-29T10:15:44.822845+00:00"
   },
   {
    "video_id": "ijJpvhTl99o",
@@ -119,17 +119,30 @@
    "first_seen": "2026-12-29T04:17:03.375640+00:00"
   },
   {
-   "video_id": "TB-VPXeoPHI",
-   "title": "【APEX】 ぽんこつ同期とエペ🐾",
-   "channel": "夜光万太",
-   "url": "https://www.youtube.com/watch?v=TB-VPXeoPHI",
-   "thumb": "https://i.ytimg.com/vi/TB-VPXeoPHI/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "Apex Legends",
+   "video_id": "tB-L_wj89IY",
+   "title": "【ボクと魔王 #2】影が濃くなった少年とお笑い勇者の冒険の続き【発売25周年】",
+   "channel": "嘉佐々木サガ /kasasagi saga",
+   "url": "https://www.youtube.com/watch?v=tB-L_wj89IY",
+   "thumb": "https://i.ytimg.com/vi/tB-L_wj89IY/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "お笑い",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-29T07:16:13.956564+00:00"
+   "first_seen": "2026-12-29T10:15:44.822845+00:00"
+  },
+  {
+   "video_id": "PyUEN5Go7Q4",
+   "title": "【歌枠】平成の神曲大集合！！アニソン、仮面ライダー歌います🎤  #ウタノライブ 【KARAOKE/VTuber】",
+   "channel": "UTANO ch. 白玖ウタノ",
+   "url": "https://www.youtube.com/watch?v=PyUEN5Go7Q4",
+   "thumb": "https://i.ytimg.com/vi/PyUEN5Go7Q4/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-29T10:15:44.822845+00:00"
   },
   {
    "video_id": "A5_IPnwgY4M",
@@ -184,6 +197,32 @@
    "first_seen": "2026-12-29T07:16:13.956564+00:00"
   },
   {
+   "video_id": "TKJmCz6YiNU",
+   "title": "北九州お笑い放送局 がライブ配信中！",
+   "channel": "北九州お笑い放送局",
+   "url": "https://www.youtube.com/watch?v=TKJmCz6YiNU",
+   "thumb": "https://i.ytimg.com/vi/TKJmCz6YiNU/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "お笑い",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-29T10:15:44.822845+00:00"
+  },
+  {
+   "video_id": "diYgZm2tUE0",
+   "title": "年末ジャンボセッション / 倉敷アヴェニュウのジャズライブ Jazz Live Streaming ( Kurashiki , Japan )",
+   "channel": "JAZZ AVENUE ( KURASHIKI )",
+   "url": "https://www.youtube.com/watch?v=diYgZm2tUE0",
+   "thumb": "https://i.ytimg.com/vi/diYgZm2tUE0/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-29T10:15:44.822845+00:00"
+  },
+  {
    "video_id": "mGfmRwqk1G0",
    "title": "幹之メダカとミナミヌマエビ 大人のメダカ水槽の朝ライブ｜ゆきろく水槽",
    "channel": "ゆきろく水槽🫧🐌お家で育てている水槽の中の生き物の画像をお届けします。",
@@ -195,32 +234,6 @@
    "status": "live",
    "starts_at": null,
    "first_seen": "2026-12-29T01:16:30.624134+00:00"
-  },
-  {
-   "video_id": "W1-Pbj32omA",
-   "title": "広告なし ストレスにさようなら深い睡眠をとり、すぐに眠りましょう • 精神力を強化します • 深い眠りの音楽",
-   "channel": "Inner Healing Sleep",
-   "url": "https://www.youtube.com/watch?v=W1-Pbj32omA",
-   "thumb": "https://i.ytimg.com/vi/W1-Pbj32omA/hqdefault.jpg",
-   "theme": "音楽",
-   "keyword": "ライブ情報 音楽",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-29T07:16:13.956564+00:00"
-  },
-  {
-   "video_id": "WOhQnyLXLKQ",
-   "title": "猫向けテレビ 🐟 水槽ライブ配信：猫が見る魚の映像（4Kアクアリウム・音楽なし）",
-   "channel": "Cat TV Fish Tank 4K | Real Aquarium Ambience",
-   "url": "https://www.youtube.com/watch?v=WOhQnyLXLKQ",
-   "thumb": "https://i.ytimg.com/vi/WOhQnyLXLKQ/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "水草 水槽",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-28T15:08:45.196549+00:00"
   },
   {
    "video_id": "9npOvv88N9o",
@@ -245,6 +258,18 @@
    "status": "upcoming",
    "starts_at": "2026-12-29T12:30:00+00:00",
    "platform": "YouTube"
+  },
+  {
+   "video_id": "m66f0edoZWM",
+   "title": "【信長の野望真戦】大晦日配信！年内ラスト！#327",
+   "channel": "桃天",
+   "url": "https://www.youtube.com/watch?v=m66f0edoZWM",
+   "thumb": "https://i.ytimg.com/vi/m66f0edoZWM/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "信長の野望 真戦",
+   "platform": "YouTube",
+   "status": "upcoming",
+   "starts_at": "2026-12-31T13:00:22+00:00"
   },
   {
    "video_id": "iDxeytvEgAk",
