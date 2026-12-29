@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T13:18:17.456244+00:00",
+ "generated_at": "2026-12-29T13:26:45.697381+00:00",
  "items": [
   {
    "video_id": "nhgdqdSIO_U",
@@ -15,17 +15,17 @@
    "first_seen": "2026-12-29T13:18:17.375626+00:00"
   },
   {
-   "video_id": "openrec:7e9a1t0hh0m",
-   "title": "007代目007",
-   "channel": "ダークネス碧",
-   "url": "https://www.openrec.tv/live/7e9a1t0hh0m",
-   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMzMDY2L25fMzMwNjU1OF8yMDI2MTEyMTIwNTkxMC5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6InBuZyJ9",
+   "video_id": "openrec:2k8m4yjx086",
+   "title": "valorant",
+   "channel": "まお",
+   "url": "https://www.openrec.tv/live/2k8m4yjx086",
+   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMzMDM3LzMzMDM2MzAvb3JpZ2luLzE1L2NhcHR1cmVkXzE0MzMyLmpwZWciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6ImpwZyJ9",
    "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
+   "keyword": "VALORANT",
    "platform": "OPENREC",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-29T07:16:13.956564+00:00"
+   "first_seen": "2026-12-29T13:26:45.694850+00:00"
   },
   {
    "video_id": "twitcast:844653580",
@@ -35,58 +35,6 @@
    "thumb": "https://imagegw03.twitcasting.tv/image3/image.twitcasting.tv/image158_1/0c/64/3258640c-1-s.jpg",
    "theme": "ゲーム",
    "keyword": "Apex Legends",
-   "platform": "ツイキャス",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-29T13:18:17.375626+00:00"
-  },
-  {
-   "video_id": "nico:lv352117368",
-   "title": "お笑い好きサイヤ人のモンスターハンターワイルズ＆モンスターハンターワールドアイスボーン　素材集め、ハンターの手伝いなど　視聴者参加型　＃３　YouTube同時配信",
-   "channel": "マイト・ブロッコリー",
-   "url": "https://live.nicovideo.jp/watch/lv352117368",
-   "thumb": "https://asset2.dlive.nicovideo.jp/a91c/6b338b353788e2fd7c49b67a/screenshot/123/thumbnail-352x198/screenshot.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "お笑い",
-   "platform": "ニコニコ生放送",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-29T13:18:17.375626+00:00"
-  },
-  {
-   "video_id": "Yzh_SB5P3Xg",
-   "title": "2枠目耐久！キラー26全滅、サバ26脱出するまでやり遂げる　デッドバイデイライト　deadbydaylight",
-   "channel": "パルティナ",
-   "url": "https://www.youtube.com/watch?v=Yzh_SB5P3Xg",
-   "thumb": "https://i.ytimg.com/vi/Yzh_SB5P3Xg/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-29T04:17:03.375640+00:00"
-  },
-  {
-   "video_id": "openrec:6oz3xv5e4z3",
-   "title": "Apex",
-   "channel": "武子直輝とゲームしようぜ！",
-   "url": "https://www.openrec.tv/live/6oz3xv5e4z3",
-   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMyOTc2L25fMzI5NzUzOV8yMDI2MDUyNDIxNTI1My5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6InBuZyJ9",
-   "theme": "ゲーム",
-   "keyword": "Apex Legends",
-   "platform": "OPENREC",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-29T13:18:17.375626+00:00"
-  },
-  {
-   "video_id": "twitcast:844653556",
-   "title": "【第12回】基礎から始めるDead by Daylight【参加型】",
-   "channel": "c:yoichi_uruubito",
-   "url": "https://twitcasting.tv/c:yoichi_uruubito/movie/844653556",
-   "thumb": "https://imagegw03.twitcasting.tv/image3/image.twitcasting.tv/image159_1/f4/63/325863f4-1-s.jpg",
-   "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
    "platform": "ツイキャス",
    "status": "live",
    "starts_at": null,
@@ -106,43 +54,69 @@
    "first_seen": "2026-12-29T07:16:13.956564+00:00"
   },
   {
-   "video_id": "p6i2gs4U44E",
-   "title": "5人目の住人をみつけろ！！【この家には4人しか住んでいません】 #ゲーム実況 #お笑い #STPR",
-   "channel": "いりやま@STPR BOYS",
-   "url": "https://www.youtube.com/watch?v=p6i2gs4U44E",
-   "thumb": "https://i.ytimg.com/vi/p6i2gs4U44E/hqdefault.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "お笑い",
+   "video_id": "Yzh_SB5P3Xg",
+   "title": "2枠目耐久！キラー26全滅、サバ26脱出するまでやり遂げる　デッドバイデイライト　deadbydaylight",
+   "channel": "パルティナ",
+   "url": "https://www.youtube.com/watch?v=Yzh_SB5P3Xg",
+   "thumb": "https://i.ytimg.com/vi/Yzh_SB5P3Xg/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "Dead by Daylight",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-29T13:18:17.375626+00:00"
+   "first_seen": "2026-12-29T04:17:03.375640+00:00"
   },
   {
-   "video_id": "openrec:nvg6y2iahmb",
-   "title": "Auribus oculi fideliores sunt.",
-   "channel": "ダークネス碧",
-   "url": "https://www.openrec.tv/live/nvg6y2iahmb",
-   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMzMDcwL25fMzMwNjkzOF8yMDI2MTIwMzIyMjI0My5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6InBuZyJ9",
+   "video_id": "openrec:6oz3xv5e4z3",
+   "title": "【APEX LEGENDS】Apex",
+   "channel": "武子直輝とゲームしようぜ！",
+   "url": "https://www.openrec.tv/live/6oz3xv5e4z3",
+   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMyOTc2L25fMzI5NzUzOV8yMDI2MDUyNDIxNTI1My5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6InBuZyJ9",
    "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
+   "keyword": "Apex Legends",
    "platform": "OPENREC",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-28T22:23:16.689921+00:00"
+   "first_seen": "2026-12-29T13:18:17.375626+00:00"
   },
   {
-   "video_id": "GQTkLLVAlxo",
-   "title": "Apex キーマウランク 14 P3を維持したい",
-   "channel": "Hide Dragon",
-   "url": "https://www.youtube.com/watch?v=GQTkLLVAlxo",
-   "thumb": "https://i.ytimg.com/vi/GQTkLLVAlxo/hqdefault.jpg",
+   "video_id": "twitcast:844654205",
+   "title": "だからちょValorant",
+   "channel": "えむ",
+   "url": "https://twitcasting.tv/wuwuvw/movie/844654205",
+   "thumb": "https://imagegw03.twitcasting.tv/image3/image.twitcasting.tv/image157_1/7d/66/3258667d-1-s.jpg",
    "theme": "ゲーム",
-   "keyword": "Apex Legends",
-   "platform": "YouTube",
+   "keyword": "VALORANT",
+   "platform": "ツイキャス",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-29T13:18:17.375626+00:00"
+   "first_seen": "2026-12-29T13:26:45.694850+00:00"
+  },
+  {
+   "video_id": "nico:lv352118923",
+   "title": "今日も元気に※たぶん年内ラスト？【APEX】",
+   "channel": "t4_よっさん",
+   "url": "https://live.nicovideo.jp/watch/lv352118923",
+   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352118923/thumbnail_1729082712173.png&w=352&h=198&v=1798550186305",
+   "theme": "ゲーム",
+   "keyword": "Apex Legends",
+   "platform": "ニコニコ生放送",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-29T13:26:45.694850+00:00"
+  },
+  {
+   "video_id": "twitcast:844651451",
+   "title": "ヴァロ！参加してくださいねー",
+   "channel": "そらくん",
+   "url": "https://twitcasting.tv/zuu515/movie/844651451",
+   "thumb": "https://imagegw03.twitcasting.tv/image3/image.twitcasting.tv/image159_1/bb/5b/32585bbb-1-s.jpg",
+   "theme": "ゲーム",
+   "keyword": "VALORANT",
+   "platform": "ツイキャス",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-29T13:26:45.694850+00:00"
   },
   {
    "video_id": "-39g65j2Zpw",
@@ -247,19 +221,6 @@
    "status": "live",
    "starts_at": null,
    "first_seen": "2026-12-29T07:16:13.956564+00:00"
-  },
-  {
-   "video_id": "WOhQnyLXLKQ",
-   "title": "猫向けテレビ 🐟 水槽ライブ配信：猫が見る魚の映像（4Kアクアリウム・音楽なし）",
-   "channel": "Cat TV Fish Tank 4K | Real Aquarium Ambience",
-   "url": "https://www.youtube.com/watch?v=WOhQnyLXLKQ",
-   "thumb": "https://i.ytimg.com/vi/WOhQnyLXLKQ/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "水草 水槽",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-29T13:18:17.375626+00:00"
   },
   {
    "video_id": "m66f0edoZWM",
