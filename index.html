@@ -426,6 +426,40 @@ background:color-mix(in srgb,var(--acc,#0369a1) 9%,#fff); font-weight:800;}
 .evitem{padding:10px;}
 .evitem .evthumb{width:84px;} .evitem .evthumb img{width:84px; height:48px;}
 }
+/* 全体整え（2026-12-30 本人指示「全体的に整えて」）:
+   実測で見つけた不ぞろいだけを寄せる。作り替えはしない。
+   - カード下段の日付が2行に割れてカード高さが281/286px（スマホ333〜350px）とばらついていた
+   - 英字見出しの欄だけ見出し高さが6px低く、欄の高さが393/399pxに分かれていた
+   - Instagramリンクが「る→」だけ次行に落ちていた
+   - 画像の無いイベントが濃紺の四角になっていた
+   - 番組表のサムネイルが大きく、右レールが4564pxと長すぎた
+   - スマホでヒーローの文字がドラゴンと重なって読みにくかった */
+.card .m .dt{white-space:nowrap; flex:none;}
+.card .m .src{flex:1;}
+.card .m{min-height:1.4em;}
+.sec-head h2{line-height:1.35; min-height:1.35em;}
+.promo a.iglink{line-height:1.55; padding:11px 12px;}
+.evitem .evthumb img{background:linear-gradient(135deg,#e0f2fe,#fef3c7);}
+.evitem .evthumb a.noimg{display:flex; align-items:center; justify-content:center;
+width:76px; height:43px; border-radius:8px; font-size:18px;
+background:linear-gradient(135deg,#e0f2fe,#fef3c7); border:1px solid var(--line);}
+.evitem .evthumb a.noimg img{display:none;}
+.grow2.sched .gthumb img{height:118px; object-fit:cover;}
+aside{gap:18px;}
+.ticker-view{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);}
+footer{border-top:1px solid var(--line); margin-top:6px; padding-top:16px; line-height:1.7;}
+@media (max-width:900px){
+.hero-in::before{background:linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.72) 62%, rgba(255,255,255,.18) 100%);}
+.hero-txt .big{font-size:21px;}
+.sec-head{gap:9px;}
+.sec-head .orb-ic{width:38px; height:38px;}
+.sec-head .cnt{font-size:11.5px; line-height:1.45;}
+.evitem .evthumb a.noimg{width:84px; height:48px;}
+}
+@media (min-width:901px) and (max-width:1180px){
+.evitem .evthumb a.noimg{width:96px; height:54px;}
+}
 </style>
 </head>
 <body>
@@ -502,7 +536,7 @@ background:color-mix(in srgb,var(--acc,#0369a1) 9%,#fff); font-weight:800;}
 <div class="ps">水の景色と、ありがとうの言葉で、ほっとする時間を。癒しのショート動画チャンネル。</div>
 <div class="pl">チャンネルを見る →</div></div>
 </a>
-<a class="iglink" href="https://www.instagram.com/dwm_aqua/" target="_blank" rel="noopener">D.W.M 公式Instagram @dwm_aqua を見る →</a>
+<a class="iglink" href="https://www.instagram.com/dwm_aqua/" target="_blank" rel="noopener">D.W.M 公式Instagram<br>@dwm_aqua を見る →</a>
 <a href="https://muse.ai/s/yu-sinoxiao-xiang-2-xlc758xctxsr9z/rD7n3QiLtJZRTCnojnAXl7eu4bXZfUF9vJC611zq42c" target="_blank" rel="noopener">
 <img class="kobox" data-asset="assets/promo-kobox.webp" loading="lazy" decoding="async" alt="癒しの小箱">
 <div class="pb"><div class="pt">癒しの小箱</div>
@@ -1133,6 +1167,7 @@ im.onerror = () => { if (!evTriedFb && fbSrc){ evTriedFb = true; setAssetImg(im,
 else { im.onerror = null; } };
 if (it.thumb) im.src = it.thumb.replace(/&amp;/g, '&');
 else if (fbSrc) setAssetImg(im, fbSrc);
+else { ta.classList.add('noimg'); ta.textContent = '🎫'; }
 ta.appendChild(im); th.appendChild(ta); row.appendChild(th);
 const txt = document.createElement('div'); txt.className = 'evtxt';
 txt.innerHTML = '<a class="evt" target="_blank" rel="noopener"></a><div class="evm"></div>';
