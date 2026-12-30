@@ -373,6 +373,53 @@ border-bottom:3px solid var(--acc); padding-bottom:6px; margin-bottom:0;}
 .genre-rank .rkbody{min-width:0;}
 .genre-rank .rkmeta{font-size:11px; color:var(--muted); margin-top:2px;
 white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+/* イベントカレンダー（2026-12-30 本人指示）: リアルタイム情報の直下に、
+   月見出し＋日付バッジで開催日ごとに並べる。格子ではなく一覧型にして
+   スマホでもタイトルが読めることを優先。色はカテゴリのテーマ色。 */
+#eventsSection .sec-head{border-bottom:3px solid #f97316;}
+.evcal-month{font-size:16px; font-weight:900; color:#0d2138; margin:18px 0 10px;
+display:flex; align-items:center; gap:10px;}
+.evcal-month::after{content:''; flex:1; height:2px; border-radius:2px;
+background:linear-gradient(90deg,#fed7aa,transparent);}
+.evcal-month:first-child{margin-top:4px;}
+.evcal-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:12px;}
+.evday{display:grid; grid-template-columns:72px 1fr; background:#fff;
+border:1px solid var(--line); border-radius:14px; overflow:hidden;
+box-shadow:0 3px 12px rgba(13,33,56,.07);}
+.evdate{background:linear-gradient(180deg,#fff7ed,#ffedd5); border-right:1px solid #fed7aa;
+display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+padding:12px 4px; text-align:center;}
+.evdate .evdow{font-size:12px; font-weight:900; color:#9a3412;}
+.evdate .evdow.sat{color:#0369a1;} .evdate .evdow.sun{color:#dc2626;}
+.evdate .evnum{font-size:30px; line-height:1.1; font-weight:900; color:#0d2138;}
+.evdate .evrel{margin-top:5px; font-size:11px; font-weight:900; color:#fff;
+background:linear-gradient(90deg,#f97316,#ef4444); border-radius:999px; padding:2px 8px;}
+.evdate .evcnt{margin-top:5px; font-size:11px; color:var(--muted); font-weight:700;}
+.evday.today{border-color:#f97316; box-shadow:0 6px 18px rgba(249,115,22,.22);}
+.evday.today .evdate{background:linear-gradient(180deg,#ffedd5,#fed7aa);}
+.evlist{display:flex; flex-direction:column; min-width:0;}
+.evitem{display:flex; gap:10px; padding:10px 12px; min-width:0;
+border-left:5px solid var(--acc,#64748b);}
+.evitem + .evitem{border-top:1px solid var(--line);}
+.evitem .evthumb{flex:none; width:96px;}
+.evitem .evthumb a{display:block;}
+.evitem .evthumb img{width:96px; height:54px; object-fit:cover; border-radius:8px;
+display:block; background:#0b2440;}
+.evitem .evtxt{min-width:0; flex:1;}
+.evitem .evt{font-size:14px; font-weight:800; line-height:1.45; color:#10233a;
+display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
+.evitem .evm{font-size:12px; color:var(--muted); margin-top:4px;
+display:flex; gap:7px; align-items:center; flex-wrap:wrap;}
+.evitem .tchip{color:var(--acc,#0369a1); border-color:color-mix(in srgb,var(--acc,#0369a1) 45%,#fff);
+background:color-mix(in srgb,var(--acc,#0369a1) 9%,#fff); font-weight:800;}
+@media (max-width:900px){
+.evcal-grid{grid-template-columns:1fr;}
+.evday{grid-template-columns:62px 1fr;}
+.evdate .evnum{font-size:26px;}
+.evitem{padding:10px;}
+.evitem .evthumb{width:84px;} .evitem .evthumb img{width:84px; height:48px;}
+}
 </style>
 </head>
 <body>
@@ -423,6 +470,10 @@ white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 <div class="sec-head"><span class="orb-ic" style="--acc:#f59e0b"></span><div><h2>リアルタイム情報（全テーマ） <span class="newb">What's new?</span></h2><div class="cnt">全テーマから新しい順に7件・スライドできます</div></div>
 <div class="navs"><button class="navbtn" data-nav="latestRow:-1" aria-label="リアルタイム情報を前へスクロール">‹</button><button class="navbtn" data-nav="latestRow:1" aria-label="リアルタイム情報を次へスクロール">›</button></div></div>
 <div class="rowS" id="latestRow"></div>
+</section>
+<section id="eventsSection">
+<div class="sec-head"><span class="orb-ic" style="--acc:#f97316"></span><div><h2>イベントカレンダー</h2><div class="cnt">開催日順にカレンダー表示・音楽ライブ／お笑いライブ／その他のイベント予定（記事タイトルに日付がある発表だけを実取得）</div></div></div>
+<div id="eventsBody"></div>
 </section>
 </main>
 <aside>
@@ -500,10 +551,6 @@ white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 <section id="scheduleSection">
 <div class="sec-head"><span class="orb-ic" style="--acc:#ef4444"></span><div><h2>番組表（ライブガイド）</h2><div class="cnt">YouTube・ニコニコ生放送・OPENREC・ツイキャスの配信中と予定（実取得）</div></div></div>
 <div id="scheduleBody"></div>
-</section>
-<section id="eventsSection">
-<div class="sec-head"><span class="orb-ic" style="--acc:#f97316"></span><div><h2>イベント日程表</h2><div class="cnt">音楽ライブ・お笑いライブ・その他のイベント予定（記事タイトルに日付がある発表だけを実取得）</div></div></div>
-<div id="eventsBody"></div>
 </section>
 </div>
 </aside>
@@ -922,6 +969,8 @@ const ds = document.getElementById('discoverySection');
 if (ds) ds.style.display = (showAll && ds.dataset.has) ? '' : 'none';
 const ls = document.getElementById('latestSection');
 if (ls) ls.style.display = showAll ? '' : 'none';
+const es = document.getElementById('eventsSection');
+if (es) es.style.display = showAll ? '' : 'none';
 }
 
 function renderChips(){
@@ -1027,21 +1076,49 @@ tr.appendChild(a); });
 }
 
 function renderEvents(){
-const items = EVENTS.items || [];
+const items = (EVENTS.items || []).slice().sort((a, b) =>
+(a.date || '').localeCompare(b.date || '') || (a.title || '').localeCompare(b.title || ''));
 const body = document.getElementById('eventsBody'); body.innerHTML = '';
 if (!items.length){
 body.innerHTML = '<div class="empty">現在、取得できているイベント予定はありません（日付が読める発表だけを載せます）。</div>';
 return;
 }
-let lastDate = '';
-items.forEach(it => {
-const label = dateLabel(it.date + 'T00:00:00');
-if (label !== lastDate){ lastDate = label;
-const h = document.createElement('div'); h.className = 'guide-date'; h.textContent = label; body.appendChild(h); }
-const row = document.createElement('div'); row.className = 'grow2 sched';
-const main = document.createElement('div'); main.className = 'gmain hasthumb';
 const CAT_THEME = {'音楽ライブ': '音楽', 'お笑いライブ': 'テレビ・エンタメ', 'ゲームライブ': 'ゲーム', 'スポーツライブ': 'その他', 'アニメ': 'アニメ・漫画'};
-const th = document.createElement('div'); th.className = 'gthumb';
+const jstDay = (x) => x.toLocaleDateString('en-CA', {timeZone:'Asia/Tokyo'});
+const todayStr = jstDay(new Date());
+const tomorrowStr = jstDay(new Date(Date.now() + 86400000));
+const DOW = ['日','月','火','水','木','金','土'];
+let lastMonth = '', grid = null, dayEl = null, listEl = null, lastDate = '';
+items.forEach(it => {
+const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(it.date || '');
+if (!m) return;
+const y = Number(m[1]), mo = Number(m[2]), dnum = Number(m[3]);
+const dow = new Date(Date.UTC(y, mo - 1, dnum)).getUTCDay();
+const monthKey = y + '-' + mo;
+if (monthKey !== lastMonth){ lastMonth = monthKey; lastDate = '';
+const h = document.createElement('div'); h.className = 'evcal-month';
+h.textContent = y + '年' + mo + '月'; body.appendChild(h);
+grid = document.createElement('div'); grid.className = 'evcal-grid'; body.appendChild(grid); }
+if (it.date !== lastDate){ lastDate = it.date;
+dayEl = document.createElement('div');
+dayEl.className = 'evday' + (it.date === todayStr ? ' today' : '');
+dayEl.dataset.date = it.date;
+const rel = it.date === todayStr ? '今日' : it.date === tomorrowStr ? '明日' : '';
+const dateEl = document.createElement('div'); dateEl.className = 'evdate';
+dateEl.innerHTML = '<span class="evdow"></span><span class="evnum"></span>' +
+(rel ? '<span class="evrel"></span>' : '') + '<span class="evcnt"></span>';
+const dowEl = dateEl.querySelector('.evdow');
+dowEl.textContent = DOW[dow] + '曜';
+if (dow === 6) dowEl.classList.add('sat'); else if (dow === 0) dowEl.classList.add('sun');
+dateEl.querySelector('.evnum').textContent = dnum;
+if (rel) dateEl.querySelector('.evrel').textContent = rel;
+dayEl.appendChild(dateEl);
+listEl = document.createElement('div'); listEl.className = 'evlist';
+dayEl.appendChild(listEl); grid.appendChild(dayEl); }
+const acc = THEME_ACC[CAT_THEME[it.category] || 'その他'] || '#64748b';
+const row = document.createElement('div'); row.className = 'evitem';
+row.style.setProperty('--acc', acc);
+const th = document.createElement('div'); th.className = 'evthumb';
 const ta = document.createElement('a'); ta.href = it.url; ta.target = '_blank'; ta.rel = 'noopener';
 const im = document.createElement('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = it.title || ''; im.referrerPolicy = 'no-referrer';
 const fbSrc = poolPick(CAT_THEME[it.category] || 'その他', it.url) || '';
@@ -1050,17 +1127,19 @@ im.onerror = () => { if (!evTriedFb && fbSrc){ evTriedFb = true; setAssetImg(im,
 else { im.onerror = null; } };
 if (it.thumb) im.src = it.thumb.replace(/&amp;/g, '&');
 else if (fbSrc) setAssetImg(im, fbSrc);
-ta.appendChild(im); th.appendChild(ta); main.appendChild(th);
-const txt = document.createElement('div'); txt.className = 'gtxt';
-txt.innerHTML = '<a class="gt2" target="_blank" rel="noopener"></a><div class="gm2"></div>';
-const a = txt.querySelector('.gt2'); a.href = it.url; a.textContent = it.title;
-const gm = txt.querySelector('.gm2');
+ta.appendChild(im); th.appendChild(ta); row.appendChild(th);
+const txt = document.createElement('div'); txt.className = 'evtxt';
+txt.innerHTML = '<a class="evt" target="_blank" rel="noopener"></a><div class="evm"></div>';
+const a = txt.querySelector('.evt'); a.href = it.url; a.textContent = it.title;
+const gm = txt.querySelector('.evm');
 if (it.source){ const c = document.createElement('span'); c.textContent = it.source; gm.appendChild(c); }
 const chip = document.createElement('span'); chip.className = 'tchip'; chip.textContent = it.category; gm.appendChild(chip);
-main.appendChild(txt);
-row.appendChild(main);
-body.appendChild(row);
+row.appendChild(txt);
+listEl.appendChild(row);
 });
+body.querySelectorAll('.evday').forEach(el => {
+const n = el.querySelectorAll('.evitem').length;
+const c = el.querySelector('.evcnt'); if (c) c.textContent = n + '件'; });
 }
 
 var lastGen = '';
