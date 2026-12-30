@@ -743,7 +743,10 @@ return out.sort((a,b) => (b.date || '').localeCompare(a.date || ''));
    有無で順位付けする注目順。音楽・お笑いは近い日程のライブイベントも
    候補に入れる（イベントは上位5件中2件まで、1キーワード3件まで）。 */
 const RANK_INFO_RE = /開催|発売|入荷|決定|公開|発表|セール|販売|リリース|配信開始|新曲|公演|チケット|予約|受付|解禁|始動|ツアー|出演|放送|上映|最新刊|フェア|速報/;
-const RANK_TRADE_RE = /交換\s*[/・]\s*譲渡|【譲渡】|お譲りします|担降り|定価\s*[+＋(（]?\s*送料|送料のみ/;
+const RANK_TRADE_RE = /交換\s*[/・／]\s*譲渡|【譲渡】|【交換|お譲りします|担降り|定価\s*[+＋(（]?\s*送料|送料のみ/;
+/* SNSの体験日記はランキング候補からも外す（2026-12-30実測: 薬屋欄の
+   X日記「コラボカフェ来た」が鮮度だけでアニメランキング3位に入っていた） */
+const RANK_DIARY_RE = /カフェ来た|行ってきたよ|美味しかった|今日聴いた|ようやく出会えた|買いました|買ったよ|破格だった/;
 function genreScore(it, nowMs){
 if (it._event){
 const days = (Date.parse(it.date + 'T00:00:00+09:00') - nowMs) / 86400000;
@@ -767,7 +770,9 @@ defs.forEach(def => {
 const ol = document.getElementById(def.id); if (!ol) return;
 let pool = (DATA.themes[def.theme]?.items || [])
 .filter(it => (!def.keyword || it.keyword === def.keyword)
-&& !RANK_TRADE_RE.test(it.title || ''))
+&& !RANK_TRADE_RE.test(it.title || '')
+&& !((it.via === 'x' || it.via === 'tiktok' || it.via === 'instagram')
+&& RANK_DIARY_RE.test(it.title || '')))
 .map(it => ({...it, _meta: (KW_LABEL[it.keyword] || it.keyword || '')
 + (it.date ? '・' + fmtDate(it.date) : '')}));
 if (def.eventCat){
