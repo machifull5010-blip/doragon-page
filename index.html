@@ -155,15 +155,6 @@ background:linear-gradient(90deg,var(--cyan),var(--pink));
 .prtag{display:inline-block; font-size:11px; font-weight:800; color:#ffd9a0; background:linear-gradient(135deg,#12263f,#1d3a5f); border:1px solid #c9a24d; border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px; letter-spacing:.08em;}
 .promo.aff img{height:190px;}
 .affnote{font-size:11px; color:var(--muted); line-height:1.6; margin-top:8px;}
-.grow{display:grid; grid-template-columns:repeat(3,1fr); gap:11px;}
-.gcard{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:16px;
-overflow:hidden; cursor:pointer; transition:all.18s;}
-.gcard:hover{border-color:var(--violet); transform:translateY(-3px) rotate(.4deg);}
-.gcard img{width:100%; height:110px; object-fit:cover; display:block;}
-.gcard .gb{padding:11px 12px;}
-.gcard .tag{font-size:11px; color:var(--cyan); border:1px solid var(--line); border-radius:999px; padding:2px 8px; display:inline-block; margin-bottom:8px;}
-.gcard .gt{font-size:15px; font-weight:700; line-height:1.5; margin-bottom:6px;}
-.gcard .gs{font-size:12px; color:var(--muted); line-height:1.6;}
 .empty{font-size:13px; color:var(--muted); padding:14px; border:1px dashed var(--line); border-radius:12px;}
 .modal{position:fixed; inset:0; background:rgba(4,3,14,.85); display:none; align-items:flex-start; justify-content:center; z-index:50; overflow:auto; padding:24px 12px;}
 .modal.open{display:flex;}
@@ -215,7 +206,6 @@ footer{max-width:1320px; margin:0 auto; padding:8px 16px 30px; font-size:12px; c
 .card .m{font-size:12px;}
 .card .body{padding:11px 12px 12px;}
 .badge{font-size:11px; padding:4px 9px;}
-.grow{grid-template-columns:1fr;}
 aside{order:2;}
 .hero{padding:0 12px;}
 .hero-in{height:172px;}
@@ -367,6 +357,21 @@ section{margin-bottom:24px;}
 .card .thumb{aspect-ratio:16/9;}
 .rowS{gap:10px; grid-auto-columns:76%;}
 }
+/* ジャンル別ランキング（2026-12-30 本人指示）: テーマ色で見分ける。
+   アニメ・漫画=ピンク / 音楽=赤 / お笑い（テレビ・エンタメ）=金。
+   テーマ名テキストラベルは付けない（2026-12-26 本人判断） */
+.genre-rank{border-left:7px solid var(--acc);
+background:linear-gradient(90deg, color-mix(in srgb, var(--acc) 13%, #fff), color-mix(in srgb, var(--acc) 4%, #fff) 60%, rgba(255,255,255,0));}
+.genre-rank h3{background:none; -webkit-background-clip:initial; background-clip:initial;
+color:var(--acc); -webkit-text-fill-color:var(--acc);
+border-bottom:3px solid var(--acc); padding-bottom:6px; margin-bottom:0;}
+.genre-rank .ranknote{font-size:11px; color:var(--muted); margin:6px 0 10px;}
+.genre-rank .no{color:var(--acc);}
+.genre-rank li:nth-child(-n+3) .no{font-size:16px;}
+.genre-rank li a{font-weight:600;}
+.genre-rank .rkbody{min-width:0;}
+.genre-rank .rkmeta{font-size:11px; color:var(--muted); margin-top:2px;
+white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 </style>
 </head>
 <body>
@@ -406,10 +411,6 @@ section{margin-bottom:24px;}
 <main>
 <div class="meta" id="fetchMeta">読み込み中…</div>
 <div class="themes" id="themeChips"></div>
-<section id="guidesSection" style="display:none">
-<div class="sec-head"><span class="orb-ic" style="--acc:#8b5cf6"></span><div><h2>ガイド記事</h2><div class="cnt">飼育や育成の基本をまとめた読みもの（タップで開きます）</div></div></div>
-<div class="grow" id="guidesRow"></div>
-</section>
 <div id="content"></div>
 <section id="discoverySection">
 <div class="sec-head"><span class="orb-ic" style="--acc:#f59e0b"></span><div><h2>広げる・新しい発見</h2><div class="cnt">登録テーマの外側から、科学・旅行・グルメなど今の話題を</div></div>
@@ -478,6 +479,21 @@ section{margin-bottom:24px;}
 <h3>ランキング（注目順）</h3>
 <ol id="ranking"></ol>
 </div>
+<div class="rail genre-rank" style="--acc:#db2777">
+<h3>アニメランキング</h3>
+<div class="ranknote">DORAGON PAGE内の注目順（鮮度・情報性・実サムネイル）</div>
+<ol id="rankingAnime"></ol>
+</div>
+<div class="rail genre-rank" style="--acc:#dc2626">
+<h3>音楽ランキング</h3>
+<div class="ranknote">DORAGON PAGE内の注目順（鮮度・情報性・実サムネイル）</div>
+<ol id="rankingMusic"></ol>
+</div>
+<div class="rail genre-rank" style="--acc:#ca8a04">
+<h3>お笑いランキング</h3>
+<div class="ranknote">DORAGON PAGE内の注目順（鮮度・情報性・実サムネイル）</div>
+<ol id="rankingComedy"></ol>
+</div>
 <div class="rail railsec">
 <section id="scheduleSection">
 <div class="sec-head"><span class="orb-ic" style="--acc:#ef4444"></span><div><h2>番組表（ライブガイド）</h2><div class="cnt">YouTube・ニコニコ生放送・OPENREC・ツイキャスの配信中と予定（実取得）</div></div></div>
@@ -492,10 +508,6 @@ section{margin-bottom:24px;}
 </div>
 
 
-<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle"><div class="box">
-<button class="btn ghost close" id="guideModalClose" aria-label="ガイドを閉じる">閉じる</button>
-<h3 id="guideModalTitle"></h3><div class="mtag" id="guideModalTag"></div><div id="guideModalBody"></div>
-</div></div>
 
 <footer>DORAGON PAGE — 好きが集まる、ぼくだけのポータル。ニュースは実取得データです（取得日時は上部に表示）。<br>代替写真（Wikimedia Commons）: ブセファランドラ <a href="https://commons.wikimedia.org/wiki/File:Bluish_sheen_on_Bucephalandra_2_Foto_MWerner.jpg" target="_blank" rel="noopener">Manuel Werner</a> (CC BY 4.0) / <a href="https://commons.wikimedia.org/wiki/File:Bucephalandra_Shine_Blue_and_Bucephalandra_pygmaea_ex_situ.jpg" target="_blank" rel="noopener">Manuel Werner</a> (CC BY-SA 4.0)、メダカ <a href="https://commons.wikimedia.org/wiki/File:Nihon_Medaka_in_Medaka_World_of_Higashiyama_Zoo_-_1.jpg" target="_blank" rel="noopener">KKPCW</a> (CC BY-SA 4.0) / <a href="https://commons.wikimedia.org/wiki/File:Oryzias_latipes(Hamamatsu,Shizuoka,Japan,2007)-1.jpg" target="_blank" rel="noopener">Seotaro</a> (CC BY-SA 3.0)、レッドビーシュリンプ <a href="https://commons.wikimedia.org/wiki/File:Caridina-cf-cantonensis-crystal-red.jpg" target="_blank" rel="noopener">DirkBlankenhaus</a> (CC BY-SA 3.0) / <a href="https://commons.wikimedia.org/wiki/File:Crystal_Red_Shrimp_(Caridina_cf._cantonensis_sp._%22Crystal_Red%22).jpg" target="_blank" rel="noopener">Sean Murray</a> (CC BY-SA 2.0)、水草水槽 <a href="https://commons.wikimedia.org/wiki/File:Nature_Aquarium_Aquascape.jpg" target="_blank" rel="noopener">Dileepkumardr</a> (CC0) / <a href="https://commons.wikimedia.org/wiki/File:Live_planted_aquarium_with_neocaridina_shrimp.jpg" target="_blank" rel="noopener">Snehayan</a> (CC BY 4.0)。いずれも正方形に切り抜いて使用。</footer>
 
@@ -619,7 +631,7 @@ const THEME_ACC = {
 let SCHEDULE = {items: []};
 let EVENTS = {items: []};
 const VIA_LABEL = { youtube: 'YouTube', yahoo: 'Yahoo!ニュース', tiktok: 'TikTok', instagram: 'Instagram'};
-let DATA = null, GUIDES = [], activeTheme = 'すべて', favOnly = false;
+let DATA = null, activeTheme = 'すべて', favOnly = false;
 let THEME_KEYWORDS = {};
 const KW_LABEL = {'水草 水槽':'水草・水槽','MUSE バンド 新曲':'MUSE','アーティスト 新曲':'アーティスト新曲','ライブ情報 音楽':'ライブ情報','ドラマ 新作':'ドラマ','引っ越し 準備':'引っ越し'};
 const FAV_KEY = 'doragonpage.favorites.v1';
@@ -724,6 +736,79 @@ if (seen.has(it.link)) return; seen.add(it.link); out.push({...it, theme:t});});
 return out.sort((a,b) => (b.date || '').localeCompare(a.date || ''));
 }
 
+/* ジャンル別ランキング（2026-12-30 本人指示「アニメランキング、音楽
+   ランキング、お笑いランキング、つくって」）。
+   外部の公式ランキングの転載ではなく、DORAGON PAGE内の取得記事と
+   イベント日程から、鮮度・情報性（開催/発売/公開等の語）・実サムネイル
+   有無で順位付けする注目順。音楽・お笑いは近い日程のライブイベントも
+   候補に入れる（イベントは上位5件中2件まで、1キーワード3件まで）。 */
+const RANK_INFO_RE = /開催|発売|入荷|決定|公開|発表|セール|販売|リリース|配信開始|新曲|公演|チケット|予約|受付|解禁|始動|ツアー|出演|放送|上映|最新刊|フェア|速報/;
+const RANK_TRADE_RE = /交換\s*[/・]\s*譲渡|【譲渡】|お譲りします|担降り|定価\s*[+＋(（]?\s*送料|送料のみ/;
+function genreScore(it, nowMs){
+if (it._event){
+const days = (Date.parse(it.date + 'T00:00:00+09:00') - nowMs) / 86400000;
+return Math.max(0, 48 - Math.max(0, days))
++ (it.thumb ? 8 : 0) + (RANK_INFO_RE.test(it.title || '') ? 14 : 0);
+}
+const ageH = Math.max(0, (nowMs - Date.parse(it.date || '')) / 3600000);
+const sns = (it.via === 'x' || it.via === 'tiktok' || it.via === 'instagram');
+return Math.max(0, 72 - ageH) + (it.thumb ? 12 : 0)
+/* SNS投稿は本文中の情報語だけでは告知と限らないため情報加点は半分 */
++ (RANK_INFO_RE.test(it.title || '') ? (sns ? 10 : 20) : 0)
++ (it.via === 'x' ? -8 : it.via === 'tiktok' ? -6 : it.via === 'instagram' ? -4 : 0);
+}
+function renderGenreRankings(nowMs){
+const defs = [
+{id: 'rankingAnime', theme: 'アニメ・漫画'},
+{id: 'rankingMusic', theme: '音楽', eventCat: '音楽ライブ'},
+{id: 'rankingComedy', theme: 'テレビ・エンタメ', keyword: 'お笑い', eventCat: 'お笑いライブ'}
+];
+defs.forEach(def => {
+const ol = document.getElementById(def.id); if (!ol) return;
+let pool = (DATA.themes[def.theme]?.items || [])
+.filter(it => (!def.keyword || it.keyword === def.keyword)
+&& !RANK_TRADE_RE.test(it.title || ''))
+.map(it => ({...it, _meta: (KW_LABEL[it.keyword] || it.keyword || '')
++ (it.date ? '・' + fmtDate(it.date) : '')}));
+if (def.eventCat){
+pool = pool.concat((EVENTS.items || [])
+.filter(ev => ev.category === def.eventCat
+&& Date.parse(ev.date + 'T00:00:00+09:00') >= nowMs - 86400000)
+.map(ev => ({title: ev.title, link: ev.url, thumb: ev.thumb, date: ev.date,
+keyword: ev.category, _event: true,
+_meta: ev.category + '・' + dateLabel(ev.date + 'T00:00:00')})));
+}
+pool.sort((a, b) => genreScore(b, nowMs) - genreScore(a, nowMs)
+|| String(b.date || '').localeCompare(String(a.date || '')));
+const picked = [], seenLink = new Set(), seenTitle = new Set(), perKw = {};
+let nEvent = 0;
+for (const it of pool){
+if (picked.length >= 5) break;
+const tk = String(it.title || '').replace(/\s/g, '').slice(0, 24);
+if (seenLink.has(it.link) || seenTitle.has(tk)) continue;
+if ((perKw[it.keyword] || 0) >= 3) continue;
+if (it._event && nEvent >= 2) continue;
+seenLink.add(it.link); seenTitle.add(tk);
+perKw[it.keyword] = (perKw[it.keyword] || 0) + 1;
+if (it._event) nEvent++;
+picked.push(it);
+}
+ol.innerHTML = '';
+if (!picked.length){
+const li = document.createElement('li');
+li.innerHTML = '<span class="no">-</span><span class="rkbody">表示できる記事がありません</span>';
+ol.appendChild(li); return;
+}
+picked.forEach((it, i) => { const li = document.createElement('li');
+li.innerHTML = '<span class="no"></span><span class="rkbody"><a target="_blank" rel="noopener"></a><div class="rkmeta"></div></span>';
+li.querySelector('.no').textContent = i + 1;
+const a = li.querySelector('a'); a.href = it.link;
+a.textContent = cleanTicker(it.title) || it.title;
+li.querySelector('.rkmeta').textContent = it._meta || '';
+ol.appendChild(li); });
+});
+}
+
 function slide(id, dir){ const el = document.getElementById(id);
 if (el) el.scrollBy({left: dir * el.clientWidth * 0.9, behavior: 'smooth'});}
 
@@ -813,6 +898,7 @@ rank.forEach((it,i) => { const li = document.createElement('li');
 li.innerHTML = '<span class="no"></span><a target="_blank" rel="noopener"></a>';
 li.querySelector('.no').textContent = i+1;
 const a = li.querySelector('a'); a.href = it.link; a.textContent = cleanTicker(it.title) || it.title; rol.appendChild(li);});
+renderGenreRankings(_nowMs);
 
 const tick = allItems().slice(0,12).map(it => cleanTicker(it.title)).filter(Boolean);
 const tInner = document.getElementById('tickerInner');
@@ -829,8 +915,6 @@ const ds = document.getElementById('discoverySection');
 if (ds) ds.style.display = (showAll && ds.dataset.has) ? '' : 'none';
 const ls = document.getElementById('latestSection');
 if (ls) ls.style.display = showAll ? '' : 'none';
-const gs = document.getElementById('guidesSection');
-if (gs) gs.style.display = (showAll && gs.dataset.has) ? '' : 'none';
 }
 
 function renderChips(){
@@ -912,46 +996,6 @@ g.forEach(it => body.appendChild(guideRow(it)));
 });
 }
 
-function renderGuides(){
-const sec = document.getElementById('guidesSection');
-const row = document.getElementById('guidesRow');
-if (!sec || !row) return;
-row.innerHTML = '';
-if (!GUIDES.length){ sec.style.display = 'none'; sec.dataset.has = ''; return; }
-GUIDES.forEach(g => {
-const c = document.createElement('article'); c.className = 'gcard';
-c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0');
-c.setAttribute('aria-label', 'ガイド「' + (g.title || '') + '」を開く');
-const imgPath = poolPick(g.theme, g.id || g.title);
-c.innerHTML = (imgPath ? '<img loading="lazy" decoding="async" alt="">' : '') +
-'<div class="gb"><span class="tag"></span><div class="gt"></div><div class="gs"></div></div>';
-if (imgPath){ const im = c.querySelector('img'); im.alt = g.title || ''; setAssetImg(im, imgPath); }
-c.querySelector('.tag').textContent = g.theme || 'ガイド';
-c.querySelector('.gt').textContent = g.title || '';
-c.querySelector('.gs').textContent = g.summary || '';
-const open = () => {
-document.getElementById('guideModalTitle').textContent = g.title || '';
-document.getElementById('guideModalTag').textContent = g.theme || '';
-const body = document.getElementById('guideModalBody'); body.innerHTML = '';
-(g.body || []).forEach(par => { const pp = document.createElement('p'); pp.textContent = par; body.appendChild(pp); });
-document.getElementById('guideModal').classList.add('open');
-document.getElementById('guideModalClose').focus();
-};
-c.onclick = open;
-c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } };
-row.appendChild(c);
-});
-sec.dataset.has = '1';
-applySideSections();
-}
-(function(){
-const modal = document.getElementById('guideModal');
-if (!modal) return;
-const close = () => modal.classList.remove('open');
-document.getElementById('guideModalClose').onclick = close;
-modal.addEventListener('click', e => { if (e.target === modal) close(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-})();
 
 function renderDiscovery(){
 const items = sortForSection(DATA.themes['新しい発見']?.items || []).slice(0,14);
@@ -1019,19 +1063,18 @@ var opt = bust ? {cache: 'no-store'} : {};
 return Promise.all([
 fetch('themes.json' + q, opt).then(r => r.json()).catch(() => null),
 fetch('news.json' + q, opt).then(r => r.json()),
-fetch('guides.json' + q, opt).then(r => r.json()).catch(() => ({guides: []})),
 fetch('schedule.json' + q, opt).then(r => r.json()).catch(() => ({items: []})),
 fetch('events.json' + q, opt).then(r => r.json()).catch(() => ({items: []}))
-]).then(([tcfg, d, g, sch, ev]) => {
+]).then(([tcfg, d, sch, ev]) => {
 SCHEDULE = sch || {items: []};
 EVENTS = ev || {items: []};
 if (tcfg && tcfg.themes && tcfg.themes.length){ THEME_ORDER = tcfg.themes.map(t => t.name);
 tcfg.themes.forEach(t => { THEME_KEYWORDS[t.name] = t.keywords || []; }); }
-DATA = d; GUIDES = g.guides || [];
+DATA = d;
 lastGen = d.generated_at || '';
 document.getElementById('fetchMeta').textContent =
 'ニュース取得日時: ' + new Date(d.generated_at).toLocaleString('ja-JP', {timeZone:'Asia/Tokyo'}) + '（日本時間・実取得データ）';
-renderChips(); render(); renderSchedule(); renderDiscovery(); renderEvents(); renderGuides();
+renderChips(); render(); renderSchedule(); renderDiscovery(); renderEvents();
 return lastGen;
 });
 }
