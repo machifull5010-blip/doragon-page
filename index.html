@@ -378,11 +378,16 @@ white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
    月見出し＋日付バッジで開催日ごとに並べる。格子ではなく一覧型にして
    スマホでもタイトルが読めることを優先。色はカテゴリのテーマ色。 */
 #eventsSection .sec-head{border-bottom:3px solid #f97316;}
-.evcal-month{font-size:16px; font-weight:900; color:#0d2138; margin:18px 0 10px;
-display:flex; align-items:center; gap:10px;}
-.evcal-month::after{content:''; flex:1; height:2px; border-radius:2px;
-background:linear-gradient(90deg,#fed7aa,transparent);}
-.evcal-month:first-child{margin-top:4px;}
+/* 2026-12-30 本人指示「月が分かりにくいね」: 小さな見出し＋細い線をやめ、
+   月は大きく太い色帯で区切る。件数ピルも添える。 */
+.evcal-month{font-size:28px; font-weight:900; color:#fff; letter-spacing:.04em;
+margin:28px 0 14px; padding:12px 18px; border-radius:14px;
+background:linear-gradient(90deg,#9a3412,#f97316 55%,#fb923c);
+box-shadow:0 6px 18px rgba(249,115,22,.28);
+display:flex; align-items:center; gap:12px;}
+.evcal-month .evmonth-sub{margin-left:auto; font-size:14px; font-weight:800;
+background:rgba(255,255,255,.24); border-radius:999px; padding:4px 14px; white-space:nowrap;}
+.evcal-month:first-child{margin-top:6px;}
 /* 2026-12-30 本人指示「カレンダーが小さい 日付曜日は上に
    コメントもサムネイルも広めにして」: 左の縦バッジをやめ、日付・曜日は
    カード上部の横バーへ。サムネイルはカード幅いっぱいの16:9、
@@ -394,7 +399,8 @@ box-shadow:0 3px 12px rgba(13,33,56,.07);}
 .evdate{background:linear-gradient(90deg,#fff7ed,#ffedd5); border-bottom:1px solid #fed7aa;
 display:flex; flex-direction:row; align-items:center; gap:10px;
 padding:10px 14px;}
-.evdate .evnum{order:1; font-size:34px; line-height:1; font-weight:900; color:#0d2138;}
+.evdate .evnum{order:1; font-size:30px; line-height:1; font-weight:900; color:#0d2138; white-space:nowrap;}
+.evdate .evnum .evym{font-size:15px; font-weight:800; color:#9a3412; margin-right:5px;}
 .evdate .evdow{order:2; font-size:16px; font-weight:900; color:#9a3412;}
 .evdate .evdow.sat{color:#0369a1;} .evdate .evdow.sun{color:#dc2626;}
 .evdate .evrel{order:3; font-size:12px; font-weight:900; color:#fff;
@@ -423,7 +429,8 @@ background:color-mix(in srgb,var(--acc,#0369a1) 9%,#fff); font-weight:800;}
 }
 @media (max-width:900px){
 .evcal-grid{grid-template-columns:1fr;}
-.evdate .evnum{font-size:32px;}
+.evcal-month{font-size:24px; padding:10px 14px; margin:22px 0 12px;}
+.evdate .evnum{font-size:28px;}
 .evitem{padding:14px;}
 }
 /* 全体整え（2026-12-30 本人指示「全体的に整えて」）:
@@ -1124,6 +1131,9 @@ const jstDay = (x) => x.toLocaleDateString('en-CA', {timeZone:'Asia/Tokyo'});
 const todayStr = jstDay(new Date());
 const tomorrowStr = jstDay(new Date(Date.now() + 86400000));
 const DOW = ['日','月','火','水','木','金','土'];
+const monthCounts = {};
+items.forEach(it => { const mm = /^(\d{4})-(\d{2})-\d{2}$/.exec(it.date || '');
+if (mm){ const k = Number(mm[1]) + '-' + Number(mm[2]); monthCounts[k] = (monthCounts[k] || 0) + 1; } });
 let lastMonth = '', grid = null, dayEl = null, listEl = null, lastDate = '';
 items.forEach(it => {
 const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(it.date || '');
@@ -1133,7 +1143,10 @@ const dow = new Date(Date.UTC(y, mo - 1, dnum)).getUTCDay();
 const monthKey = y + '-' + mo;
 if (monthKey !== lastMonth){ lastMonth = monthKey; lastDate = '';
 const h = document.createElement('div'); h.className = 'evcal-month';
-h.textContent = y + '年' + mo + '月'; body.appendChild(h);
+h.innerHTML = '<span class="evmonth-main"></span><span class="evmonth-sub"></span>';
+h.querySelector('.evmonth-main').textContent = y + '年' + mo + '月';
+h.querySelector('.evmonth-sub').textContent = (monthCounts[monthKey] || 0) + '件';
+body.appendChild(h);
 grid = document.createElement('div'); grid.className = 'evcal-grid'; body.appendChild(grid); }
 if (it.date !== lastDate){ lastDate = it.date;
 dayEl = document.createElement('div');
@@ -1146,7 +1159,10 @@ dateEl.innerHTML = '<span class="evdow"></span><span class="evnum"></span>' +
 const dowEl = dateEl.querySelector('.evdow');
 dowEl.textContent = DOW[dow] + '曜';
 if (dow === 6) dowEl.classList.add('sat'); else if (dow === 0) dowEl.classList.add('sun');
-dateEl.querySelector('.evnum').textContent = dnum;
+const numEl = dateEl.querySelector('.evnum');
+numEl.innerHTML = '<span class="evym"></span>';
+numEl.querySelector('.evym').textContent = y + '年';
+numEl.appendChild(document.createTextNode(mo + '月' + dnum + '日'));
 if (rel) dateEl.querySelector('.evrel').textContent = rel;
 dayEl.appendChild(dateEl);
 listEl = document.createElement('div'); listEl.className = 'evlist';
