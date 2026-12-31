@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-31T01:16:41.086224+00:00",
+ "generated_at": "2026-12-31T04:17:15.549136+00:00",
  "items": [
   {
-   "video_id": "blBm3vRd-kI",
-   "title": "2026/12/31 Dead by Daylight 配信 【DbD】♯605",
-   "channel": "喫茶ソフト / Kissa-Soft ",
-   "url": "https://www.youtube.com/watch?v=blBm3vRd-kI",
-   "thumb": "https://i.ytimg.com/vi/blBm3vRd-kI/hqdefault.jpg",
+   "video_id": "rAsdqMVHmks",
+   "title": "#88【Dead by Daylight】Last DbD of 2026！Even though I'm bad at games...［参加型］【DbD】",
+   "channel": "つくつくCh.",
+   "url": "https://www.youtube.com/watch?v=rAsdqMVHmks",
+   "thumb": "https://i.ytimg.com/vi/rAsdqMVHmks/hqdefault.jpg",
    "theme": "ゲーム",
    "keyword": "Dead by Daylight",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T01:16:41.082547+00:00"
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
    "video_id": "openrec:2k8m4yjx086",
@@ -28,30 +28,30 @@
    "first_seen": "2026-12-30T22:15:56.910365+00:00"
   },
   {
-   "video_id": "nico:lv352126471",
-   "title": "エーペックス",
-   "channel": "あずあいり",
-   "url": "https://live.nicovideo.jp/watch/lv352126471",
-   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352126471/thumbnail_1747316205357.png&w=352&h=198&v=1798638167690",
+   "video_id": "nico:lv352129806",
+   "title": "[ApexLegends]初見さん大歓迎！2026年ゲーム納め！プラチナ帯で無双したい",
+   "channel": "なおさん",
+   "url": "https://live.nicovideo.jp/watch/lv352129806",
+   "thumb": "https://asset2.dlive.nicovideo.jp/364c/6b35c5f23023e12d9468df43/screenshot/123/thumbnail-352x198/screenshot.jpg",
    "theme": "ゲーム",
    "keyword": "Apex Legends",
    "platform": "ニコニコ生放送",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-30T16:16:30.362881+00:00"
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
-   "video_id": "EheGQMfGKIs",
-   "title": "APEXごろスターはキルレ0.16シーズン31★12月31日★初見さん歓迎★",
-   "channel": "にゃんごろ",
-   "url": "https://www.youtube.com/watch?v=EheGQMfGKIs",
-   "thumb": "https://i.ytimg.com/vi/EheGQMfGKIs/hqdefault.jpg",
+   "video_id": "6SfQJ2NNi0c",
+   "title": "#924 宮識の【VALORANT】",
+   "channel": "宮識@ししかもさん家",
+   "url": "https://www.youtube.com/watch?v=6SfQJ2NNi0c",
+   "thumb": "https://i.ytimg.com/vi/6SfQJ2NNi0c/hqdefault.jpg",
    "theme": "ゲーム",
-   "keyword": "Apex Legends",
+   "keyword": "VALORANT",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T01:16:41.082547+00:00"
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
    "video_id": "openrec:6oz3xv5e4z3",
@@ -67,17 +67,30 @@
    "first_seen": "2026-12-30T13:17:12.226915+00:00"
   },
   {
-   "video_id": "wM1tXis5-30",
-   "title": "DBD  \"アーティストのさいなむ害鳥でサバイバーを100回ダウンさせる\" デッドバイデイライト #939",
-   "channel": "TOKYO",
-   "url": "https://www.youtube.com/watch?v=wM1tXis5-30",
-   "thumb": "https://i.ytimg.com/vi/wM1tXis5-30/hqdefault.jpg",
+   "video_id": "nico:lv352129862",
+   "title": "【APEX】ランクマ ダイアⅣ～",
+   "channel": "No Respect",
+   "url": "https://live.nicovideo.jp/watch/lv352129862",
+   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352129862/thumbnail_1793673083168.png&w=352&h=198&v=1798686622731",
    "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
+   "keyword": "Apex Legends",
+   "platform": "ニコニコ生放送",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
+  },
+  {
+   "video_id": "sE2InL49MdM",
+   "title": "CHILL STREAM丨SAMPE MALAM KAH KITAAA??   #robrun #valorant",
+   "channel": "AamMon",
+   "url": "https://www.youtube.com/watch?v=sE2InL49MdM",
+   "thumb": "https://i.ytimg.com/vi/sE2InL49MdM/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "VALORANT",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T01:16:41.082547+00:00"
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
    "video_id": "openrec:ovrdvk1w7rj",
@@ -93,17 +106,30 @@
    "first_seen": "2026-12-31T01:16:41.082547+00:00"
   },
   {
-   "video_id": "Pg7zmi5CSkI",
-   "title": "PC版【Dead by Daylight】#628 いつものDead by Daylight",
-   "channel": "桜木煉",
-   "url": "https://www.youtube.com/watch?v=Pg7zmi5CSkI",
-   "thumb": "https://i.ytimg.com/vi/Pg7zmi5CSkI/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
+   "video_id": "SJpZ6eBbG2U",
+   "title": "【#108人煩悩演奏】ゆく年くる年～デカルチャーだよ音楽は～５【#澄音緒まる】",
+   "channel": "澄音緒まる-sumineomaru-",
+   "url": "https://www.youtube.com/watch?v=SJpZ6eBbG2U",
+   "thumb": "https://i.ytimg.com/vi/SJpZ6eBbG2U/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T01:16:41.082547+00:00"
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
+  },
+  {
+   "video_id": "agej19syWPE",
+   "title": "【2026総集編・前編】メダカで飯を食う。その一年。｜目高堂彩 第1〜16回まとめ",
+   "channel": "メダカ販売の目高堂彩四日市",
+   "url": "https://www.youtube.com/watch?v=agej19syWPE",
+   "thumb": "https://i.ytimg.com/vi/agej19syWPE/hqdefault.jpg",
+   "theme": "アクアリウム",
+   "keyword": "メダカ",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
    "video_id": "A5_IPnwgY4M",
@@ -119,30 +145,43 @@
    "first_seen": "2026-12-31T01:16:41.082547+00:00"
   },
   {
-   "video_id": "V54vyjA3fVc",
+   "video_id": "yOuYY4AL_1U",
+   "title": "すぐに眠りに入る • 不安を軽減し、眠りを助けるリラックスできる音楽 • 瞑想",
+   "channel": "Tranquil Relax",
+   "url": "https://www.youtube.com/watch?v=yOuYY4AL_1U",
+   "thumb": "https://i.ytimg.com/vi/yOuYY4AL_1U/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
+  },
+  {
+   "video_id": "1d4DGk_O4wA",
    "title": "メダカ水槽 10時と15時はおやつタイム",
    "channel": "riverland",
-   "url": "https://www.youtube.com/watch?v=V54vyjA3fVc",
-   "thumb": "https://i.ytimg.com/vi/V54vyjA3fVc/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=1d4DGk_O4wA",
+   "thumb": "https://i.ytimg.com/vi/1d4DGk_O4wA/hqdefault.jpg",
    "theme": "アクアリウム",
    "keyword": "メダカ",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T01:16:41.082547+00:00"
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
-   "video_id": "XLOxRZC8u6Q",
-   "title": "今年も最後！ニコちゃんと水槽と一緒に2026年を振り返るぞ！配信",
-   "channel": "おかきの気まぐれch【アクアリウムと小鳥のいる生活】",
-   "url": "https://www.youtube.com/watch?v=XLOxRZC8u6Q",
-   "thumb": "https://i.ytimg.com/vi/XLOxRZC8u6Q/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "水草 水槽",
+   "video_id": "QokN4SGit5A",
+   "title": "吉本興業所属 芸歴2年目 東京NSC30期「ザナルカンドの雑談ライブ#32今年の振り返り」#2026年度よしもとニ年目#お笑い#ザナルカンド劇場#東京NSC30期#お笑い芸人#吉本興業所属二年目",
+   "channel": "ザナルカンド劇場",
+   "url": "https://www.youtube.com/watch?v=QokN4SGit5A",
+   "thumb": "https://i.ytimg.com/vi/QokN4SGit5A/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "お笑い",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T01:16:41.082547+00:00"
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
    "video_id": "nl92N8B404w",
@@ -156,6 +195,58 @@
    "status": "live",
    "starts_at": null,
    "first_seen": "2026-12-30T22:15:56.910365+00:00"
+  },
+  {
+   "video_id": "W1-Pbj32omA",
+   "title": "広告なし ストレスにさようなら深い睡眠をとり、すぐに眠りましょう • 精神力を強化します • 深い眠りの音楽",
+   "channel": "Inner Healing Sleep",
+   "url": "https://www.youtube.com/watch?v=W1-Pbj32omA",
+   "thumb": "https://i.ytimg.com/vi/W1-Pbj32omA/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
+  },
+  {
+   "video_id": "zAHgFEwmRfA",
+   "title": "海の音を取り入れたリラックスできる音楽 • 感情的、肉体的、精神的な癒し • ネガティブなエネルギーの除去",
+   "channel": "Meditative Melodies",
+   "url": "https://www.youtube.com/watch?v=zAHgFEwmRfA",
+   "thumb": "https://i.ytimg.com/vi/zAHgFEwmRfA/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
+  },
+  {
+   "video_id": "_KvnrxiE2o8",
+   "title": "🌿【LIVE】癒やしのアクアリウム｜60cm水槽の熱帯魚と水草｜水景日誌",
+   "channel": "水景日誌",
+   "url": "https://www.youtube.com/watch?v=_KvnrxiE2o8",
+   "thumb": "https://i.ytimg.com/vi/_KvnrxiE2o8/hqdefault.jpg",
+   "theme": "アクアリウム",
+   "keyword": "水草 水槽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
+  },
+  {
+   "video_id": "6RIJSsjIbhQ",
+   "title": "🐠 水槽ライブ｜本物の気温と時間で育つ熱帯魚・海の魚（おてんきアクアリウム）",
+   "channel": "Ai-tube",
+   "url": "https://www.youtube.com/watch?v=6RIJSsjIbhQ",
+   "thumb": "https://i.ytimg.com/vi/6RIJSsjIbhQ/hqdefault.jpg",
+   "theme": "アクアリウム",
+   "keyword": "水草 水槽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
    "video_id": "2_8hX3Jhe7w",
