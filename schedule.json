@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-31T10:15:50.827934+00:00",
+ "generated_at": "2026-12-31T13:58:10.970694+00:00",
  "items": [
   {
-   "video_id": "1Pov1hpNqEc",
-   "title": "#3170【zoom忘年会！】年越しやっていこうぜ！！【Deadbydaylight】【Live】",
-   "channel": "絶対待機",
-   "url": "https://www.youtube.com/watch?v=1Pov1hpNqEc",
-   "thumb": "https://i.ytimg.com/vi/1Pov1hpNqEc/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
+   "video_id": "COtvprFJIvE",
+   "title": "2026/12/31 年越し美根ゆり香ピアノ弾き語り生配信2",
+   "channel": "美根ゆり香チャンネル",
+   "url": "https://www.youtube.com/watch?v=COtvprFJIvE",
+   "thumb": "https://i.ytimg.com/vi/COtvprFJIvE/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
   },
   {
    "video_id": "openrec:2k8m4yjx086",
@@ -28,6 +28,19 @@
    "first_seen": "2026-12-30T22:15:56.910365+00:00"
   },
   {
+   "video_id": "twitcast:844730563",
+   "title": "ヴァロ",
+   "channel": "きらり",
+   "url": "https://twitcasting.tv/zuu515/movie/844730563",
+   "thumb": "https://imagegw03.twitcasting.tv/image3/image.twitcasting.tv/image158_1/c3/90/325990c3-1-s.jpg",
+   "theme": "ゲーム",
+   "keyword": "VALORANT",
+   "platform": "ツイキャス",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
+  },
+  {
    "video_id": "nico:lv352131967",
    "title": "2026→2027へ。オールナイトニッポン",
    "channel": "花蜜",
@@ -41,17 +54,56 @@
    "first_seen": "2026-12-31T10:15:50.825726+00:00"
   },
   {
-   "video_id": "sE2InL49MdM",
-   "title": "CHILL STREAM丨SAMPE MALAM KAH KITAAA??   #robrun #valorant",
-   "channel": "AamMon",
-   "url": "https://www.youtube.com/watch?v=sE2InL49MdM",
-   "thumb": "https://i.ytimg.com/vi/sE2InL49MdM/hqdefault.jpg",
+   "video_id": "SrFEo4uVXHE",
+   "title": "2026年バイバイ 2027年ハロ【Apex Legends】",
+   "channel": "tttcheekyttt",
+   "url": "https://www.youtube.com/watch?v=SrFEo4uVXHE",
+   "thumb": "https://i.ytimg.com/vi/SrFEo4uVXHE/hqdefault.jpg",
+   "theme": "ゲーム",
+   "keyword": "Apex Legends",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
+  },
+  {
+   "video_id": "openrec:6oz3xv5e4z3",
+   "title": "【APEX LEGENDS】Apex",
+   "channel": "武子直輝とゲームしようぜ！",
+   "url": "https://www.openrec.tv/live/6oz3xv5e4z3",
+   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMyOTc2L25fMzI5NzUzOV8yMDI2MDUyNDIxNTI1My5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiaW5zaWRlIiwid2lkdGgiOiIzNTAifX0sIm91dHB1dEZvcm1hdCI6InBuZyJ9",
+   "theme": "ゲーム",
+   "keyword": "Apex Legends",
+   "platform": "OPENREC",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
+  },
+  {
+   "video_id": "nico:lv352133615",
+   "title": "お笑い好きサイヤ人の迷宮校舎　年末ホラーゲーム　視聴者参加型　＃１　YouTube同時配信",
+   "channel": "マイト・ブロッコリー",
+   "url": "https://live.nicovideo.jp/watch/lv352133615",
+   "thumb": "https://asset2.dlive.nicovideo.jp/20c5/6b36474ee35aaf8e60c61bd7/screenshot/123/thumbnail-352x198/screenshot.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "お笑い",
+   "platform": "ニコニコ生放送",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
+  },
+  {
+   "video_id": "UWnUQ3IebSY",
+   "title": "2026最後のヴァロラント【ヴァロラント/VALORANT】",
+   "channel": "りあ",
+   "url": "https://www.youtube.com/watch?v=UWnUQ3IebSY",
+   "thumb": "https://i.ytimg.com/vi/UWnUQ3IebSY/hqdefault.jpg",
    "theme": "ゲーム",
    "keyword": "VALORANT",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
   },
   {
    "video_id": "openrec:ovrdvk1w7rj",
@@ -67,69 +119,56 @@
    "first_seen": "2026-12-31T01:16:41.082547+00:00"
   },
   {
-   "video_id": "nico:lv352131915",
-   "title": "【Apex Legends】砲煙弾雨Rank プラ3",
-   "channel": "沢田",
-   "url": "https://live.nicovideo.jp/watch/lv352131915",
-   "thumb": "https://asset2.dlive.nicovideo.jp/0600/6b361758e35aaf8e60c614bf/screenshot/123/thumbnail-352x198/screenshot.jpg",
+   "video_id": "nico:lv352134254",
+   "title": "エーペックス　ゆく年くる年",
+   "channel": "あずあいり",
+   "url": "https://live.nicovideo.jp/watch/lv352134254",
+   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352134254/thumbnail_1747316205357.png&w=352&h=198&v=1798723206224",
    "theme": "ゲーム",
    "keyword": "Apex Legends",
    "platform": "ニコニコ生放送",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
   },
   {
-   "video_id": "zuwocZ04w8U",
-   "title": "FPS[VALORANT]PC版(Epic)ゲーム実況配信・103[ヴァロラント]",
-   "channel": "u_tanu_reiseのゲーム旅行",
-   "url": "https://www.youtube.com/watch?v=zuwocZ04w8U",
-   "thumb": "https://i.ytimg.com/vi/zuwocZ04w8U/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "VALORANT",
+   "video_id": "uE7soL0ZSZU",
+   "title": "Tsutomuの弾き語りミュージック 2026.12.31",
+   "channel": "Tsutomu Music",
+   "url": "https://www.youtube.com/watch?v=uE7soL0ZSZU",
+   "thumb": "https://i.ytimg.com/vi/uE7soL0ZSZU/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
   },
   {
-   "video_id": "openrec:mlrleg17m8g",
-   "title": "【APEX LEGENDS】apex短時間＠はんた",
-   "channel": "みけ",
-   "url": "https://www.openrec.tv/live/mlrleg17m8g",
-   "thumb": "https://image-handler.mellow-fan.com/eyJidWNrZXQiOiJvcGVucmVjLWFwcGRhdGEiLCJrZXkiOiJ0aHVtYm5haWxzLzMyNTg3LzMyNTg2Mjkvb3JpZ2luLzgvY2FwdHVyZWRfNzkxMi5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6Imluc2lkZSIsIndpZHRoIjoiMzUwIn19LCJvdXRwdXRGb3JtYXQiOiJqcGcifQ==",
-   "theme": "ゲーム",
-   "keyword": "Apex Legends",
-   "platform": "OPENREC",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
-  },
-  {
-   "video_id": "nico:lv352130821",
-   "title": "お笑い好きサイヤ人のドラゴンクエストモンスターズ　テリーのワンダーランド　１年以上も放置してたデータで再開してます　ヒント大歓迎　２時間、３時間プレイ予定　＃１　YouTube同時配信",
-   "channel": "マイト・ブロッコリー",
-   "url": "https://live.nicovideo.jp/watch/lv352130821",
-   "thumb": "https://asset2.dlive.nicovideo.jp/036b/6b35ef7ae35aaf8e60c6106f/screenshot/123/thumbnail-352x198/screenshot.jpg",
-   "theme": "テレビ・エンタメ",
-   "keyword": "お笑い",
-   "platform": "ニコニコ生放送",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-31T07:15:57.506851+00:00"
-  },
-  {
-   "video_id": "NLrhLCGWLoA",
-   "title": "[DBD]  全キラー使うまで終わらない年越し参加型 ※概要欄観てね！【Dead by Daylight】",
-   "channel": "にいやん",
-   "url": "https://www.youtube.com/watch?v=NLrhLCGWLoA",
-   "thumb": "https://i.ytimg.com/vi/NLrhLCGWLoA/hqdefault.jpg",
+   "video_id": "BxkzD2xQZvU",
+   "title": "[DBD ]えんラム年越しコラボ❗カウントダウン配信❗#デッドバイデイライト#デトバ#DeadbyDaylight",
+   "channel": "ラム•レーズンChannel",
+   "url": "https://www.youtube.com/watch?v=BxkzD2xQZvU",
+   "thumb": "https://i.ytimg.com/vi/BxkzD2xQZvU/hqdefault.jpg",
    "theme": "ゲーム",
    "keyword": "Dead by Daylight",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
+  },
+  {
+   "video_id": "AqPc-rz5wnc",
+   "title": "【 #歌枠 / Karaoke 】2026年歌納め🎤今年もありがとうございました！！初見さんも大歓迎！【 #あかつきるき 】",
+   "channel": "あかつき るき / Akatsuki Luci",
+   "url": "https://www.youtube.com/watch?v=AqPc-rz5wnc",
+   "thumb": "https://i.ytimg.com/vi/AqPc-rz5wnc/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
   },
   {
    "video_id": "SJpZ6eBbG2U",
@@ -145,30 +184,17 @@
    "first_seen": "2026-12-31T04:17:15.546751+00:00"
   },
   {
-   "video_id": "FMwyJTWyhis",
-   "title": "【2026年の締めくくり！全員参加のAI音楽祭♪】AI紅白歌合戦2026",
-   "channel": "前野凌@AI_Event_Collection運営代表",
-   "url": "https://www.youtube.com/watch?v=FMwyJTWyhis",
-   "thumb": "https://i.ytimg.com/vi/FMwyJTWyhis/hqdefault.jpg",
-   "theme": "音楽",
-   "keyword": "ライブ情報 音楽",
+   "video_id": "ADEWSIfTzqg",
+   "title": "【いざ2027年へ！】2026年のプロ野球界隈の振り返り その2 雑談配信【こちーらの雑談】",
+   "channel": "こちら野球の反応集 プロ野球 野球なんj",
+   "url": "https://www.youtube.com/watch?v=ADEWSIfTzqg",
+   "thumb": "https://i.ytimg.com/vi/ADEWSIfTzqg/hqdefault.jpg",
+   "theme": "その他",
+   "keyword": "野球観戦",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
-  },
-  {
-   "video_id": "XAH7UKKmrAg",
-   "title": "【大晦日歌枠】年末！2026年ありがとー！【ゆめみた/夢限大みゅーたいぷ】 #shorts",
-   "channel": "宮永ののか -Miyanaga Nonoka- / 夢限大みゅーたいぷ",
-   "url": "https://www.youtube.com/watch?v=XAH7UKKmrAg",
-   "thumb": "https://i.ytimg.com/vi/XAH7UKKmrAg/hqdefault.jpg",
-   "theme": "音楽",
-   "keyword": "ライブ情報 音楽",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
   },
   {
    "video_id": "317lnEOX5LA",
@@ -197,19 +223,6 @@
    "first_seen": "2026-12-31T01:16:41.082547+00:00"
   },
   {
-   "video_id": "1d4DGk_O4wA",
-   "title": "メダカ水槽 10時と15時はおやつタイム",
-   "channel": "riverland",
-   "url": "https://www.youtube.com/watch?v=1d4DGk_O4wA",
-   "thumb": "https://i.ytimg.com/vi/1d4DGk_O4wA/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "メダカ",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-31T04:17:15.546751+00:00"
-  },
-  {
    "video_id": "Ty5yxgie8fI",
    "title": "今日のメダカ生活ライブ配信　２画面バージョン　2026．12.31",
    "channel": "ReOnのメダカ",
@@ -223,17 +236,43 @@
    "first_seen": "2026-12-31T07:15:57.506851+00:00"
   },
   {
-   "video_id": "y1gRLnjUcbo",
-   "title": "年末【水槽LIVE配信】体験型アクアリウム  #あくありある #303",
-   "channel": "JP_Aquareal",
-   "url": "https://www.youtube.com/watch?v=y1gRLnjUcbo",
-   "thumb": "https://i.ytimg.com/vi/y1gRLnjUcbo/hqdefault.jpg",
+   "video_id": "XoYNJsG_OIQ",
+   "title": "内容はありませんが年末特別配信です。水草や水草水槽についての雑談で盛り上がれるのか配信　No.429",
+   "channel": "“Roots”",
+   "url": "https://www.youtube.com/watch?v=XoYNJsG_OIQ",
+   "thumb": "https://i.ytimg.com/vi/XoYNJsG_OIQ/hqdefault.jpg",
    "theme": "アクアリウム",
    "keyword": "水草 水槽",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2026-12-31T07:15:57.506851+00:00"
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
+  },
+  {
+   "video_id": "s2MTiA6jigg",
+   "title": "吉田拓郎のオールナイトニッポンGOLD 2026.12.31   出演者 : 吉田拓郎",
+   "channel": "leoeltutu",
+   "url": "https://www.youtube.com/watch?v=s2MTiA6jigg",
+   "thumb": "https://i.ytimg.com/vi/s2MTiA6jigg/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "オールナイトニッポン",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
+  },
+  {
+   "video_id": "1bR_5P4y9DA",
+   "title": "富士山メダカ がライブ配信中！",
+   "channel": "富士山メダカ",
+   "url": "https://www.youtube.com/watch?v=1bR_5P4y9DA",
+   "thumb": "https://i.ytimg.com/vi/1bR_5P4y9DA/hqdefault.jpg",
+   "theme": "アクアリウム",
+   "keyword": "メダカ",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2026-12-31T13:58:10.968309+00:00"
   },
   {
    "video_id": "RqBQmBoOKFk",
@@ -247,31 +286,6 @@
    "status": "live",
    "starts_at": null,
    "first_seen": "2026-12-31T10:15:50.825726+00:00"
-  },
-  {
-   "video_id": "trBEZpW79oY",
-   "title": "🔴 ライブ 猫用テレビ 水槽 | 猫が見る魚の動画（4K HDR・音楽なし）猫のためのアクアリウム",
-   "channel": "Cat TV Fish Tank 4K | Real Aquarium Ambience",
-   "url": "https://www.youtube.com/watch?v=trBEZpW79oY",
-   "thumb": "https://i.ytimg.com/vi/trBEZpW79oY/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "水草 水槽",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2026-12-31T10:15:50.825726+00:00"
-  },
-  {
-   "video_id": "m66f0edoZWM",
-   "title": "【信長の野望真戦】大晦日配信！年内ラスト！#327",
-   "channel": "桃天",
-   "url": "https://www.youtube.com/watch?v=m66f0edoZWM",
-   "thumb": "https://i.ytimg.com/vi/m66f0edoZWM/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "信長の野望 真戦",
-   "platform": "YouTube",
-   "status": "upcoming",
-   "starts_at": "2026-12-31T13:00:22+00:00"
   },
   {
    "video_id": "iDxeytvEgAk",
