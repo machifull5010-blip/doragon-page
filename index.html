@@ -463,6 +463,21 @@ footer{border-top:1px solid var(--line); margin-top:6px; padding-top:16px; line-
 .sec-head .orb-ic{width:38px; height:38px;}
 .sec-head .cnt{font-size:11.5px; line-height:1.45;}
 }
+
+/* A8.net広告（2026-12-31 本人承認）: 広告リンクHTMLは改変禁止のため
+   そのまま貼り、468x60バナーの縮小は外側CSS（max-width）だけで行う。
+   PR表記を各広告の上に付ける。 */
+.a8ad{text-align:center; margin:0 0 24px;}
+.a8ad .a8label{font-size:11px; font-weight:700; color:var(--muted);
+text-align:left; margin-bottom:4px;}
+.a8ad .a8label .prtag{margin:0 6px 0 0;}
+.a8ad a{display:block; line-height:0;}
+.a8ad a img{width:100%; max-width:468px; height:auto; aspect-ratio:468/60;
+object-fit:contain; display:block; margin:0 auto; background:#fff;
+border:1px solid var(--line); border-radius:8px; box-sizing:border-box;}
+.a8ad > img{max-width:100%; height:auto;}
+.rail .a8ad{margin:0 0 14px;}
+.rail .a8ad:last-of-type{margin-bottom:6px;}
 </style>
 </head>
 <body>
@@ -518,6 +533,38 @@ footer{border-top:1px solid var(--line); margin-top:6px; padding-top:16px; line-
 <div class="sec-head"><span class="orb-ic" style="--acc:#f97316"></span><div><h2>イベントカレンダー</h2><div class="cnt">開催日順にカレンダー表示・音楽ライブ／お笑いライブ／その他のイベント予定（記事タイトルに日付がある発表だけを実取得）</div></div></div>
 <div id="eventsBody"></div>
 </section>
+<div id="a8Hold" hidden>
+<div class="a8ad" data-theme="アニメ・漫画">
+<div class="a8label"><span class="prtag">PR</span>漫画全巻ドットコム</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BJ3UG+GIS242+1892+5ZMCH" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www25.a8.net/svt/bgt?aid=261231928999&wid=001&eno=01&mid=s00000005735001006000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ3UG+GIS242+1892+5ZMCH" alt="">
+</div>
+<div class="a8ad" data-theme="アニメ・漫画">
+<div class="a8label"><span class="prtag">PR</span>Fujisan.co.jp</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BJ3UH+1SBLE+13X8+5YJRL" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www20.a8.net/svt/bgt?aid=261231929003&wid=001&eno=01&mid=s00000005174001001000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ3UH+1SBLE+13X8+5YJRL" alt="">
+</div>
+<div class="a8ad" data-theme="ゲーム">
+<div class="a8label"><span class="prtag">PR</span>ネットオフ ゲームソフト買取コース</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BJ3UG+GB9E4Y+109Y+63WO2" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www28.a8.net/svt/bgt?aid=261231928982&wid=001&eno=01&mid=s00000001097006002000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BJ3UG+GB9E4Y+109Y+63WO2" alt="">
+</div>
+<div class="a8ad" data-theme="その他">
+<div class="a8label"><span class="prtag">PR</span>クレカリ賃貸</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BJ3UG+G9UK1E+532U+626XT" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www27.a8.net/svt/bgt?aid=261231928984&wid=001&eno=01&mid=s00000023727001018000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BJ3UG+G9UK1E+532U+626XT" alt="">
+</div>
+<div class="a8ad" data-theme="その他">
+<div class="a8label"><span class="prtag">PR</span>ハコブ 引越し比較・予約サイト</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BJ3UG+GB1F8Y+4HN6+TSJ41" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www23.a8.net/svt/bgt?aid=261231928986&wid=001&eno=01&mid=s00000020949005004000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BJ3UG+GB1F8Y+4HN6+TSJ41" alt="">
+</div>
+</div>
 </main>
 <aside>
 <div class="rail">
@@ -570,6 +617,22 @@ footer{border-top:1px solid var(--line); margin-top:6px; padding-top:16px; line-
 </a>
 </div>
 <div class="affnote">※この欄は楽天アフィリエイトの広告リンクです。価格・在庫はリンク先（楽天市場）でご確認ください。</div>
+</div>
+<div class="rail">
+<h3>おすすめサービス<span class="prtag">PR</span></h3>
+<div class="a8ad">
+<div class="a8label"><span class="prtag">PR</span>HARIO NETSHOP</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BJ3UG+FFHG6Q+4XPI+601S1" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www21.a8.net/svt/bgt?aid=261231928933&wid=001&eno=01&mid=s00000023031001008000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BJ3UG+FFHG6Q+4XPI+601S1" alt="">
+</div>
+<div class="a8ad">
+<div class="a8label"><span class="prtag">PR</span>アクアバンク 浄水型ウォーターサーバー</div>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BJ3UG+GF7GHE+4NAI+5YZ75" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www28.a8.net/svt/bgt?aid=261231928993&wid=001&eno=01&mid=s00000021681001003000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BJ3UG+GF7GHE+4NAI+5YZ75" alt="">
+</div>
+<div class="affnote">※この欄はA8.netの広告リンクです。</div>
 </div>
 <div class="rail">
 <h3>ランキング（注目順）</h3>
@@ -913,6 +976,9 @@ if (el) el.scrollBy({left: dir * el.clientWidth * 0.9, behavior: 'smooth'});}
 function normSearch(t){ return String(t || '').normalize('NFKC').toLowerCase()
 .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); }
 function render(){
+/* A8広告は#content内に配置されるため、再描画で消えないよう先に退避 */
+const _a8h = document.getElementById('a8Hold');
+if (_a8h) document.querySelectorAll('#content > .a8ad').forEach(a => _a8h.appendChild(a));
 _poolSeq = {};
 const q = normSearch(document.getElementById('q').value.trim());
 const content = document.getElementById('content'); content.innerHTML = '';
@@ -1003,8 +1069,28 @@ tInner.textContent = '';
 [...tick,...tick].forEach(t => { const s = document.createElement('span'); s.textContent = t; tInner.appendChild(s);});
 startTicker();
 applySideSections();
+placeA8Ads();
 }
 
+
+/* A8.net広告のテーマ配置（2026-12-31）: 広告HTMLは静的に置いたものを
+   DOM移動するだけ（改変しない）。すべて表示の時だけ、対象テーマの
+   最後の欄の直後に入れる。絞り込み・検索中は退避場所に戻して隠す。 */
+function placeA8Ads(){
+const hold = document.getElementById('a8Hold');
+if (!hold) return;
+document.querySelectorAll('#content > .a8ad').forEach(a => hold.appendChild(a));
+const q = document.getElementById('q').value.trim();
+if (activeTheme !== 'すべて' || q || favOnly) return;
+const lastByTheme = {};
+document.querySelectorAll('#content > section.kwsec').forEach(s => { lastByTheme[s.dataset.theme] = s; });
+[...hold.querySelectorAll('.a8ad')].forEach(ad => {
+const anchor = lastByTheme[ad.dataset.theme];
+if (!anchor) return;
+anchor.after(ad);
+lastByTheme[ad.dataset.theme] = ad;
+});
+}
 function applySideSections(){
 const q = document.getElementById('q').value.trim();
 const showAll = (activeTheme === 'すべて' && !q && !favOnly);
