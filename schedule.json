@@ -1,18 +1,18 @@
 {
- "generated_at": "2027-01-02T04:17:17.011372+00:00",
+ "generated_at": "2027-01-02T07:15:46.959119+00:00",
  "items": [
   {
-   "video_id": "3DvG6wAGU5A",
-   "title": "#12時間配信 【謹賀新年】まずはソロラン久しぶりペクス【APEX×GROUNDED2】",
-   "channel": "棺みやび",
-   "url": "https://www.youtube.com/watch?v=3DvG6wAGU5A",
-   "thumb": "https://i.ytimg.com/vi/3DvG6wAGU5A/hqdefault.jpg",
+   "video_id": "Xmd7rnewm9c",
+   "title": "Dead by Daylight　あけましておめでとうございます",
+   "channel": "瞬チェおじさんの成長物語",
+   "url": "https://www.youtube.com/watch?v=Xmd7rnewm9c",
+   "thumb": "https://i.ytimg.com/vi/Xmd7rnewm9c/hqdefault.jpg",
    "theme": "ゲーム",
-   "keyword": "Apex Legends",
+   "keyword": "Dead by Daylight",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2027-01-02T01:19:47.001291+00:00"
+   "first_seen": "2027-01-02T07:15:46.956775+00:00"
   },
   {
    "video_id": "openrec:2k8m4yjx086",
@@ -28,30 +28,43 @@
    "first_seen": "2027-01-02T01:19:47.001291+00:00"
   },
   {
-   "video_id": "nico:lv352144952",
-   "title": "【APEX】ランクマ ダイアⅣ～",
-   "channel": "No Respect",
-   "url": "https://live.nicovideo.jp/watch/lv352144952",
-   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352144952/thumbnail_1793673083168.png&w=352&h=198&v=1798858069871",
+   "video_id": "twitcast:844788727",
+   "title": "おはよう世界🌏 たろの世界へようこそ！ 【雑談メインのエンジョイDBDはじまるよ🎮】 お気軽にお越しください！参加もOK！ ＃雑談配信 ＃デッドバイデイライト ＃DBDフレンド募集中 ＃お気軽に ＃初心者様大歓迎 ＃僕も初心者",
+   "channel": "TARO",
+   "url": "https://twitcasting.tv/taro45hikgatar/movie/844788727",
+   "thumb": "https://imagegw03.twitcasting.tv/image3/image.twitcasting.tv/image158_1/f7/73/325a73f7-2-s.jpg",
+   "theme": "ゲーム",
+   "keyword": "Dead by Daylight",
+   "platform": "ツイキャス",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2027-01-02T07:15:46.956775+00:00"
+  },
+  {
+   "video_id": "nico:lv352146233",
+   "title": "apex　ランクブロンズ",
+   "channel": "インコ",
+   "url": "https://live.nicovideo.jp/watch/lv352146233",
+   "thumb": "https://asset2.dlive.nicovideo.jp/d128/6b389c863023e12d94692295/screenshot/123/thumbnail-352x198/screenshot.jpg",
    "theme": "ゲーム",
    "keyword": "Apex Legends",
    "platform": "ニコニコ生放送",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2027-01-02T04:17:17.007920+00:00"
+   "first_seen": "2027-01-02T07:15:46.956775+00:00"
   },
   {
-   "video_id": "0vwKKrvz7A8",
-   "title": "Lv.569 結局 怯えました💠3 18~ 〖らいり。/#VTuber/#VALORANT〗",
-   "channel": "Rairi. / らいり。",
-   "url": "https://www.youtube.com/watch?v=0vwKKrvz7A8",
-   "thumb": "https://i.ytimg.com/vi/0vwKKrvz7A8/hqdefault.jpg",
+   "video_id": "pBrREvQBDag",
+   "title": "VALORANTやる",
+   "channel": "鉄人ダイナ",
+   "url": "https://www.youtube.com/watch?v=pBrREvQBDag",
+   "thumb": "https://i.ytimg.com/vi/pBrREvQBDag/hqdefault.jpg",
    "theme": "ゲーム",
    "keyword": "VALORANT",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2027-01-02T01:19:47.001291+00:00"
+   "first_seen": "2027-01-02T07:15:46.956775+00:00"
   },
   {
    "video_id": "openrec:6oz3xv5e4z3",
@@ -67,43 +80,30 @@
    "first_seen": "2027-01-01T13:16:31.590362+00:00"
   },
   {
-   "video_id": "nico:lv352144810",
-   "title": "エーペックス",
-   "channel": "あずあいり",
-   "url": "https://live.nicovideo.jp/watch/lv352144810",
-   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352144810/thumbnail_1747316205357.png&w=352&h=198&v=1798856048358",
+   "video_id": "nico:lv352145991",
+   "title": "【APEX】ランクマ ダイアⅣ～",
+   "channel": "No Respect",
+   "url": "https://live.nicovideo.jp/watch/lv352145991",
+   "thumb": "https://listing-thumbnail.live.nicovideo.jp?image=prod-lv352145991/thumbnail_1793673083168.png&w=352&h=198&v=1798869651801",
    "theme": "ゲーム",
    "keyword": "Apex Legends",
    "platform": "ニコニコ生放送",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2027-01-02T04:17:17.007920+00:00"
+   "first_seen": "2027-01-02T07:15:46.956775+00:00"
   },
   {
-   "video_id": "PdrQ7yXpgf4",
-   "title": "[DbD]正月も昼に霧の森でデッドハードします[しょーぼーかる/デッドバイデイライト]ps5 pad shovocal",
-   "channel": "しょーぼーかる",
-   "url": "https://www.youtube.com/watch?v=PdrQ7yXpgf4",
-   "thumb": "https://i.ytimg.com/vi/PdrQ7yXpgf4/hqdefault.jpg",
+   "video_id": "s_pOgQ6wBFg",
+   "title": "[apex] キーマウ練習ランク　参加OK",
+   "channel": "Moti MON",
+   "url": "https://www.youtube.com/watch?v=s_pOgQ6wBFg",
+   "thumb": "https://i.ytimg.com/vi/s_pOgQ6wBFg/hqdefault.jpg",
    "theme": "ゲーム",
-   "keyword": "Dead by Daylight",
+   "keyword": "Apex Legends",
    "platform": "YouTube",
    "status": "live",
    "starts_at": null,
-   "first_seen": "2027-01-02T04:17:17.007920+00:00"
-  },
-  {
-   "video_id": "tq2lRYtozpM",
-   "title": "[VALORANT]CS版初見プレイすぎてなにも知らない.... #𝗩𝗔𝗟𝗢𝗥𝗔𝗡𝗧#バロ#参加型#cs",
-   "channel": "🖤くろみ🖤",
-   "url": "https://www.youtube.com/watch?v=tq2lRYtozpM",
-   "thumb": "https://i.ytimg.com/vi/tq2lRYtozpM/hqdefault.jpg",
-   "theme": "ゲーム",
-   "keyword": "VALORANT",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2027-01-02T04:17:17.007920+00:00"
+   "first_seen": "2027-01-02T07:15:46.956775+00:00"
   },
   {
    "video_id": "iDxeytvEgAk",
@@ -158,6 +158,32 @@
    "first_seen": "2027-01-01T22:15:53.472082+00:00"
   },
   {
+   "video_id": "wG_evwei2YY",
+   "title": "新春！お笑い名人寄席 2027年1月2日 【サンド軍VSナイツ軍】爆笑ネタ対決！浅草から初笑いをお届けLIVE",
+   "channel": "Ambient Infinito",
+   "url": "https://www.youtube.com/watch?v=wG_evwei2YY",
+   "thumb": "https://i.ytimg.com/vi/wG_evwei2YY/hqdefault.jpg",
+   "theme": "テレビ・エンタメ",
+   "keyword": "お笑い",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2027-01-02T07:15:46.956775+00:00"
+  },
+  {
+   "video_id": "URhANv7UtFw",
+   "title": "明けましておめでとうございますからの歌って踊りましょう^_^",
+   "channel": "人生回胴酒場浪速のヒムロック",
+   "url": "https://www.youtube.com/watch?v=URhANv7UtFw",
+   "thumb": "https://i.ytimg.com/vi/URhANv7UtFw/hqdefault.jpg",
+   "theme": "音楽",
+   "keyword": "ライブ情報 音楽",
+   "platform": "YouTube",
+   "status": "live",
+   "starts_at": null,
+   "first_seen": "2027-01-02T07:15:46.956775+00:00"
+  },
+  {
    "video_id": "vwcm-vtrR0w",
    "title": "水替【水槽LIVE配信】体験型アクアリウム  #あくありある #304",
    "channel": "JP_Aquareal",
@@ -169,19 +195,6 @@
    "status": "live",
    "starts_at": null,
    "first_seen": "2027-01-02T01:19:47.001291+00:00"
-  },
-  {
-   "video_id": "yi33jhUZOWk",
-   "title": "🌿【LIVE】癒やしのアクアリウム｜60cm水槽の熱帯魚と水草｜水景日誌",
-   "channel": "水景日誌",
-   "url": "https://www.youtube.com/watch?v=yi33jhUZOWk",
-   "thumb": "https://i.ytimg.com/vi/yi33jhUZOWk/hqdefault.jpg",
-   "theme": "アクアリウム",
-   "keyword": "水草 水槽",
-   "platform": "YouTube",
-   "status": "live",
-   "starts_at": null,
-   "first_seen": "2027-01-02T04:17:17.007920+00:00"
   },
   {
    "video_id": "BPLZxffOeBw",
